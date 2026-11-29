@@ -1,0 +1,20 @@
+name: smoke_2brands_live
+brands:
+  ids: [B01, B02]
+problem: fill_rate_otif
+proposal: lean_action_engine_v1
+conversation:
+  qa_turns: 2
+  roles: [Operations Lead, Finance Lead]
+  demo: true
+  change_rounds: 1
+  close: commitment
+  stages: [context, pitch, qa, demo, change_round, close]
+run:
+  mode: live
+  budget_usd: 0.10
+  brand_model: gpt-4o-mini
+  interviewer_model: gpt-5-mini
+  seed: 42
+  repeats: 1
+  max_parallel: 5
