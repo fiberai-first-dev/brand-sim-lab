@@ -6,6 +6,7 @@ YAML only — this module must not embed problem-domain wording.
 from __future__ import annotations
 
 import json
+import re
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -13,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .library import (
     BrandEntry,
@@ -26,10 +27,44 @@ from .library import (
     ProposalSpec,
     load_library,
 )
-from .llm import BudgetMeter, live_call
+from .llm import BudgetMeter, live_call, live_parse
 
 LAB_ROOT = Path(__file__).resolve().parents[1]
 ALL_STAGES = ("context", "pitch", "qa", "demo", "change_round", "close")
+MAX_CONTEXT_FYBUD_TURNS = 3
+
+# Plain-language asks for the interviewer. No candidate lists or numeric ranges.
+# Derived slots are never asked — they are inferred after the interview.
+DERIVED_SLOTS = frozenset({"demand_volatility", "replenishment_cycle_days"})
+
+SLOT_OPEN_QUESTIONS: dict[str, str] = {
+    "channels": "Which channels do you sell on, and which matter most?",
+    "sku_mix": "How would you describe your product mix — what kinds of SKUs matter most?",
+    "sku_count": "Roughly how many SKUs do you actively manage?",
+    "warehouses": "How many warehouses or fulfillment nodes do you operate from?",
+    "lead_time_days": "What's a typical supplier or replenishment lead time in days?",
+    "primary_pain": "What's the single biggest operational pain you're dealing with right now?",
+}
+
+EXTRACT_MAX_OUTPUT = 4000
+
+
+class SlotValue(BaseModel):
+    """One extracted slot — fixed shape for OpenAI strict structured output."""
+
+    model_config = ConfigDict(extra="forbid")
+    slot: str
+    value_text: str | None
+    value_list: list[str] | None
+    value_number: float | None
+    evidence: str | None
+
+
+class SlotExtraction(BaseModel):
+    """Structured pull from brand prose — one item per requested slot."""
+
+    model_config = ConfigDict(extra="forbid")
+    items: list[SlotValue]
 
 
 class SessionError(Exception):
@@ -189,10 +224,34 @@ def _persist_fact_sheet(
     return path
 
 
+def _is_filled(value: Any) -> bool:
+    return value not in (None, "", [])
+
+
 def _missing_slots(sheet: FactSheet | None, needed: list[str]) -> list[str]:
     if sheet is None:
         return list(needed)
-    return [s for s in needed if s not in sheet.slots or sheet.slots[s] in (None, "", [])]
+    return [s for s in needed if not _is_filled(sheet.slots.get(s))]
+
+
+def _askable_slots(slot_names: list[str]) -> list[str]:
+    return [s for s in slot_names if s not in DERIVED_SLOTS]
+
+
+def _brand_context_replies(messages: list[dict[str, Any]]) -> str:
+    """Only the brand's own context-stage replies — never FyBud / system text."""
+    lines = []
+    for m in messages:
+        if m.get("stage") != "context":
+            continue
+        if m.get("role") in ("interviewer", "system", "extractor"):
+            continue
+        if m.get("speaker") in ("FyBud", "lab"):
+            continue
+        text = (m.get("text") or "").strip()
+        if text:
+            lines.append(text)
+    return "\n".join(lines)
 
 
 def _slot_hint_value(brand: BrandEntry, slot_name: str) -> Any:
@@ -213,21 +272,309 @@ def _slot_hint_value(brand: BrandEntry, slot_name: str) -> Any:
     raise SessionError(f"Brand {brand.id} has no slot named {slot_name!r}")
 
 
-def _describe_slots_for_prompt(brand: BrandEntry, slot_names: list[str]) -> str:
+def _open_questions_block(slot_names: list[str]) -> str:
     lines = []
-    for name in slot_names:
-        slot = getattr(brand.slots, name)
-        if isinstance(slot, CandidateSlot):
-            bounds = ""
-            if slot.min is not None or slot.max is not None:
-                bounds = f" (pick about {slot.min or 1}–{slot.max or len(slot.candidates)})"
-            lines.append(
-                f"- {name}{bounds}: candidates = {', '.join(slot.candidates)}"
-            )
-        elif isinstance(slot, NumericSlot):
-            hint = f", hint={slot.hint}" if slot.hint is not None else ""
-            lines.append(f"- {name}: allowed range [{slot.min}, {slot.max}]{hint}")
+    for name in _askable_slots(slot_names):
+        q = SLOT_OPEN_QUESTIONS.get(
+            name, f"Tell me about your {name.replace('_', ' ')} in plain language."
+        )
+        lines.append(f"- ({name}) {q}")
     return "\n".join(lines)
+
+
+def _snippet_around(text: str, keywords: tuple[str, ...], limit: int = 120) -> str:
+    low = text.lower()
+    for kw in keywords:
+        idx = low.find(kw)
+        if idx >= 0:
+            start = max(0, idx - 40)
+            end = min(len(text), idx + len(kw) + 80)
+            snippet = text[start:end].strip().replace("\n", " ")
+            return snippet[:limit]
+    # Fall back to a short head of the brand text.
+    return text.strip().replace("\n", " ")[:limit]
+
+
+def _infer_level(text: str) -> str | None:
+    low = text.lower()
+    high_hits = (
+        "very volatile",
+        "highly volatile",
+        "extremely",
+        "wildly",
+        "huge swings",
+        "high volatility",
+        "chaotic demand",
+    )
+    low_hits = (
+        "very stable",
+        "quite stable",
+        "steady",
+        "calm",
+        "predictable",
+        "low volatility",
+        "not swingy",
+        "flat demand",
+    )
+    mid_hits = (
+        "swingy",
+        "volatile",
+        "moderate",
+        "campaign",
+        "promotional",
+        "spiky",
+        "uneven",
+        "up and down",
+    )
+    if any(h in low for h in high_hits):
+        return "high"
+    if any(h in low for h in low_hits):
+        return "low"
+    if any(h in low for h in mid_hits):
+        return "medium"
+    return None
+
+
+def _level_to_numeric(level: str, lo: float, hi: float) -> float:
+    t = {"low": 0.2, "medium": 0.5, "high": 0.8}[level]
+    return round(lo + t * (hi - lo), 2)
+
+
+def _derive_demand_volatility(
+    brand: BrandEntry, brand_text: str
+) -> tuple[float | None, str | None]:
+    level = _infer_level(brand_text)
+    if level is None:
+        return None, None
+    slot = brand.slots.demand_volatility
+    value = _level_to_numeric(level, float(slot.min), float(slot.max))
+    # Clamp into range.
+    value = min(float(slot.max), max(float(slot.min), value))
+    quote = _snippet_around(
+        brand_text,
+        ("swing", "volatil", "demand", "campaign", "stable", "steady", "calm"),
+    )
+    return value, f"derived from: {quote}"
+
+
+def _derive_replenishment_cycle_days(
+    brand: BrandEntry, brand_text: str
+) -> tuple[int | None, str | None]:
+    low = brand_text.lower()
+    slot = brand.slots.replenishment_cycle_days
+    lo, hi = int(slot.min), int(slot.max)
+    days: int | None = None
+    quote = None
+
+    m = re.search(
+        r"every\s+(\d+)\s*day",
+        low,
+    )
+    if m:
+        days = int(m.group(1))
+        quote = _snippet_around(brand_text, ("every",))
+    elif "biweekly" in low or "every two weeks" in low or "fortnight" in low:
+        days = 14
+        quote = _snippet_around(brand_text, ("biweekly", "two weeks", "fortnight"))
+    elif "weekly" in low or "every week" in low:
+        days = 7
+        quote = _snippet_around(brand_text, ("week",))
+    elif "monthly" in low or "every month" in low:
+        days = 30
+        quote = _snippet_around(brand_text, ("month",))
+    elif "daily" in low or "every day" in low:
+        days = 1
+        quote = _snippet_around(brand_text, ("daily", "every day"))
+    elif any(w in low for w in ("reorder often", "replenish often", "frequent reorder")):
+        days = lo
+        quote = _snippet_around(brand_text, ("often", "frequent"))
+    elif any(w in low for w in ("slow replenish", "infrequent", "rarely reorder")):
+        days = hi
+        quote = _snippet_around(brand_text, ("slow", "infrequent", "rarely"))
+    elif any(w in low for w in ("reorder", "replenish", "restock", "cycle")):
+        # Mentioned but no clear cadence → mid of range
+        days = int(round((lo + hi) / 2))
+        quote = _snippet_around(brand_text, ("reorder", "replenish", "restock", "cycle"))
+
+    if days is None:
+        return None, None
+    days = min(hi, max(lo, days))
+    return days, f"derived from: {quote or brand_text[:120].strip()}"
+
+
+def _derive_slots(
+    brand: BrandEntry, brand_text: str, needed: list[str]
+) -> tuple[dict[str, Any], dict[str, str]]:
+    """Infer derived slots from brand prose; never invent without a textual cue."""
+    values: dict[str, Any] = {}
+    evidence: dict[str, str] = {}
+    if "demand_volatility" in needed:
+        val, ev = _derive_demand_volatility(brand, brand_text)
+        values["demand_volatility"] = val
+        if ev:
+            evidence["demand_volatility"] = ev
+    if "replenishment_cycle_days" in needed:
+        val, ev = _derive_replenishment_cycle_days(brand, brand_text)
+        values["replenishment_cycle_days"] = val
+        if ev:
+            evidence["replenishment_cycle_days"] = ev
+    return values, evidence
+
+
+def _private_realism_block(brand: BrandEntry, slot_names: list[str]) -> str:
+    """Brand-only guardrails: ranges, never hint values or form field dumps."""
+    lines = [
+        "PRIVATE REALISM GUARDRAILS (do not quote these; stay realistic):",
+    ]
+    for name in _askable_slots(slot_names):
+        slot = getattr(brand.slots, name)
+        label = name.replace("_", " ")
+        if isinstance(slot, NumericSlot):
+            lines.append(f"- stay realistic: {label} {slot.min:g}-{slot.max:g}")
+        elif isinstance(slot, CandidateSlot):
+            lo = slot.min if slot.min is not None else 1
+            hi = slot.max if slot.max is not None else lo
+            lines.append(
+                f"- stay realistic: {label} about {lo}-{hi} "
+                "option(s) that fit your country and industry"
+            )
+    lines.append(
+        "Answer naturally in prose (2–5 sentences). "
+        "Do not recite field names, ranges, or sound like a form."
+    )
+    return "\n".join(lines)
+
+
+def _chunk_slots(slot_names: list[str], max_turns: int = MAX_CONTEXT_FYBUD_TURNS) -> list[list[str]]:
+    if not slot_names:
+        return []
+    turns = min(max_turns, len(slot_names))
+    chunks: list[list[str]] = [[] for _ in range(turns)]
+    for i, name in enumerate(slot_names):
+        chunks[i % turns].append(name)
+    return [c for c in chunks if c]
+
+
+def _match_candidate(value: str, candidates: list[str]) -> str | None:
+    raw = value.strip()
+    if not raw:
+        return None
+    low = raw.lower()
+    for c in candidates:
+        if c.lower() == low:
+            return c
+    for c in candidates:
+        if c.lower() in low or low in c.lower():
+            return c
+    return None
+
+
+def _pick_raw_value(brand: BrandEntry, item: SlotValue) -> Any:
+    """Choose value_text / value_list / value_number from the fixed-shape item."""
+    try:
+        slot_def = getattr(brand.slots, item.slot)
+    except AttributeError:
+        slot_def = None
+    if isinstance(slot_def, NumericSlot):
+        return item.value_number
+    if isinstance(slot_def, CandidateSlot):
+        # Single-pick slots (no min/max) use text; multi-pick use the list.
+        if slot_def.min is None and slot_def.max is None:
+            return item.value_text
+        if item.value_list is not None:
+            return item.value_list
+        return item.value_text
+    if item.value_list is not None:
+        return item.value_list
+    if item.value_number is not None:
+        return item.value_number
+    return item.value_text
+
+
+def _validate_slot_value(
+    brand: BrandEntry, name: str, value: Any
+) -> tuple[Any | None, str | None]:
+    """Return (normalized_value, error). error set ⇒ reject / follow up."""
+    if value is None:
+        return None, "not mentioned"
+    slot = getattr(brand.slots, name)
+    if isinstance(slot, NumericSlot):
+        try:
+            num = float(value)
+        except (TypeError, ValueError):
+            return None, f"not a number ({value!r})"
+        if num < slot.min or num > slot.max:
+            return None, f"{num} outside allowed range {slot.min:g}-{slot.max:g}"
+        if float(slot.min).is_integer() and float(slot.max).is_integer() and float(num).is_integer():
+            return int(num), None
+        return float(num), None
+    if isinstance(slot, CandidateSlot):
+        if slot.min is None and slot.max is None:
+            if not isinstance(value, str):
+                value = str(value)
+            matched = _match_candidate(value, slot.candidates)
+            if matched is None:
+                # Free-text pain/etc. is ok if the brand stated something concrete.
+                text = value.strip()
+                if len(text) < 4:
+                    return None, "too vague or empty"
+                return text, None
+            return matched, None
+        items: list[str]
+        if isinstance(value, list):
+            items = [str(x).strip() for x in value if str(x).strip()]
+        elif isinstance(value, str):
+            parts = [p.strip() for p in value.replace(" and ", ",").split(",")]
+            items = [p for p in parts if p]
+        else:
+            return None, f"expected a list of options, got {type(value).__name__}"
+        normalized: list[str] = []
+        for item in items:
+            matched = _match_candidate(item, slot.candidates)
+            if matched is None:
+                return None, f"{item!r} is not a realistic option for this brand"
+            if matched not in normalized:
+                normalized.append(matched)
+        lo = slot.min or 1
+        hi = slot.max or len(slot.candidates)
+        if len(normalized) < lo:
+            return None, f"need at least {lo} option(s), got {len(normalized)}"
+        if len(normalized) > hi:
+            normalized = normalized[:hi]
+        return normalized, None
+    return None, f"unknown slot type for {name}"
+
+
+def _validate_extraction(
+    brand: BrandEntry,
+    slot_names: list[str],
+    extracted: SlotExtraction,
+) -> tuple[dict[str, Any], dict[str, str], list[str]]:
+    """Validate extraction against roster. Returns values, evidence, still_needed."""
+    by_slot = {item.slot: item for item in extracted.items}
+    values: dict[str, Any] = {}
+    evidence: dict[str, str] = {}
+    still: list[str] = []
+    for name in slot_names:
+        item = by_slot.get(name)
+        if item is None:
+            values[name] = None
+            still.append(name)
+            continue
+        raw = _pick_raw_value(brand, item)
+        quote = (item.evidence or "").strip()
+        normalized, err = _validate_slot_value(brand, name, raw)
+        if err or normalized is None:
+            values[name] = None
+            still.append(name)
+            continue
+        values[name] = normalized
+        evidence[name] = quote or "(no quote captured)"
+    return values, evidence, still
+
+
+# Back-compat alias used by older call sites / tests.
+_apply_extraction = _validate_extraction
 
 
 def _sheet_block(sheet: FactSheet) -> str:
@@ -325,11 +672,15 @@ def _detect_drift(sheet: FactSheet, brand_text: str) -> list[str]:
 def _extract_slots_dry(
     brand: BrandEntry, missing: list[str], source_turn_ids: list[str]
 ) -> FactSheet:
+    """Dry-run only: fill from roster hints."""
     slots = {name: _slot_hint_value(brand, name) for name in missing}
-    # Keep any already-known values if we were partial (shouldn't happen often)
+    evidence = {name: "(dry-run hint)" for name in missing}
+    locked_slots = sorted(k for k, v in slots.items() if _is_filled(v))
     return FactSheet(
         brand_id=brand.id,
         slots=slots,
+        evidence=evidence,
+        locked_slots=locked_slots,
         source_turn_ids=source_turn_ids,
         filled_at=datetime.now(timezone.utc).isoformat(),
         locked=True,
@@ -427,7 +778,14 @@ class BrandSession:
         self._dry_counters[key] = n + 1
         return n
 
-    def _brand_reply(self, *, stage: str, role: str, prompt: str) -> tuple[str, str, int, float]:
+    def _brand_reply(
+        self,
+        *,
+        stage: str,
+        role: str,
+        prompt: str,
+        private_slots: list[str] | None = None,
+    ) -> tuple[str, str, int, float]:
         if self.mode == "dry-run":
             text = self._canned_brand(stage=stage, role=role)
             return text, "dry-run", 0, 0.0
@@ -436,9 +794,11 @@ class BrandSession:
             f"You are the {role} of {self.brand.identity.name}.\n"
             f"{_identity_line(self.brand)}\n"
             f"{_persona_block(self.brand)}\n"
-            "Answer in 2–5 concrete sentences. This is a fictional brand."
+            "Answer in 2–5 concrete sentences of natural prose. This is a fictional brand."
         )
-        if self.sheet:
+        if private_slots:
+            instructions += "\n\n" + _private_realism_block(self.brand, private_slots)
+        if self.sheet and self.sheet.locked:
             instructions += "\n\n" + _sheet_block(self.sheet)
         text, tin, tout, cost = live_call(
             self.client,
@@ -449,6 +809,65 @@ class BrandSession:
             meter=self.meter,
         )
         return text, self.experiment.run.brand_model, tin + tout, cost
+
+    def _extract_slots_live(
+        self, *, slot_names: list[str], brand_replies: str
+    ) -> tuple[SlotExtraction | None, str, int, float, str | None]:
+        """Structured extract with minimal reasoning + one retry on truncated output.
+
+        Returns (parsed_or_None, model, tokens, cost, error_or_None). On persistent
+        failure parsed is None and error explains why — caller must continue.
+        """
+        assert self.client is not None
+        askable = _askable_slots(slot_names)
+        if not askable:
+            return SlotExtraction(items=[]), "none", 0, 0.0, None
+
+        instructions = (
+            "Extract operating-slot values ONLY from the brand's own replies below. "
+            "Return exactly one item per requested slot. "
+            "Use value_list for multi-select slots (e.g. channels, sku_mix), "
+            "value_number for numeric slots, and value_text for single text slots "
+            "(e.g. primary_pain). Set every unused value_* field to null. "
+            "If a slot was not clearly stated, set all value_* fields to null. "
+            "Do not invent values, do not use interviewer suggestions, "
+            "and do not fill from prior knowledge. "
+            "Set evidence to a short verbatim brand quote, or null if unset."
+        )
+        prompt = (
+            f"SLOTS TO EXTRACT (one item each, exact names): {', '.join(askable)}\n\n"
+            f"BRAND REPLIES ONLY:\n{brand_replies}\n"
+        )
+        model = self.experiment.run.interviewer_model
+        budget = EXTRACT_MAX_OUTPUT
+        total_tokens = 0
+        total_cost = 0.0
+        last_err: str | None = None
+
+        for attempt in range(2):
+            try:
+                parsed, tin, tout, cost = live_parse(
+                    self.client,
+                    model=model,
+                    instructions=instructions,
+                    input_text=prompt,
+                    text_format=SlotExtraction,
+                    max_output=budget,
+                    meter=self.meter,
+                    reasoning_effort="minimal",
+                )
+                total_tokens += tin + tout
+                total_cost += cost
+                if not isinstance(parsed, SlotExtraction):
+                    parsed = SlotExtraction.model_validate(parsed)
+                return parsed, model, total_tokens, total_cost, None
+            except Exception as e:  # noqa: BLE001 — never fail the brand on extract
+                last_err = str(e)
+                if attempt == 0:
+                    budget = budget * 2
+                    continue
+                return None, model, total_tokens, total_cost, last_err
+        return None, model, total_tokens, total_cost, last_err or "extraction_failed"
 
     def _fybud_reply(self, *, stage: str, prompt: str, instructions: str) -> tuple[str, str, int, float]:
         if self.mode == "dry-run":
@@ -555,86 +974,10 @@ class BrandSession:
 
     def stage_context(self) -> None:
         missing = _missing_slots(self.sheet, self.problem.slots_needed)
-        role = _role_for_turn(self.experiment.conversation.roles, 1)
-        if missing:
-            slot_prompt = _describe_slots_for_prompt(self.brand, missing)
-            fy_instructions = (
-                "You interview a fictional brand to fill missing operating slots "
-                "for this problem. Use only the problem card text. Do not invent "
-                "capabilities. Ask for the missing slots in plain language."
-            )
-            fy_input = (
-                f"PROBLEM: {self.problem.title}\n"
-                f"{self.problem.one_liner}\n"
-                f"INTERVIEW FOCUS:\n{self.problem.interview_focus or self.problem.summary}\n"
-                f"BRAND: {_identity_line(self.brand)}\n"
-                f"MISSING SLOTS:\n{slot_prompt}\n"
-                "Ask the brand to answer these slots now."
-            )
-            fy_text, model, tokens, cost = self._fybud_reply(
-                stage="context", prompt=fy_input, instructions=fy_instructions
-            )
-            fy_event = self._record(
-                stage="context",
-                speaker="FyBud",
-                role="interviewer",
-                text=fy_text,
-                model=model,
-                tokens=tokens,
-                cost_usd=cost,
-            )
-            brand_text, bmodel, btokens, bcost = self._brand_reply(
-                stage="context",
-                role=role,
-                prompt=(
-                    f"FyBud asked:\n{fy_text}\n"
-                    f"Answer the missing slots:\n{slot_prompt}\n"
-                    f"Transcript:\n{self._history()}"
-                ),
-            )
-            brand_event = self._record(
-                stage="context",
-                speaker=f"{self.brand.identity.name} — {role}",
-                role=role,
-                text=brand_text,
-                model=bmodel,
-                tokens=btokens,
-                cost_usd=bcost,
-            )
-            # Dry-run (and live fallback): fill from roster hints / ranges.
-            # Live structured extraction can replace this later without changing the stage contract.
-            filled = _extract_slots_dry(
-                self.brand,
-                missing,
-                source_turn_ids=[
-                    f"{self.run_id}:{self.brand.id}:{fy_event['turn']}",
-                    f"{self.run_id}:{self.brand.id}:{brand_event['turn']}",
-                ],
-            )
-            if self.sheet and self.sheet.slots:
-                merged = dict(self.sheet.slots)
-                merged.update(filled.slots)
-                filled.slots = merged
-            self.sheet = filled
-            path = _persist_fact_sheet(
-                mode=self.mode,
-                library=self.library,
-                run_dir=self.run_dir,
-                sheet=filled,
-            )
-            where = "run folder" if self.mode == "dry-run" else "library"
-            self._record(
-                stage="context",
-                speaker="lab",
-                role="system",
-                text=(
-                    f"Fact sheet written and locked ({where}) at {path.name} "
-                    f"for slots: {', '.join(sorted(filled.slots))}"
-                ),
-                model="system",
-            )
-        else:
+        roles = self.experiment.conversation.roles
+        if not missing:
             assert self.sheet is not None
+            role = _role_for_turn(roles, 1)
             fy_text, model, tokens, cost = self._fybud_reply(
                 stage="context",
                 prompt=(
@@ -659,7 +1002,7 @@ class BrandSession:
             brand_text, bmodel, btokens, bcost = self._brand_reply(
                 stage="context",
                 role=role,
-                prompt=f"FyBud said:\n{fy_text}\n{_sheet_block(self.sheet)}\nConfirm or clarify briefly.",
+                prompt=f"FyBud said:\n{fy_text}\nConfirm or clarify briefly.",
             )
             self._record(
                 stage="context",
@@ -678,6 +1021,316 @@ class BrandSession:
                     text=f"DRIFT: {note}",
                     model="system",
                 )
+            return
+
+        if self.mode == "dry-run":
+            self._context_fill_dry(missing)
+        else:
+            self._context_fill_live(missing)
+
+    def _context_fill_dry(self, missing: list[str]) -> None:
+        roles = self.experiment.conversation.roles
+        role = _role_for_turn(roles, 1)
+        fy_text, model, tokens, cost = self._fybud_reply(
+            stage="context",
+            prompt="Ask open operating questions.",
+            instructions="Dry-run interviewer.",
+        )
+        fy_event = self._record(
+            stage="context",
+            speaker="FyBud",
+            role="interviewer",
+            text=fy_text,
+            model=model,
+            tokens=tokens,
+            cost_usd=cost,
+        )
+        brand_text, bmodel, btokens, bcost = self._brand_reply(
+            stage="context",
+            role=role,
+            prompt=f"FyBud asked:\n{fy_text}",
+        )
+        brand_event = self._record(
+            stage="context",
+            speaker=f"{self.brand.identity.name} — {role}",
+            role=role,
+            text=brand_text,
+            model=bmodel,
+            tokens=btokens,
+            cost_usd=bcost,
+        )
+        filled = _extract_slots_dry(
+            self.brand,
+            missing,
+            source_turn_ids=[
+                f"{self.run_id}:{self.brand.id}:{fy_event['turn']}",
+                f"{self.run_id}:{self.brand.id}:{brand_event['turn']}",
+            ],
+        )
+        if self.sheet and self.sheet.slots:
+            merged = {k: v for k, v in self.sheet.slots.items() if _is_filled(v)}
+            for k, v in filled.slots.items():
+                if _is_filled(v) and k not in merged:
+                    merged[k] = v
+            filled.slots = merged
+            filled.evidence = {**(self.sheet.evidence or {}), **filled.evidence}
+            filled.locked_slots = sorted(
+                set(list(self.sheet.locked_slots or []) + [k for k, v in merged.items() if _is_filled(v)])
+            )
+        else:
+            filled.locked_slots = sorted(k for k, v in filled.slots.items() if _is_filled(v))
+        filled.locked = len(_missing_slots(filled, self.problem.slots_needed)) == 0
+        self.sheet = filled
+        path = _persist_fact_sheet(
+            mode=self.mode,
+            library=self.library,
+            run_dir=self.run_dir,
+            sheet=filled,
+        )
+        self._record(
+            stage="context",
+            speaker="lab",
+            role="system",
+            text=(
+                f"Fact sheet written and locked (run folder) at {path.name} "
+                f"for slots: {', '.join(sorted(k for k, v in filled.slots.items() if _is_filled(v)))}"
+            ),
+            model="system",
+        )
+
+    def _context_fill_live(self, missing: list[str]) -> None:
+        """Real interview ≤3 FyBud turns, then structured extract + one follow-up."""
+        roles = self.experiment.conversation.roles
+        source_turn_ids: list[str] = []
+        askable = _askable_slots(missing)
+        derived_needed = [s for s in missing if s in DERIVED_SLOTS]
+        fy_instructions = (
+            "You interview a fictional brand about how it operates. "
+            "Ask only the provided open questions in plain language. "
+            "Never mention candidate lists, numeric ranges, hint values, "
+            "or internal slot field names. Keep each turn to 2–5 sentences."
+        )
+        focus = (self.problem.interview_focus or self.problem.summary or "").strip()
+
+        for turn_i, chunk in enumerate(_chunk_slots(askable), start=1):
+            role = _role_for_turn(roles, turn_i)
+            questions = _open_questions_block(chunk)
+            if not questions.strip():
+                continue
+            fy_input = (
+                f"PROBLEM: {self.problem.title}\n"
+                f"{self.problem.one_liner}\n"
+                f"INTERVIEW FOCUS:\n{focus}\n"
+                f"BRAND: {_identity_line(self.brand)}\n"
+                f"Ask these questions naturally (do not show the slot ids):\n{questions}\n"
+                f"Transcript so far:\n{self._history()}\n"
+                f"This is interviewer turn {turn_i} of at most {MAX_CONTEXT_FYBUD_TURNS}."
+            )
+            fy_text, model, tokens, cost = self._fybud_reply(
+                stage="context", prompt=fy_input, instructions=fy_instructions
+            )
+            fy_event = self._record(
+                stage="context",
+                speaker="FyBud",
+                role="interviewer",
+                text=fy_text,
+                model=model,
+                tokens=tokens,
+                cost_usd=cost,
+            )
+            source_turn_ids.append(f"{self.run_id}:{self.brand.id}:{fy_event['turn']}")
+            brand_text, bmodel, btokens, bcost = self._brand_reply(
+                stage="context",
+                role=role,
+                private_slots=chunk,
+                prompt=(
+                    f"FyBud asked:\n{fy_text}\n"
+                    f"Transcript:\n{self._history()}\n"
+                    "Reply naturally in prose."
+                ),
+            )
+            brand_event = self._record(
+                stage="context",
+                speaker=f"{self.brand.identity.name} — {role}",
+                role=role,
+                text=brand_text,
+                model=bmodel,
+                tokens=btokens,
+                cost_usd=bcost,
+            )
+            source_turn_ids.append(f"{self.run_id}:{self.brand.id}:{brand_event['turn']}")
+
+        brand_only = _brand_context_replies(self.messages)
+        values: dict[str, Any] = {}
+        evidence: dict[str, str] = {}
+        still: list[str] = list(askable)
+
+        extracted, emodel, etokens, ecost, err = self._extract_slots_live(
+            slot_names=askable, brand_replies=brand_only
+        )
+        if err:
+            self._record(
+                stage="context",
+                speaker="lab",
+                role="system",
+                text=f"extraction_failed: {err}",
+                model=emodel,
+                tokens=etokens,
+                cost_usd=ecost,
+            )
+        else:
+            assert extracted is not None
+            self._record(
+                stage="context",
+                speaker="lab",
+                role="system",
+                text=f"Structured extraction for slots: {', '.join(askable)}",
+                model=emodel,
+                tokens=etokens,
+                cost_usd=ecost,
+            )
+            values, evidence, still = _validate_extraction(self.brand, askable, extracted)
+
+        still_askable = _askable_slots(still)
+        if still_askable:
+            role = _role_for_turn(roles, MAX_CONTEXT_FYBUD_TURNS + 1)
+            questions = _open_questions_block(still_askable)
+            fy_text, model, tokens, cost = self._fybud_reply(
+                stage="context",
+                prompt=(
+                    f"Follow-up — these details are still unclear: {', '.join(still_askable)}.\n"
+                    f"Ask ONLY these open questions (no ranges, no candidates):\n{questions}\n"
+                    f"Transcript:\n{self._history()}"
+                ),
+                instructions=fy_instructions + " This is a single follow-up turn.",
+            )
+            fy_event = self._record(
+                stage="context",
+                speaker="FyBud",
+                role="interviewer",
+                text=fy_text,
+                model=model,
+                tokens=tokens,
+                cost_usd=cost,
+            )
+            source_turn_ids.append(f"{self.run_id}:{self.brand.id}:{fy_event['turn']}")
+            brand_text, bmodel, btokens, bcost = self._brand_reply(
+                stage="context",
+                role=role,
+                private_slots=still_askable,
+                prompt=(
+                    f"FyBud follow-up:\n{fy_text}\n"
+                    "Answer the missing points naturally in prose."
+                ),
+            )
+            brand_event = self._record(
+                stage="context",
+                speaker=f"{self.brand.identity.name} — {role}",
+                role=role,
+                text=brand_text,
+                model=bmodel,
+                tokens=btokens,
+                cost_usd=bcost,
+            )
+            source_turn_ids.append(f"{self.run_id}:{self.brand.id}:{brand_event['turn']}")
+            brand_only = _brand_context_replies(self.messages)
+            extracted2, emodel, etokens, ecost, err2 = self._extract_slots_live(
+                slot_names=still_askable, brand_replies=brand_only
+            )
+            if err2:
+                self._record(
+                    stage="context",
+                    speaker="lab",
+                    role="system",
+                    text=f"extraction_failed: {err2}",
+                    model=emodel,
+                    tokens=etokens,
+                    cost_usd=ecost,
+                )
+            else:
+                assert extracted2 is not None
+                self._record(
+                    stage="context",
+                    speaker="lab",
+                    role="system",
+                    text=f"Follow-up extraction for slots: {', '.join(still_askable)}",
+                    model=emodel,
+                    tokens=etokens,
+                    cost_usd=ecost,
+                )
+                values2, evidence2, still = _validate_extraction(
+                    self.brand, still_askable, extracted2
+                )
+                for k, v in values2.items():
+                    if v is not None and not _is_filled(values.get(k)):
+                        values[k] = v
+                evidence.update(evidence2)
+
+        # Derive volatility / replenishment from brand prose — never asked directly.
+        derived_vals, derived_ev = _derive_slots(self.brand, brand_only, derived_needed)
+        for k, v in derived_vals.items():
+            if _is_filled(v) and not _is_filled(values.get(k)):
+                values[k] = v
+        evidence.update(derived_ev)
+
+        # Merge onto prior sheet: filled/locked slots never change.
+        prior = {
+            k: v
+            for k, v in (self.sheet.slots if self.sheet else {}).items()
+            if _is_filled(v)
+        }
+        prior_ev = dict(self.sheet.evidence) if self.sheet else {}
+        prior_locked = list(self.sheet.locked_slots) if self.sheet else []
+        for name, v in prior.items():
+            if name not in prior_locked:
+                prior_locked.append(name)
+
+        for name in self.problem.slots_needed:
+            if name in prior_locked or _is_filled(prior.get(name)):
+                continue  # individually locked — never overwrite
+            if _is_filled(values.get(name)):
+                prior[name] = values[name]
+                prior_locked.append(name)
+                if name in evidence:
+                    prior_ev[name] = evidence[name]
+            elif name not in prior:
+                prior[name] = None
+
+        still_needed = _missing_slots(
+            FactSheet(brand_id=self.brand.id, slots=prior), self.problem.slots_needed
+        )
+        sheet_locked = len(still_needed) == 0
+        sheet = FactSheet(
+            brand_id=self.brand.id,
+            slots=prior,
+            evidence=prior_ev,
+            locked_slots=sorted(set(prior_locked)),
+            source_turn_ids=source_turn_ids,
+            filled_at=datetime.now(timezone.utc).isoformat(),
+            locked=sheet_locked,
+        )
+        self.sheet = sheet
+        path = _persist_fact_sheet(
+            mode=self.mode,
+            library=self.library,
+            run_dir=self.run_dir,
+            sheet=sheet,
+        )
+        filled_names = sorted(k for k, v in sheet.slots.items() if _is_filled(v))
+        status = "fully locked" if sheet_locked else "partial (per-slot locks applied)"
+        note = (
+            f"Fact sheet saved ({status}) at {path.name}. "
+            f"Filled/locked: {', '.join(filled_names) or 'none'}."
+        )
+        if still_needed:
+            note += f" Still null: {', '.join(still_needed)}."
+        self._record(
+            stage="context",
+            speaker="lab",
+            role="system",
+            text=note,
+            model="system",
+        )
 
     def stage_pitch(self) -> None:
         role = _role_for_turn(self.experiment.conversation.roles, 1)

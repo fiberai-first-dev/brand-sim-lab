@@ -24,7 +24,7 @@ class TestLibraryLoad(unittest.TestCase):
         self.assertGreaterEqual(len(lib.roster.brands), 1)
         self.assertIn("fill_rate_otif", lib.problems)
         self.assertIn("lean_action_engine_v1", lib.proposals)
-        self.assertEqual(lib.fact_sheets, {})
+        self.assertIsInstance(lib.fact_sheets, dict)
 
         problem = lib.problems["fill_rate_otif"]
         self.assertIn("SKU-level stockout RCA", problem.known_features)

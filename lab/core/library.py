@@ -157,6 +157,14 @@ class FactSheet(BaseModel):
 
     brand_id: str
     slots: dict[str, Any] = Field(default_factory=dict)
+    evidence: dict[str, str] = Field(
+        default_factory=dict,
+        description="Short brand quote supporting each filled slot",
+    )
+    locked_slots: list[str] = Field(
+        default_factory=list,
+        description="Slots that already have a value and must not change in later runs",
+    )
     source_turn_ids: list[str] = Field(default_factory=list)
     filled_at: datetime | str | None = None
     locked: bool = False
@@ -177,6 +185,11 @@ class FactSheet(BaseModel):
                 + ", ".join(unknown)
                 + ". Allowed slots: "
                 + ", ".join(sorted(KNOWN_SLOT_NAMES))
+            )
+        bad_ev = sorted(set(self.evidence) - KNOWN_SLOT_NAMES)
+        if bad_ev:
+            raise ValueError(
+                "evidence has unknown slot name(s): " + ", ".join(bad_ev)
             )
         return self
 

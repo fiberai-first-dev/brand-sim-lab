@@ -74,6 +74,7 @@ def live_call(
     input_text: str,
     max_output: int,
     meter: BudgetMeter,
+    reasoning_effort: str | None = "low",
 ) -> tuple[str, int, int, float]:
     """Return (text, tokens_in, tokens_out, cost_usd)."""
     meter.ensure_under_cap()
@@ -84,8 +85,8 @@ def live_call(
         max_output_tokens=max_output,
         store=False,
     )
-    if _supports_reasoning(model):
-        kwargs["reasoning"] = {"effort": "low"}
+    if _supports_reasoning(model) and reasoning_effort:
+        kwargs["reasoning"] = {"effort": reasoning_effort}
     response = client.responses.create(**kwargs)
     used_in = getattr(getattr(response, "usage", None), "input_tokens", 0) or 0
     used_out = getattr(getattr(response, "usage", None), "output_tokens", 0) or 0
@@ -94,3 +95,49 @@ def live_call(
     if not text:
         raise RuntimeError("Model returned empty output; raise max_output_tokens or lower reasoning effort")
     return text, used_in, used_out, cost
+
+
+def live_parse(
+    client: Any,
+    *,
+    model: str,
+    instructions: str,
+    input_text: str,
+    text_format: type,
+    max_output: int,
+    meter: BudgetMeter,
+    reasoning_effort: str | None = "minimal",
+) -> tuple[Any, int, int, float]:
+    """Structured parse via responses.parse. Return (parsed, tokens_in, tokens_out, cost).
+
+    For reasoning models, ``reasoning_effort`` defaults to ``\"minimal\"`` so output
+    tokens aren't eaten by chain-of-thought. Pass ``None`` to omit reasoning
+    (also the behaviour for non-reasoning models).
+    """
+    meter.ensure_under_cap()
+    kwargs: dict[str, Any] = dict(
+        model=model,
+        instructions=instructions,
+        input=input_text,
+        max_output_tokens=max_output,
+        store=False,
+        text_format=text_format,
+    )
+    if _supports_reasoning(model) and reasoning_effort:
+        kwargs["reasoning"] = {"effort": reasoning_effort}
+    response = client.responses.parse(**kwargs)
+    used_in = getattr(getattr(response, "usage", None), "input_tokens", 0) or 0
+    used_out = getattr(getattr(response, "usage", None), "output_tokens", 0) or 0
+    cost = meter.charge(model=model, tokens_in=used_in, tokens_out=used_out)
+
+    status = getattr(response, "status", None)
+    incomplete_details = getattr(response, "incomplete_details", None)
+    if status == "incomplete":
+        reason = getattr(incomplete_details, "reason", None) or "incomplete"
+        raise RuntimeError(f"Structured parse incomplete ({reason})")
+
+    parsed = response.output_parsed
+    if parsed is None:
+        # Truncated JSON often surfaces as missing parsed output.
+        raise RuntimeError("Structured parse returned no output_parsed (often truncated JSON / EOF)")
+    return parsed, used_in, used_out, cost
