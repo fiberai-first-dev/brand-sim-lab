@@ -1,0 +1,68 @@
+{
+  "brand_id": "B01",
+  "brand_name": "MasalaTrail",
+  "fictional": true,
+  "region": "India",
+  "country": "India",
+  "currency": "INR",
+  "industry": "Snacking",
+  "customer_maturity": "growth",
+  "arr_local": 49600000.0,
+  "arr_band_label": "₹2–10 Cr ARR",
+  "channels": [
+    "Website",
+    "Amazon",
+    "Nykaa",
+    "Modern trade"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Website",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 95.0,
+      "usual_accepted_fill_pct": 95.0,
+      "usual_on_time_unit_fill_pct": 78.0,
+      "notes": ""
+    },
+    {
+      "channel": "Amazon",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 93.5,
+      "usual_accepted_fill_pct": 93.5,
+      "usual_on_time_unit_fill_pct": 72.0,
+      "notes": ""
+    },
+    {
+      "channel": "Nykaa",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 93.5,
+      "usual_accepted_fill_pct": 93.5,
+      "usual_on_time_unit_fill_pct": 72.0,
+      "notes": ""
+    },
+    {
+      "channel": "Modern trade",
+      "channel_type": "other",
+      "usual_dispatch_fill_pct": 92.5,
+      "usual_accepted_fill_pct": 92.0,
+      "usual_on_time_unit_fill_pct": 70.0,
+      "notes": ""
+    }
+  ],
+  "sku_count": 30,
+  "warehouse_count": 1,
+  "observation_months": 6,
+  "lead_time_days": 5,
+  "replenishment_cycle_days": 6,
+  "demand_volatility": 0.16,
+  "primary_pain": "last-mile delivery logistics causing bottlenecks and delays from logistics partners",
+  "seeded_problem_family": "stock availability",
+  "constraint": "limited expiry window",
+  "hidden_tradeoff": "Cannot accept major disruption to current ERP/WMS integrations.",
+  "exception_types_claimed": [
+    "stock_shortfall",
+    "allocation_gap"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

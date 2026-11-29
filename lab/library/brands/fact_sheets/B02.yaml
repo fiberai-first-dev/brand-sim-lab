@@ -12,8 +12,8 @@ slots:
   replenishment_cycle_days: 10
   demand_volatility: 0.32
   primary_pain: unpredictability of demand
-  warehouses: null
   lead_time_days: 7
+  warehouses: null
 evidence:
   channels: 'At GlowSutra, we primarily sell through our own website, key marketplaces
     like Amazon and Nykaa, and D2C subscriptions. [new: D2C subscriptions]'
@@ -101,5 +101,5 @@ source_turn_ids:
   - 20261129_194920_live_2brands:B02:4
   - 20261129_194920_live_2brands:B02:6
   - 20261129_194920_live_2brands:B02:7
-filled_at: '2026-11-29T19:49:40.007072+00:00'
+filled_at: '2026-11-29T20:24:44.463814+00:00'
 locked: false

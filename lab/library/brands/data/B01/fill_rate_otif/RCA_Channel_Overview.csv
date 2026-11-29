@@ -1,0 +1,5 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B01,Website,owned_d2c,11378,92.1,92.1,71.59
+B01,Amazon,marketplace,11450,90.42,90.42,65.95
+B01,Nykaa,marketplace,11160,90.47,90.47,65.95
+B01,Modern trade,other,11715,89.56,89.07,64.18

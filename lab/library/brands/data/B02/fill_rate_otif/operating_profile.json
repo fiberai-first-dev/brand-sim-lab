@@ -1,0 +1,68 @@
+{
+  "brand_id": "B02",
+  "brand_name": "GlowSutra",
+  "fictional": true,
+  "region": "India",
+  "country": "India",
+  "currency": "INR",
+  "industry": "Beauty & personal care",
+  "customer_maturity": "growth",
+  "arr_local": 79200000.0,
+  "arr_band_label": "₹2–10 Cr ARR",
+  "channels": [
+    "Website",
+    "Amazon",
+    "Nykaa",
+    "D2C subscriptions"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Website",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 95.0,
+      "usual_accepted_fill_pct": 95.0,
+      "usual_on_time_unit_fill_pct": 78.0,
+      "notes": ""
+    },
+    {
+      "channel": "Amazon",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 93.5,
+      "usual_accepted_fill_pct": 93.5,
+      "usual_on_time_unit_fill_pct": 72.0,
+      "notes": ""
+    },
+    {
+      "channel": "Nykaa",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 93.5,
+      "usual_accepted_fill_pct": 93.5,
+      "usual_on_time_unit_fill_pct": 72.0,
+      "notes": ""
+    },
+    {
+      "channel": "D2C subscriptions",
+      "channel_type": "other",
+      "usual_dispatch_fill_pct": 92.5,
+      "usual_accepted_fill_pct": 92.0,
+      "usual_on_time_unit_fill_pct": 70.0,
+      "notes": ""
+    }
+  ],
+  "sku_count": 50,
+  "warehouse_count": 1,
+  "observation_months": 6,
+  "lead_time_days": 7,
+  "replenishment_cycle_days": 10,
+  "demand_volatility": 0.32,
+  "primary_pain": "unpredictability of demand",
+  "seeded_problem_family": "stock availability",
+  "constraint": "high launch and promotional volatility",
+  "hidden_tradeoff": "Needs measurable value within 90 days, not just dashboard visuals.",
+  "exception_types_claimed": [
+    "stock_shortfall",
+    "allocation_gap"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

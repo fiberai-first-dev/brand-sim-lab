@@ -3,6 +3,7 @@
 # lab/satisfaction_loop.py FAMILY_MODULES / FEATURE_TO_MODULES.
 id: fill_rate_otif
 title: Fill rate & OTIF
+pack: fill_rate
 one_liner: >
   Brands ship most units eventually but miss on-time, and can't see which
   step loses them.

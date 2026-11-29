@@ -1,0 +1,27 @@
+# Talk-only problem — no synthetic data pack, no demo stage.
+id: talk_only_discovery
+title: Talk-only discovery
+pack: null
+one_liner: >
+  A conversation-only discovery problem with no brand data or demo app.
+summary: >
+  Use this when you want pitch / Q&A / close without generating synthetic
+  datasets or running a demo stage.
+interview_focus: |
+  Confirm channels, SKU count, warehouses, lead times, and the primary
+  operational pain in the brand's own words.
+known_features:
+  - Discovery conversation
+family_to_feature: {}
+family_modules: {}
+feature_to_modules:
+  Discovery conversation:
+    - discovery
+default_modules:
+  - discovery
+slots_needed:
+  - channels
+  - sku_count
+  - warehouses
+  - lead_time_days
+  - primary_pain

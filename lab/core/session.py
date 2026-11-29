@@ -28,6 +28,8 @@ from .library import (
     load_library,
 )
 from .llm import BudgetMeter, live_call, live_parse
+from lab.packs import get_pack
+from lab.packs.base import ProblemPack
 
 LAB_ROOT = Path(__file__).resolve().parents[1]
 ALL_STAGES = ("context", "pitch", "qa", "demo", "change_round", "close")
@@ -1096,15 +1098,21 @@ class BrandSession:
         self.events = events
         self.client = client
         self.mode = experiment.run.mode
-        self.stages = experiment.active_stages()
+        try:
+            self.pack: ProblemPack | None = get_pack(problem.pack)
+        except KeyError as e:
+            raise SessionError(str(e)) from e
+        stages = experiment.active_stages()
+        # Talk-only problems never run a demo stage (no pack data / demo app).
+        if self.pack is None:
+            stages = [s for s in stages if s != "demo"]
+        self.stages = stages
         self.messages: list[dict[str, Any]] = []
-        # Dry-run never reads/writes library fact sheets — canned fill stays in the run folder.
-        if self.mode == "dry-run":
-            self.sheet = None
-        else:
-            self.sheet = _load_fact_sheet(
-                _library_fact_sheet_path(library, brand.id), brand.id
-            )
+        # Read library fact sheet when present (dry-run: read-only). Canned fill
+        # is used only when no library sheet exists; dry-run never writes the library.
+        self.sheet = _load_fact_sheet(
+            _library_fact_sheet_path(library, brand.id), brand.id
+        )
         self.turn = 0
         self.close_payload: dict[str, Any] | None = None
         self.change_requests: list[dict[str, Any]] = []
@@ -1112,6 +1120,8 @@ class BrandSession:
         # This-run answers the brand must not contradict (slot values + raw replies).
         self.run_slot_answers: dict[str, Any] = {}
         self._context_brand_replies: list[str] = []
+        self.data_dir: Path | None = None
+        self.data_fingerprint: str = ""
 
     def _next_turn(self) -> int:
         self.turn += 1
@@ -1201,6 +1211,73 @@ class BrandSession:
         for k, v in values.items():
             if _is_filled(v) and k not in self.run_slot_answers:
                 self.run_slot_answers[k] = v
+
+    def _pack_data_dir(self) -> Path:
+        """Live → library brands/data; dry-run → run folder (don't overwrite library packs)."""
+        if self.mode == "dry-run":
+            return self.run_dir / "data" / self.brand.id / self.problem.id
+        return (
+            self.library.root
+            / "brands"
+            / "data"
+            / self.brand.id
+            / self.problem.id
+        )
+
+    def _fingerprint_block(self) -> str:
+        if not self.data_fingerprint:
+            return ""
+        return (
+            "\nBrand KPI fingerprint (from pack data — use as grounding, "
+            f"do not invent numbers):\n{self.data_fingerprint}\n"
+        )
+
+    def _ensure_pack_data(self) -> None:
+        """After context: generate pack data from the locked fact sheet (if any)."""
+        if self.pack is None:
+            return
+        if self.sheet is None:
+            self._record(
+                stage="context",
+                speaker="lab",
+                role="system",
+                text="Pack data skipped — no fact sheet available.",
+                model="system",
+            )
+            return
+        if not _is_filled(self.sheet.slots.get("channels")):
+            self._record(
+                stage="context",
+                speaker="lab",
+                role="system",
+                text="Pack data skipped — channels not locked on the fact sheet yet.",
+                model="system",
+            )
+            return
+        out_dir = self._pack_data_dir()
+        try:
+            self.data_dir = self.pack.generate_data(
+                self.brand, self.sheet, self.problem, out_dir
+            )
+            self.data_fingerprint = self.pack.fingerprint(self.data_dir)
+            note = f"Pack data ready at {self.data_dir}."
+            if self.data_fingerprint:
+                note += f" KPI fingerprint: {self.data_fingerprint}"
+            self._record(
+                stage="context",
+                speaker="lab",
+                role="system",
+                text=note,
+                model="system",
+            )
+        except Exception as e:  # noqa: BLE001 — never fail the brand on pack data
+            self._record(
+                stage="context",
+                speaker="lab",
+                role="system",
+                text=f"Pack data failed: {e}",
+                model="system",
+            )
 
     def _extract_slots_live(
         self, *, slot_names: list[str], brand_replies: str
@@ -1417,12 +1494,14 @@ class BrandSession:
                     text=f"DRIFT: {note}",
                     model="system",
                 )
+            self._ensure_pack_data()
             return
 
         if self.mode == "dry-run":
             self._context_fill_dry(missing)
         else:
             self._context_fill_live(missing)
+        self._ensure_pack_data()
 
     def _context_fill_dry(self, missing: list[str]) -> None:
         roles = self.experiment.conversation.roles
@@ -1807,6 +1886,7 @@ class BrandSession:
     def stage_qa(self) -> None:
         n = self.experiment.conversation.qa_turns
         roles = self.experiment.conversation.roles
+        fp = self._fingerprint_block()
         for t in range(1, n + 1):
             role = _role_for_turn(roles, t)
             brand_text, bmodel, btokens, bcost = self._brand_reply(
@@ -1815,6 +1895,7 @@ class BrandSession:
                 prompt=(
                     f"Q&A turn {t}/{n}. Proposal on the table:\n"
                     f"{_proposal_pitch_block(self.proposal)}\n"
+                    f"{fp}"
                     f"Transcript:\n{self._history()}\n"
                     f"Ask an objection or clarifying question as {role}."
                 ),
@@ -1832,6 +1913,7 @@ class BrandSession:
                 stage="qa",
                 prompt=(
                     f"{_proposal_pitch_block(self.proposal)}\n"
+                    f"{fp}"
                     f"Transcript:\n{self._history()}\n"
                     "Reply to the latest brand question. Stay inside the proposal."
                 ),
@@ -1852,6 +1934,9 @@ class BrandSession:
 
     def stage_demo(self) -> None:
         snapshot = _demo_snapshot_from_library(self.proposal, self.sheet)
+        fp = self._fingerprint_block()
+        if fp:
+            snapshot = snapshot + "\n" + fp.strip()
         self._record(
             stage="demo",
             speaker="lab",
@@ -1895,12 +1980,14 @@ class BrandSession:
     def stage_change_round(self) -> None:
         rounds = max(1, self.experiment.conversation.change_rounds)
         policy = self.proposal.change_policy
+        fp = self._fingerprint_block()
         for r in range(1, rounds + 1):
             role = _role_for_turn(self.experiment.conversation.roles, r)
             fy_text, model, tokens, cost = self._fybud_reply(
                 stage="change_round",
                 prompt=(
                     f"{_proposal_pitch_block(self.proposal)}\n"
+                    f"{fp}"
                     f"Change round {r}/{rounds}. Invite requests within policy."
                 ),
                 instructions=(
@@ -1920,7 +2007,10 @@ class BrandSession:
             brand_text, bmodel, btokens, bcost = self._brand_reply(
                 stage="change_round",
                 role=role,
-                prompt=f"FyBud:\n{fy_text}\nRequest concrete changes as {role}.",
+                prompt=(
+                    f"FyBud:\n{fy_text}\n{fp}"
+                    f"Request concrete changes as {role}."
+                ),
             )
             self._record(
                 stage="change_round",
@@ -2055,6 +2145,17 @@ class BrandSession:
         }
 
     def run(self) -> dict[str, Any]:
+        if self.pack is None:
+            self._record(
+                stage="context",
+                speaker="lab",
+                role="system",
+                text=(
+                    "Talk-only problem (pack: null) — no synthetic data and "
+                    "no demo stage for this run."
+                ),
+                model="system",
+            )
         dispatch = {
             "context": self.stage_context,
             "pitch": self.stage_pitch,

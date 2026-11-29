@@ -237,6 +237,20 @@ class ProblemSpec(BaseModel):
     feature_to_modules: dict[str, list[str]] = Field(default_factory=dict)
     default_modules: list[str] = Field(default_factory=list)
     slots_needed: list[str] = Field(min_length=1)
+    pack: str | None = Field(
+        default=None,
+        description="Problem pack id (e.g. fill_rate), or null for talk-only runs",
+    )
+
+    @field_validator("pack", mode="before")
+    @classmethod
+    def _pack_null(cls, v: Any) -> str | None:
+        if v is None:
+            return None
+        text = str(v).strip()
+        if not text or text.lower() in ("null", "none", "~"):
+            return None
+        return text
 
     @model_validator(mode="after")
     def _cross_refs(self) -> ProblemSpec:

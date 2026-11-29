@@ -1,0 +1,20 @@
+name: talk_only_smoke
+brands:
+  ids: [B01]
+problem: talk_only_discovery
+proposal: lean_action_engine_v1
+conversation:
+  qa_turns: 1
+  roles: [Operations Lead]
+  demo: true
+  change_rounds: 0
+  close: commitment
+  stages: [context, pitch, qa, demo, close]
+run:
+  mode: dry-run
+  budget_usd: 0.05
+  brand_model: gpt-4o-mini
+  interviewer_model: gpt-5-mini
+  seed: 7
+  repeats: 1
+  max_parallel: 1

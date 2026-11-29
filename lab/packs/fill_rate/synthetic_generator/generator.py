@@ -11,10 +11,11 @@ import random
 from datetime import date, timedelta
 from pathlib import Path
 
-from profile_schema import OperatingProfile
+from lab.profile_schema import OperatingProfile
 
-ROOT = Path(__file__).resolve().parents[1]
-BRANDS_ROOT = ROOT.parent / "brands"
+# lab/packs/fill_rate/synthetic_generator/generator.py → repo root
+ROOT = Path(__file__).resolve().parents[4]
+BRANDS_ROOT = ROOT / "brands"
 
 
 def _seed(brand_id: str) -> int:
@@ -443,7 +444,7 @@ def generate_brand_dataset(profile: OperatingProfile, out_dir: Path | None = Non
     (out_dir / "DATASET_MANIFEST.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
     )
-    (out_dir.parent / "operating_profile.json").write_text(
+    (out_dir / "operating_profile.json").write_text(
         profile.model_dump_json(indent=2), encoding="utf-8"
     )
     return out_dir
