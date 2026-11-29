@@ -72,12 +72,16 @@ class TestLibraryLoad(unittest.TestCase):
                 "primary_pain": "bestseller stockouts across quick commerce",
                 "sku_mix": ["bestsellers", "seasonal flavours"],
             },
-            source_turn_ids=["phase_a_r1", "phase_a_r2"],
+            source_turn_ids={
+                "channels": ["phase_a_r1", "phase_a_r2"],
+                "sku_count": ["phase_a_r1"],
+            },
             filled_at="2026-11-29T12:00:00Z",
             locked=False,
         )
         self.assertEqual(sheet.brand_id, "B01")
         self.assertFalse(sheet.locked)
+        self.assertEqual(sheet.source_turn_ids["channels"], ["phase_a_r1", "phase_a_r2"])
 
     def test_fact_sheet_rejects_unknown_slot(self):
         with self.assertRaises(Exception):

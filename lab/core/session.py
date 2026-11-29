@@ -282,16 +282,28 @@ def _open_questions_block(slot_names: list[str]) -> str:
     return "\n".join(lines)
 
 
+def _sentence_containing(text: str, needles: tuple[str, ...]) -> str | None:
+    """Return the full sentence that contains any needle (never a fixed-width cut)."""
+    if not text or not text.strip():
+        return None
+    parts = re.split(r"(?<=[.!?])\s+", text.strip())
+    # Also split on newlines as soft sentence boundaries.
+    sentences: list[str] = []
+    for part in parts:
+        sentences.extend(s.strip() for s in part.split("\n") if s.strip())
+    lowered_needles = [n.lower() for n in needles if n and str(n).strip()]
+    for sent in sentences:
+        low = sent.lower()
+        if any(n in low for n in lowered_needles):
+            return sent.strip()
+    return None
+
+
 def _snippet_around(text: str, keywords: tuple[str, ...], limit: int = 120) -> str:
-    low = text.lower()
-    for kw in keywords:
-        idx = low.find(kw)
-        if idx >= 0:
-            start = max(0, idx - 40)
-            end = min(len(text), idx + len(kw) + 80)
-            snippet = text[start:end].strip().replace("\n", " ")
-            return snippet[:limit]
-    # Fall back to a short head of the brand text.
+    """Deprecated cut helper — prefer `_sentence_containing` for evidence."""
+    sent = _sentence_containing(text, keywords)
+    if sent:
+        return sent
     return text.strip().replace("\n", " ")[:limit]
 
 
@@ -350,10 +362,10 @@ def _derive_demand_volatility(
     value = _level_to_numeric(level, float(slot.min), float(slot.max))
     # Clamp into range.
     value = min(float(slot.max), max(float(slot.min), value))
-    quote = _snippet_around(
+    quote = _sentence_containing(
         brand_text,
         ("swing", "volatil", "demand", "campaign", "stable", "steady", "calm"),
-    )
+    ) or brand_text.strip()
     return value, f"derived from: {quote}"
 
 
@@ -372,34 +384,34 @@ def _derive_replenishment_cycle_days(
     )
     if m:
         days = int(m.group(1))
-        quote = _snippet_around(brand_text, ("every",))
+        quote = _sentence_containing(brand_text, ("every",))
     elif "biweekly" in low or "every two weeks" in low or "fortnight" in low:
         days = 14
-        quote = _snippet_around(brand_text, ("biweekly", "two weeks", "fortnight"))
+        quote = _sentence_containing(brand_text, ("biweekly", "two weeks", "fortnight"))
     elif "weekly" in low or "every week" in low:
         days = 7
-        quote = _snippet_around(brand_text, ("week",))
+        quote = _sentence_containing(brand_text, ("week",))
     elif "monthly" in low or "every month" in low:
         days = 30
-        quote = _snippet_around(brand_text, ("month",))
+        quote = _sentence_containing(brand_text, ("month",))
     elif "daily" in low or "every day" in low:
         days = 1
-        quote = _snippet_around(brand_text, ("daily", "every day"))
+        quote = _sentence_containing(brand_text, ("daily", "every day"))
     elif any(w in low for w in ("reorder often", "replenish often", "frequent reorder")):
         days = lo
-        quote = _snippet_around(brand_text, ("often", "frequent"))
+        quote = _sentence_containing(brand_text, ("often", "frequent"))
     elif any(w in low for w in ("slow replenish", "infrequent", "rarely reorder")):
         days = hi
-        quote = _snippet_around(brand_text, ("slow", "infrequent", "rarely"))
+        quote = _sentence_containing(brand_text, ("slow", "infrequent", "rarely"))
     elif any(w in low for w in ("reorder", "replenish", "restock", "cycle")):
         # Mentioned but no clear cadence → mid of range
         days = int(round((lo + hi) / 2))
-        quote = _snippet_around(brand_text, ("reorder", "replenish", "restock", "cycle"))
+        quote = _sentence_containing(brand_text, ("reorder", "replenish", "restock", "cycle"))
 
     if days is None:
         return None, None
     days = min(hi, max(lo, days))
-    return days, f"derived from: {quote or brand_text[:120].strip()}"
+    return days, f"derived from: {quote or brand_text.strip()}"
 
 
 def _derive_slots(
@@ -455,8 +467,39 @@ def _chunk_slots(slot_names: list[str], max_turns: int = MAX_CONTEXT_FYBUD_TURNS
     return [c for c in chunks if c]
 
 
-def _match_candidate(value: str, candidates: list[str]) -> str | None:
+# Synonyms → canonical labels (applied before candidate matching).
+_VALUE_SYNONYMS: dict[str, str] = {
+    "website": "Website",
+    "our website": "Website",
+    "own website": "Website",
+    "own site": "Website",
+    "our site": "Website",
+    "web site": "Website",
+    "d2c": "Website",
+    "d2c site": "Website",
+    "d2c store": "Website",
+    "shopify store": "Website",
+    "our shopify store": "Website",
+    "shopify site": "Website",
+}
+
+
+def _normalize_synonym(value: str) -> str:
     raw = value.strip()
+    if not raw:
+        return raw
+    key = re.sub(r"\s+", " ", raw.lower())
+    if key in _VALUE_SYNONYMS:
+        return _VALUE_SYNONYMS[key]
+    # Soft prefix/suffix forms: "our website shop", "website only"
+    for syn, canon in _VALUE_SYNONYMS.items():
+        if syn in key and len(syn) >= 4:
+            return canon
+    return raw
+
+
+def _match_candidate(value: str, candidates: list[str]) -> str | None:
+    raw = _normalize_synonym(value).strip()
     if not raw:
         return None
     low = raw.lower()
@@ -465,6 +508,10 @@ def _match_candidate(value: str, candidates: list[str]) -> str | None:
             return c
     for c in candidates:
         if c.lower() in low or low in c.lower():
+            return c
+    # Synonym canonical may itself be a candidate (e.g. Website).
+    for c in candidates:
+        if c.lower() == _normalize_synonym(raw).lower():
             return c
     return None
 
@@ -491,64 +538,102 @@ def _pick_raw_value(brand: BrandEntry, item: SlotValue) -> Any:
     return item.value_text
 
 
+def _split_list_items(value: Any) -> list[str] | None:
+    if isinstance(value, list):
+        return [str(x).strip() for x in value if str(x).strip()]
+    if isinstance(value, str):
+        parts = [p.strip() for p in re.split(r",|\band\b", value) if p.strip()]
+        return parts
+    return None
+
+
 def _validate_slot_value(
     brand: BrandEntry, name: str, value: Any
-) -> tuple[Any | None, str | None]:
-    """Return (normalized_value, error). error set ⇒ reject / follow up."""
+) -> tuple[Any | None, str | None, list[str]]:
+    """Return (normalized_value, error, new_values).
+
+    ``new_values`` are brand-stated items kept outside the candidate list (≤2).
+    Drop the slot only when nothing usable remains.
+    """
     if value is None:
-        return None, "not mentioned"
+        return None, "not mentioned", []
     slot = getattr(brand.slots, name)
     if isinstance(slot, NumericSlot):
         try:
             num = float(value)
         except (TypeError, ValueError):
-            return None, f"not a number ({value!r})"
+            return None, f"not a number ({value!r})", []
         if num < slot.min or num > slot.max:
-            return None, f"{num} outside allowed range {slot.min:g}-{slot.max:g}"
+            return None, f"{num} outside allowed range {slot.min:g}-{slot.max:g}", []
         if float(slot.min).is_integer() and float(slot.max).is_integer() and float(num).is_integer():
-            return int(num), None
-        return float(num), None
+            return int(num), None, []
+        return float(num), None, []
     if isinstance(slot, CandidateSlot):
         if slot.min is None and slot.max is None:
             if not isinstance(value, str):
                 value = str(value)
             matched = _match_candidate(value, slot.candidates)
             if matched is None:
-                # Free-text pain/etc. is ok if the brand stated something concrete.
-                text = value.strip()
+                text = _normalize_synonym(value).strip()
                 if len(text) < 4:
-                    return None, "too vague or empty"
-                return text, None
-            return matched, None
-        items: list[str]
-        if isinstance(value, list):
-            items = [str(x).strip() for x in value if str(x).strip()]
-        elif isinstance(value, str):
-            parts = [p.strip() for p in value.replace(" and ", ",").split(",")]
-            items = [p for p in parts if p]
-        else:
-            return None, f"expected a list of options, got {type(value).__name__}"
+                    return None, "too vague or empty", []
+                return text, None, []
+            return matched, None, []
+        items = _split_list_items(value)
+        if items is None:
+            return None, f"expected a list of options, got {type(value).__name__}", []
         normalized: list[str] = []
+        new_values: list[str] = []
         for item in items:
             matched = _match_candidate(item, slot.candidates)
-            if matched is None:
-                return None, f"{item!r} is not a realistic option for this brand"
-            if matched not in normalized:
-                normalized.append(matched)
-        lo = slot.min or 1
-        hi = slot.max or len(slot.candidates)
-        if len(normalized) < lo:
-            return None, f"need at least {lo} option(s), got {len(normalized)}"
-        if len(normalized) > hi:
-            normalized = normalized[:hi]
-        return normalized, None
-    return None, f"unknown slot type for {name}"
+            if matched is not None:
+                if matched not in normalized:
+                    normalized.append(matched)
+                continue
+            # Accept up to 2 clearly-stated values outside the candidate list.
+            canon = _normalize_synonym(item).strip()
+            if len(canon) < 2:
+                continue
+            # Prefer canonical label if it matches a candidate after synonym map.
+            rematch = _match_candidate(canon, slot.candidates)
+            if rematch is not None:
+                if rematch not in normalized:
+                    normalized.append(rematch)
+                continue
+            if len(new_values) >= 2:
+                continue
+            if canon not in normalized and canon not in new_values:
+                new_values.append(canon)
+                normalized.append(canon)
+        if not normalized:
+            return None, "nothing usable matched the brand's words", []
+        return normalized, None, new_values
+    return None, f"unknown slot type for {name}", []
+
+
+def _evidence_sentence(
+    brand_replies: str,
+    *,
+    needles: tuple[str, ...],
+    extractor_quote: str | None,
+    new_values: list[str] | None = None,
+) -> str:
+    """Full sentence the value came from; annotate out-of-list values as new."""
+    sentence = _sentence_containing(brand_replies, needles)
+    if not sentence and extractor_quote:
+        sentence = _sentence_containing(extractor_quote, needles) or extractor_quote.strip()
+    if not sentence:
+        sentence = "(no quote captured)"
+    if new_values:
+        return f"{sentence} [new: {', '.join(new_values)}]"
+    return sentence
 
 
 def _validate_extraction(
     brand: BrandEntry,
     slot_names: list[str],
     extracted: SlotExtraction,
+    brand_replies: str = "",
 ) -> tuple[dict[str, Any], dict[str, str], list[str]]:
     """Validate extraction against roster. Returns values, evidence, still_needed."""
     by_slot = {item.slot: item for item in extracted.items}
@@ -563,13 +648,27 @@ def _validate_extraction(
             continue
         raw = _pick_raw_value(brand, item)
         quote = (item.evidence or "").strip()
-        normalized, err = _validate_slot_value(brand, name, raw)
+        normalized, err, new_vals = _validate_slot_value(brand, name, raw)
         if err or normalized is None:
             values[name] = None
             still.append(name)
             continue
         values[name] = normalized
-        evidence[name] = quote or "(no quote captured)"
+        needles: list[str] = []
+        if isinstance(normalized, list):
+            needles.extend(str(x) for x in normalized)
+        else:
+            needles.append(str(normalized))
+        if isinstance(raw, list):
+            needles.extend(str(x) for x in raw)
+        elif isinstance(raw, str):
+            needles.append(raw)
+        evidence[name] = _evidence_sentence(
+            brand_replies,
+            needles=tuple(needles),
+            extractor_quote=quote or None,
+            new_values=new_vals or None,
+        )
     return values, evidence, still
 
 
@@ -580,6 +679,52 @@ _apply_extraction = _validate_extraction
 def _sheet_block(sheet: FactSheet) -> str:
     payload = yaml.safe_dump(sheet.slots, sort_keys=False, allow_unicode=True).strip()
     return "What you've told FyBud so far (locked fact sheet):\n" + payload
+
+
+def _stated_facts_block(
+    sheet: FactSheet | None,
+    *,
+    run_slot_answers: dict[str, Any] | None = None,
+    earlier_brand_replies: list[str] | None = None,
+) -> str:
+    """Locked slots + this-run answers the brand must not contradict."""
+    facts: dict[str, Any] = {}
+    if sheet:
+        for k, v in sheet.slots.items():
+            if _is_filled(v):
+                facts[k] = v
+    for k, v in (run_slot_answers or {}).items():
+        if _is_filled(v) and k not in facts:
+            facts[k] = v
+    lines: list[str] = []
+    if facts or earlier_brand_replies:
+        lines.append("Facts you have already stated — never contradict them:")
+    if facts:
+        for k, v in facts.items():
+            lines.append(f"- {k}: {v}")
+    if earlier_brand_replies:
+        lines.append("Your earlier answers this run:")
+        for reply in earlier_brand_replies:
+            lines.append(f'"""{reply}"""')
+    return "\n".join(lines)
+
+
+def _merge_source_turn_ids(
+    prior: dict[str, list[str]] | None,
+    *,
+    slot_names: list[str],
+    turn_ids: list[str],
+) -> dict[str, list[str]]:
+    """Append this-run turn ids onto each named slot; never wipe prior ids."""
+    out: dict[str, list[str]] = {
+        k: list(v) for k, v in (prior or {}).items() if isinstance(v, list)
+    }
+    for name in slot_names:
+        existing = out.setdefault(name, [])
+        for tid in turn_ids:
+            if tid and tid not in existing:
+                existing.append(tid)
+    return out
 
 
 def _persona_block(brand: BrandEntry) -> str:
@@ -670,18 +815,24 @@ def _detect_drift(sheet: FactSheet, brand_text: str) -> list[str]:
 
 
 def _extract_slots_dry(
-    brand: BrandEntry, missing: list[str], source_turn_ids: list[str]
+    brand: BrandEntry,
+    missing: list[str],
+    source_turn_ids: dict[str, list[str]] | list[str],
 ) -> FactSheet:
     """Dry-run only: fill from roster hints."""
     slots = {name: _slot_hint_value(brand, name) for name in missing}
     evidence = {name: "(dry-run hint)" for name in missing}
     locked_slots = sorted(k for k, v in slots.items() if _is_filled(v))
+    if isinstance(source_turn_ids, list):
+        per_slot = {name: list(source_turn_ids) for name in locked_slots}
+    else:
+        per_slot = {k: list(v) for k, v in source_turn_ids.items()}
     return FactSheet(
         brand_id=brand.id,
         slots=slots,
         evidence=evidence,
         locked_slots=locked_slots,
-        source_turn_ids=source_turn_ids,
+        source_turn_ids=per_slot,
         filled_at=datetime.now(timezone.utc).isoformat(),
         locked=True,
     )
@@ -735,6 +886,9 @@ class BrandSession:
         self.close_payload: dict[str, Any] | None = None
         self.change_requests: list[dict[str, Any]] = []
         self._dry_counters: dict[str, int] = {}
+        # This-run answers the brand must not contradict (slot values + raw replies).
+        self.run_slot_answers: dict[str, Any] = {}
+        self._context_brand_replies: list[str] = []
 
     def _next_turn(self) -> int:
         self.turn += 1
@@ -786,6 +940,11 @@ class BrandSession:
         prompt: str,
         private_slots: list[str] | None = None,
     ) -> tuple[str, str, int, float]:
+        stated = _stated_facts_block(
+            self.sheet,
+            run_slot_answers=self.run_slot_answers,
+            earlier_brand_replies=list(self._context_brand_replies),
+        )
         if self.mode == "dry-run":
             text = self._canned_brand(stage=stage, role=role)
             return text, "dry-run", 0, 0.0
@@ -796,10 +955,10 @@ class BrandSession:
             f"{_persona_block(self.brand)}\n"
             "Answer in 2–5 concrete sentences of natural prose. This is a fictional brand."
         )
+        if stated:
+            instructions += "\n\n" + stated
         if private_slots:
             instructions += "\n\n" + _private_realism_block(self.brand, private_slots)
-        if self.sheet and self.sheet.locked:
-            instructions += "\n\n" + _sheet_block(self.sheet)
         text, tin, tout, cost = live_call(
             self.client,
             model=self.experiment.run.brand_model,
@@ -809,6 +968,16 @@ class BrandSession:
             meter=self.meter,
         )
         return text, self.experiment.run.brand_model, tin + tout, cost
+
+    def _note_brand_context_reply(self, text: str) -> None:
+        cleaned = (text or "").strip()
+        if cleaned:
+            self._context_brand_replies.append(cleaned)
+
+    def _remember_run_slots(self, values: dict[str, Any]) -> None:
+        for k, v in values.items():
+            if _is_filled(v) and k not in self.run_slot_answers:
+                self.run_slot_answers[k] = v
 
     def _extract_slots_live(
         self, *, slot_names: list[str], brand_replies: str
@@ -1050,6 +1219,7 @@ class BrandSession:
             role=role,
             prompt=f"FyBud asked:\n{fy_text}",
         )
+        self._note_brand_context_reply(brand_text)
         brand_event = self._record(
             stage="context",
             speaker=f"{self.brand.identity.name} — {role}",
@@ -1059,14 +1229,12 @@ class BrandSession:
             tokens=btokens,
             cost_usd=bcost,
         )
-        filled = _extract_slots_dry(
-            self.brand,
-            missing,
-            source_turn_ids=[
-                f"{self.run_id}:{self.brand.id}:{fy_event['turn']}",
-                f"{self.run_id}:{self.brand.id}:{brand_event['turn']}",
-            ],
-        )
+        run_turn_ids = [
+            f"{self.run_id}:{self.brand.id}:{fy_event['turn']}",
+            f"{self.run_id}:{self.brand.id}:{brand_event['turn']}",
+        ]
+        filled = _extract_slots_dry(self.brand, missing, source_turn_ids={})
+        prior_turns = dict(self.sheet.source_turn_ids) if self.sheet else {}
         if self.sheet and self.sheet.slots:
             merged = {k: v for k, v in self.sheet.slots.items() if _is_filled(v)}
             for k, v in filled.slots.items():
@@ -1079,7 +1247,12 @@ class BrandSession:
             )
         else:
             filled.locked_slots = sorted(k for k, v in filled.slots.items() if _is_filled(v))
+        newly = [k for k, v in filled.slots.items() if _is_filled(v)]
+        filled.source_turn_ids = _merge_source_turn_ids(
+            prior_turns, slot_names=newly, turn_ids=run_turn_ids
+        )
         filled.locked = len(_missing_slots(filled, self.problem.slots_needed)) == 0
+        self._remember_run_slots(filled.slots)
         self.sheet = filled
         path = _persist_fact_sheet(
             mode=self.mode,
@@ -1101,7 +1274,7 @@ class BrandSession:
     def _context_fill_live(self, missing: list[str]) -> None:
         """Real interview ≤3 FyBud turns, then structured extract + one follow-up."""
         roles = self.experiment.conversation.roles
-        source_turn_ids: list[str] = []
+        run_turn_ids: list[str] = []
         askable = _askable_slots(missing)
         derived_needed = [s for s in missing if s in DERIVED_SLOTS]
         fy_instructions = (
@@ -1138,7 +1311,7 @@ class BrandSession:
                 tokens=tokens,
                 cost_usd=cost,
             )
-            source_turn_ids.append(f"{self.run_id}:{self.brand.id}:{fy_event['turn']}")
+            run_turn_ids.append(f"{self.run_id}:{self.brand.id}:{fy_event['turn']}")
             brand_text, bmodel, btokens, bcost = self._brand_reply(
                 stage="context",
                 role=role,
@@ -1149,6 +1322,7 @@ class BrandSession:
                     "Reply naturally in prose."
                 ),
             )
+            self._note_brand_context_reply(brand_text)
             brand_event = self._record(
                 stage="context",
                 speaker=f"{self.brand.identity.name} — {role}",
@@ -1158,7 +1332,7 @@ class BrandSession:
                 tokens=btokens,
                 cost_usd=bcost,
             )
-            source_turn_ids.append(f"{self.run_id}:{self.brand.id}:{brand_event['turn']}")
+            run_turn_ids.append(f"{self.run_id}:{self.brand.id}:{brand_event['turn']}")
 
         brand_only = _brand_context_replies(self.messages)
         values: dict[str, Any] = {}
@@ -1189,7 +1363,10 @@ class BrandSession:
                 tokens=etokens,
                 cost_usd=ecost,
             )
-            values, evidence, still = _validate_extraction(self.brand, askable, extracted)
+            values, evidence, still = _validate_extraction(
+                self.brand, askable, extracted, brand_replies=brand_only
+            )
+            self._remember_run_slots(values)
 
         still_askable = _askable_slots(still)
         if still_askable:
@@ -1213,7 +1390,7 @@ class BrandSession:
                 tokens=tokens,
                 cost_usd=cost,
             )
-            source_turn_ids.append(f"{self.run_id}:{self.brand.id}:{fy_event['turn']}")
+            run_turn_ids.append(f"{self.run_id}:{self.brand.id}:{fy_event['turn']}")
             brand_text, bmodel, btokens, bcost = self._brand_reply(
                 stage="context",
                 role=role,
@@ -1223,6 +1400,7 @@ class BrandSession:
                     "Answer the missing points naturally in prose."
                 ),
             )
+            self._note_brand_context_reply(brand_text)
             brand_event = self._record(
                 stage="context",
                 speaker=f"{self.brand.identity.name} — {role}",
@@ -1232,7 +1410,7 @@ class BrandSession:
                 tokens=btokens,
                 cost_usd=bcost,
             )
-            source_turn_ids.append(f"{self.run_id}:{self.brand.id}:{brand_event['turn']}")
+            run_turn_ids.append(f"{self.run_id}:{self.brand.id}:{brand_event['turn']}")
             brand_only = _brand_context_replies(self.messages)
             extracted2, emodel, etokens, ecost, err2 = self._extract_slots_live(
                 slot_names=still_askable, brand_replies=brand_only
@@ -1259,12 +1437,16 @@ class BrandSession:
                     cost_usd=ecost,
                 )
                 values2, evidence2, still = _validate_extraction(
-                    self.brand, still_askable, extracted2
+                    self.brand,
+                    still_askable,
+                    extracted2,
+                    brand_replies=brand_only,
                 )
                 for k, v in values2.items():
                     if v is not None and not _is_filled(values.get(k)):
                         values[k] = v
                 evidence.update(evidence2)
+                self._remember_run_slots(values2)
 
         # Derive volatility / replenishment from brand prose — never asked directly.
         derived_vals, derived_ev = _derive_slots(self.brand, brand_only, derived_needed)
@@ -1272,6 +1454,7 @@ class BrandSession:
             if _is_filled(v) and not _is_filled(values.get(k)):
                 values[k] = v
         evidence.update(derived_ev)
+        self._remember_run_slots(derived_vals)
 
         # Merge onto prior sheet: filled/locked slots never change.
         prior = {
@@ -1281,20 +1464,31 @@ class BrandSession:
         }
         prior_ev = dict(self.sheet.evidence) if self.sheet else {}
         prior_locked = list(self.sheet.locked_slots) if self.sheet else []
+        prior_turns = (
+            {k: list(v) for k, v in self.sheet.source_turn_ids.items()}
+            if self.sheet
+            else {}
+        )
         for name, v in prior.items():
             if name not in prior_locked:
                 prior_locked.append(name)
 
+        newly_filled: list[str] = []
         for name in self.problem.slots_needed:
             if name in prior_locked or _is_filled(prior.get(name)):
                 continue  # individually locked — never overwrite
             if _is_filled(values.get(name)):
                 prior[name] = values[name]
                 prior_locked.append(name)
+                newly_filled.append(name)
                 if name in evidence:
                     prior_ev[name] = evidence[name]
             elif name not in prior:
                 prior[name] = None
+
+        source_turn_ids = _merge_source_turn_ids(
+            prior_turns, slot_names=newly_filled, turn_ids=run_turn_ids
+        )
 
         still_needed = _missing_slots(
             FactSheet(brand_id=self.brand.id, slots=prior), self.problem.slots_needed

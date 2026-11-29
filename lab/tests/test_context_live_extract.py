@@ -29,6 +29,8 @@ from lab.core.session import (  # noqa: E402
     _derive_slots,
     _load_fact_sheet,
     _run_fact_sheet_path,
+    _stated_facts_block,
+    _validate_slot_value,
     load_experiment,
 )
 
@@ -78,18 +80,57 @@ def _channels_extraction(slot_names: list[str] | None = None) -> SlotExtraction:
     return SlotExtraction(items=items)
 
 
+WEBSITE_BRAND_REPLY = "We sell on our website, Amazon and Flipkart"
+
+
+def _website_channels_extraction(slot_names: list[str] | None = None) -> SlotExtraction:
+    names = slot_names or list(
+        _askable_slots(
+            [
+                "channels",
+                "sku_mix",
+                "sku_count",
+                "warehouses",
+                "lead_time_days",
+                "replenishment_cycle_days",
+                "demand_volatility",
+                "primary_pain",
+            ]
+        )
+    )
+    items = [_null_item(s) for s in names]
+    for i, s in enumerate(names):
+        if s == "channels":
+            items[i] = SlotValue(
+                slot="channels",
+                value_text=None,
+                value_list=["our website", "Amazon", "Flipkart"],
+                value_number=None,
+                evidence=WEBSITE_BRAND_REPLY,
+            )
+    return SlotExtraction(items=items)
+
+
 class FakeResponses:
     """Minimal stand-in for client.responses (create + parse)."""
 
-    def __init__(self, brand_text: str = BRAND_REPLY):
+    def __init__(
+        self,
+        brand_text: str = BRAND_REPLY,
+        *,
+        extraction: SlotExtraction | None = None,
+    ):
         self.create_calls = 0
         self.parse_calls = 0
         self.last_brand_prompt = ""
+        self.last_brand_instructions = ""
+        self.brand_instructions: list[str] = []
         self.last_parse_format = None
         self.last_parse_input = ""
         self.parse_max_outputs: list[int] = []
         self.parse_reasoning: list[object] = []
         self.brand_text = brand_text
+        self.extraction = extraction
 
     def create(self, **kwargs):
         self.create_calls += 1
@@ -98,6 +139,8 @@ class FakeResponses:
             "You are the " in instructions and "fictional brand" in instructions.lower()
         ):
             self.last_brand_prompt = kwargs.get("input") or ""
+            self.last_brand_instructions = instructions
+            self.brand_instructions.append(instructions)
             return SimpleNamespace(output_text=self.brand_text, usage=_Usage())
         text = (
             "Which channels do you sell on, and which matter most? "
@@ -114,8 +157,9 @@ class FakeResponses:
         # Extractor must only see brand replies, never FyBud questions.
         self_assert_brand_only = self.last_parse_input
         assert "Which channels do you sell on" not in self_assert_brand_only
+        parsed = self.extraction if self.extraction is not None else _channels_extraction()
         return SimpleNamespace(
-            output_parsed=_channels_extraction(),
+            output_parsed=parsed,
             usage=_Usage(),
             status="completed",
         )
@@ -248,10 +292,17 @@ class TestLiveContextExtract(unittest.TestCase):
             assert sheet is not None
             self.assertEqual(set(sheet.slots["channels"]), {"Blinkit", "Amazon"})
             quote = sheet.evidence.get("channels", "")
-            self.assertEqual(quote, BRAND_QUOTE)
+            # Evidence is the full sentence, never a fixed-width cut.
+            self.assertEqual(
+                quote,
+                "We sell mainly on Blinkit and Amazon — those two matter most for us right now.",
+            )
             self.assertIn(quote, BRAND_REPLY)
             self.assertNotEqual(quote, "(dry-run hint)")
             self.assertNotIn("Shopify", sheet.slots["channels"])
+            self.assertIsInstance(sheet.source_turn_ids, dict)
+            self.assertIn("channels", sheet.source_turn_ids)
+            self.assertGreaterEqual(len(sheet.source_turn_ids["channels"]), 1)
         finally:
             tmp.cleanup()
 
@@ -360,6 +411,7 @@ class TestLiveContextExtract(unittest.TestCase):
             },
             evidence={"channels": "prior locked quote"},
             locked_slots=["channels"],
+            source_turn_ids={"channels": ["prior_run:B01:2"]},
             locked=False,
         )
         # Fake client would extract Blinkit/Amazon — must not overwrite locked channels
@@ -380,6 +432,87 @@ class TestLiveContextExtract(unittest.TestCase):
             self.assertIn("channels", sheet.locked_slots)
             # Extractor may have run for other null slots, but channels stay put
             self.assertNotEqual(set(sheet.slots["channels"]), {"Blinkit", "Amazon"})
+            # Prior per-slot turn ids are kept, not overwritten
+            self.assertEqual(sheet.source_turn_ids["channels"], ["prior_run:B01:2"])
+        finally:
+            tmp.cleanup()
+
+    def test_website_amazon_flipkart_channels(self):
+        """Brand said website + Amazon + Flipkart → keep Website (new) + matched."""
+        library = load_library()
+        brand = next(b for b in library.roster.brands if b.id == "B01")
+        self.assertNotIn("Website", brand.slots.channels.candidates)
+
+        # Unit: synonym + ≤2 new values
+        normalized, err, new_vals = _validate_slot_value(
+            brand, "channels", ["our website", "Amazon", "Flipkart"]
+        )
+        self.assertIsNone(err)
+        self.assertEqual(normalized, ["Website", "Amazon", "Flipkart"])
+        self.assertEqual(new_vals, ["Website"])
+
+        responses = FakeResponses(
+            brand_text=WEBSITE_BRAND_REPLY,
+            extraction=_website_channels_extraction(),
+        )
+        tmp, _brand, client, _run_dir, sheet_path, sheet = _run_live_context(
+            "B01", client=FakeOpenAI(responses)
+        )
+        try:
+            assert sheet is not None
+            self.assertEqual(sheet.slots["channels"], ["Website", "Amazon", "Flipkart"])
+            ev = sheet.evidence.get("channels", "")
+            self.assertEqual(ev, f"{WEBSITE_BRAND_REPLY} [new: Website]")
+            self.assertIn("channels", sheet.locked_slots)
+            self.assertTrue(sheet_path.is_file())
+        finally:
+            tmp.cleanup()
+
+    def test_brand_turns_get_stated_facts(self):
+        """Later brand turns must see locked slots + earlier replies from this run."""
+        preseed = FactSheet(
+            brand_id="B01",
+            slots={
+                "channels": None,
+                "sku_mix": None,
+                "sku_count": None,
+                "warehouses": 3,
+                "lead_time_days": None,
+                "replenishment_cycle_days": None,
+                "demand_volatility": None,
+                "primary_pain": None,
+            },
+            evidence={"warehouses": "We operate three warehouses."},
+            locked_slots=["warehouses"],
+            locked=False,
+        )
+        responses = FakeResponses()
+        tmp, _brand, client, _run_dir, library, session = _make_live_session(
+            brand_id="B01",
+            client=FakeOpenAI(responses),
+            preseed=preseed,
+        )
+        try:
+            session.stage_context()
+            # At least the second brand turn (if any) or every brand turn after
+            # the first reply should see the stated-facts framing.
+            self.assertGreaterEqual(len(responses.brand_instructions), 1)
+            later = responses.brand_instructions[1:] or responses.brand_instructions
+            joined = "\n".join(later)
+            self.assertIn("never contradict them", joined.lower())
+            self.assertIn("warehouses", joined.lower())
+            self.assertIn("3", joined)
+            # After the first brand reply, earlier answers are also injected.
+            if len(responses.brand_instructions) >= 2:
+                self.assertIn(BRAND_REPLY, responses.brand_instructions[1])
+            block = _stated_facts_block(
+                preseed,
+                run_slot_answers={},
+                earlier_brand_replies=[BRAND_REPLY],
+            )
+            self.assertIn("Facts you have already stated", block)
+            self.assertIn("warehouses: 3", block)
+            self.assertIn(BRAND_REPLY, block)
         finally:
             tmp.cleanup()
 

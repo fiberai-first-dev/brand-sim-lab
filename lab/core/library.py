@@ -165,7 +165,10 @@ class FactSheet(BaseModel):
         default_factory=list,
         description="Slots that already have a value and must not change in later runs",
     )
-    source_turn_ids: list[str] = Field(default_factory=list)
+    source_turn_ids: dict[str, list[str]] = Field(
+        default_factory=dict,
+        description="Per-slot list of turn ids that contributed evidence (appended across runs)",
+    )
     filled_at: datetime | str | None = None
     locked: bool = False
 
@@ -175,6 +178,26 @@ class FactSheet(BaseModel):
         if not v or not str(v).strip():
             raise ValueError("brand_id cannot be empty")
         return str(v).strip()
+
+    @field_validator("source_turn_ids", mode="before")
+    @classmethod
+    def _coerce_source_turn_ids(cls, v: Any) -> dict[str, list[str]]:
+        # Legacy sheets stored a flat list of turn ids — drop to {} (can't attribute).
+        if v is None:
+            return {}
+        if isinstance(v, list):
+            return {}
+        if isinstance(v, dict):
+            out: dict[str, list[str]] = {}
+            for k, ids in v.items():
+                if isinstance(ids, list):
+                    out[str(k)] = [str(x) for x in ids]
+                elif ids is None:
+                    out[str(k)] = []
+                else:
+                    out[str(k)] = [str(ids)]
+            return out
+        return {}
 
     @model_validator(mode="after")
     def _known_slots(self) -> FactSheet:
@@ -190,6 +213,11 @@ class FactSheet(BaseModel):
         if bad_ev:
             raise ValueError(
                 "evidence has unknown slot name(s): " + ", ".join(bad_ev)
+            )
+        bad_turns = sorted(set(self.source_turn_ids) - KNOWN_SLOT_NAMES)
+        if bad_turns:
+            raise ValueError(
+                "source_turn_ids has unknown slot name(s): " + ", ".join(bad_turns)
             )
         return self
 
