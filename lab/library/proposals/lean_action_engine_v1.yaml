@@ -1,5 +1,4 @@
 # Solution proposal: Lean Owner & Action Recommendation Engine (POC v1).
-# Capabilities from docs/FyBud_Lean_Action_Engine_Build_Spec.md.
 id: lean_action_engine_v1
 title: Lean Owner & Action Recommendation Engine
 version: v1
@@ -8,6 +7,26 @@ summary: >
   Read-only recommendation extension on top of fill-rate / OTIF diagnosis.
   Converts evidence-backed exceptions into ranked, brand-specific action cards
   with owner, playbook, and observational outcomes — no ticket system.
+pitch: |
+  Read-only tool. Ranks the top 3 fixes for fill-rate loss, names an owner role
+  per cause, and measures before/after. No tickets, no ERP writeback.
+asks:
+  - Would you pilot this for 30 days on one channel?
+  - What would you pay per month?
+  - What data would you refuse to share?
+close_questions:
+  - id: pilot_score
+    prompt: On a scale of 1–5, how likely are you to pilot this as described?
+  - id: commit_time_and_data
+    prompt: >
+      Will you give 2 hours of ops time next week and share the operational
+      data this tool needs for a pilot?
+  - id: price_reaction
+    prompt: What monthly price would feel fair for your stage, if any?
+  - id: data_wont_share
+    prompt: What data would you refuse to share with a vendor like this?
+  - id: top_objection
+    prompt: What is your single strongest objection to piloting?
 diagnosis_surfaces:
   - Channel fill vs on-time scorecard
   - Monthly KPIs

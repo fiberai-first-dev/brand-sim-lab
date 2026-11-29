@@ -3,10 +3,18 @@
 # lab/satisfaction_loop.py FAMILY_MODULES / FEATURE_TO_MODULES.
 id: fill_rate_otif
 title: Fill rate & OTIF
+one_liner: >
+  Brands ship most units eventually but miss on-time, and can't see which
+  step loses them.
 summary: >
   Separate accepted fill rate from on-time unit fill, diagnose avoidable
   shortfalls by SKU/channel, and map each seeded problem family to product
   modules without inventing uplift claims.
+interview_focus: |
+  Separate eventual fill from timeliness. Ask which step loses units.
+  Confirm channels, SKU mix, warehouse count, lead times, replenishment
+  cycle, demand volatility, and the primary operational pain in the brand's
+  own words.
 known_features:
   - SKU-level stockout RCA
   - Automated reorder alerts

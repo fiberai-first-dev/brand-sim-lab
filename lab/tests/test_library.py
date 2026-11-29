@@ -33,12 +33,16 @@ class TestLibraryLoad(unittest.TestCase):
         proposal = lib.proposals["lean_action_engine_v1"]
         self.assertEqual(proposal.problem_id, "fill_rate_otif")
         self.assertEqual(len(proposal.capabilities), 5)
+        self.assertTrue(proposal.pitch.strip())
+        self.assertGreaterEqual(len(proposal.asks), 1)
+        self.assertGreaterEqual(len(proposal.close_questions), 1)
         self.assertNotIn("demo_brief_sections", proposal.model_dump())
         self.assertEqual(
             set(proposal.change_policy.allowed),
             {"filters", "tab_order", "card_clarity", "export", "caveats"},
         )
         self.assertGreaterEqual(proposal.change_policy.max_per_round, 1)
+        self.assertTrue(lib.problems["fill_rate_otif"].interview_focus.strip())
 
         for brand in lib.roster.brands:
             self.assertTrue(brand.identity.id)

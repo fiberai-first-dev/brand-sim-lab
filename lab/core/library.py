@@ -188,6 +188,8 @@ class ProblemSpec(BaseModel):
     id: str
     title: str
     summary: str = ""
+    one_liner: str = ""
+    interview_focus: str = ""
     known_features: list[str] = Field(min_length=1)
     family_to_feature: dict[str, str] = Field(default_factory=dict)
     family_modules: dict[str, list[str]] = Field(default_factory=dict)
@@ -237,19 +239,38 @@ class ChangePolicy(BaseModel):
     max_per_round: int = Field(ge=1)
 
 
+class CloseQuestion(BaseModel):
+    id: str
+    prompt: str
+
+
 class ProposalSpec(BaseModel):
     id: str
     title: str
     version: str = "v1"
     problem_id: str | None = None
     summary: str = ""
+    pitch: str = ""
+    asks: list[str] = Field(default_factory=list)
+    close_questions: list[CloseQuestion] = Field(default_factory=list)
     diagnosis_surfaces: list[str] = Field(default_factory=list)
     metric_clarification: str = ""
     capabilities: list[ProposalCapability] = Field(min_length=1)
     explicitly_not_built: list[str] = Field(default_factory=list)
+    not_included: list[str] = Field(default_factory=list)
     iteration_policy: str = ""
     change_policy: ChangePolicy
     default_ui_config: dict[str, Any] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _merge_not_included(self) -> ProposalSpec:
+        # Accept either field name; expose the union on both.
+        merged = list(dict.fromkeys([*self.explicitly_not_built, *self.not_included]))
+        self.explicitly_not_built = merged
+        self.not_included = merged
+        if not self.pitch and self.summary:
+            self.pitch = self.summary
+        return self
 
 
 # --- Mixes (optional experiment recipes) ------------------------------------
