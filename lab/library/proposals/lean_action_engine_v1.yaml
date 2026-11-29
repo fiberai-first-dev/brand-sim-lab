@@ -1,0 +1,71 @@
+# Solution proposal: Lean Owner & Action Recommendation Engine (POC v1).
+# Content distilled from lab/satisfaction_loop.py build_demo_brief() and
+# docs/FyBud_Lean_Action_Engine_Build_Spec.md (five in-scope capabilities).
+id: lean_action_engine_v1
+title: Lean Owner & Action Recommendation Engine
+version: v1
+problem_id: fill_rate_otif
+summary: >
+  Read-only recommendation extension on top of fill-rate / OTIF diagnosis.
+  Converts evidence-backed exceptions into ranked, brand-specific action cards
+  with owner, playbook, and observational outcomes — no ticket system.
+diagnosis_surfaces:
+  - Channel fill vs on-time scorecard
+  - Monthly KPIs
+  - Trade PO RCA
+  - PO-line quantity waterfall
+  - Causes table
+  - Operating profile
+metric_clarification: >
+  Explicitly separates accepted fill rate from on-time unit fill
+  (not the same as OTIF order metric).
+capabilities:
+  - id: M1
+    name: Ownership configuration
+    summary: >
+      Brand-specific cause→role mapping with optional named person;
+      no assignment queue.
+  - id: M2
+    name: Action playbooks
+    summary: >
+      Root-cause→intervention templates with prerequisites and guardrails.
+  - id: M3
+    name: Prioritized recommendations
+    summary: >
+      Ranked explanation-rich cards (max 3) with impact range.
+  - id: M4
+    name: Optional recommendation log
+    summary: >
+      Append-only snapshots plus optional useful / not_useful feedback.
+  - id: M5
+    name: Outcome measurement
+    summary: >
+      Observational before/after from later data; no causal ROI claims.
+explicitly_not_built:
+  - tickets
+  - escalations
+  - writebacks
+  - reminders
+  - owner inbox
+iteration_policy: >
+  Between Phase C feedback rounds only UI/presentation adjustments are applied
+  (filters, tab order, card clarity, export, caveats). No new product features
+  from wishlists in this loop.
+demo_brief_sections:
+  - existing_diagnosis_surfaces
+  - lean_action_extension
+  - streamlit_ui
+  - iteration_policy
+default_ui_config:
+  version: 1
+  landing_tab: Monthly KPIs
+  recommendations_first: false
+  tab_order:
+    - Monthly KPIs
+    - Trade PO RCA
+    - PO lines / waterfall
+    - Causes
+    - Recommendations
+    - Outcomes
+    - Profile
+    - Manifest

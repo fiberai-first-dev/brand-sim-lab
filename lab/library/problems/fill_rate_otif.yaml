@@ -1,0 +1,114 @@
+# Problem space: fill rate vs on-time (OTIF-adjacent) service diagnosis.
+# Sourced from lab/run_experiment.py KNOWN_FEATURES and
+# lab/satisfaction_loop.py FAMILY_MODULES / FEATURE_TO_MODULES.
+id: fill_rate_otif
+title: Fill rate & OTIF
+summary: >
+  Separate accepted fill rate from on-time unit fill, diagnose avoidable
+  shortfalls by SKU/channel, and map each seeded problem family to product
+  modules without inventing uplift claims.
+known_features:
+  - SKU-level stockout RCA
+  - Automated reorder alerts
+  - Cross-channel inventory allocation
+  - Retail PO commercial validation
+  - Receiving appointment tracking
+  - Warehouse picking exception detection
+  - Expiry-aware replenishment
+  - Stock transfer delay monitoring
+  - OTIF service dashboard
+  - Supplier lead-time monitoring
+  - Demand variability alerts
+family_to_feature:
+  stock availability: SKU-level stockout RCA
+  allocation: Cross-channel inventory allocation
+  supplier delays: Supplier lead-time monitoring
+  appointments: Receiving appointment tracking
+  master-data validation: Retail PO commercial validation
+  picking: Warehouse picking exception detection
+  expiry planning: Expiry-aware replenishment
+  variant allocation: Cross-channel inventory allocation
+family_modules:
+  stock availability:
+    - core_fillrate
+    - trade_po_rca
+    - consumer_order_rca
+    - otif_service
+    - lean_action_engine
+  allocation:
+    - core_fillrate
+    - trade_po_rca
+    - consumer_order_rca
+    - variant_allocation
+    - otif_service
+    - lean_action_engine
+  supplier delays:
+    - core_fillrate
+    - sto_transfers
+    - otif_service
+    - lean_action_engine
+  appointments:
+    - core_fillrate
+    - trade_po_rca
+    - appointments
+    - otif_service
+    - lean_action_engine
+  master-data validation:
+    - core_fillrate
+    - trade_po_rca
+    - commercial_validation
+    - lean_action_engine
+  picking:
+    - core_fillrate
+    - trade_po_rca
+    - picking_exceptions
+    - lean_action_engine
+  expiry planning:
+    - core_fillrate
+    - expiry_replenishment
+    - otif_service
+    - lean_action_engine
+  variant allocation:
+    - core_fillrate
+    - variant_allocation
+    - consumer_order_rca
+    - lean_action_engine
+feature_to_modules:
+  SKU-level stockout RCA:
+    - core_fillrate
+    - trade_po_rca
+    - consumer_order_rca
+  Automated reorder alerts:
+    - core_fillrate
+    - lean_action_engine
+  Cross-channel inventory allocation:
+    - variant_allocation
+    - consumer_order_rca
+    - lean_action_engine
+  Retail PO commercial validation:
+    - commercial_validation
+    - trade_po_rca
+  Receiving appointment tracking:
+    - appointments
+    - otif_service
+    - lean_action_engine
+  Warehouse picking exception detection:
+    - picking_exceptions
+    - lean_action_engine
+  Expiry-aware replenishment:
+    - expiry_replenishment
+    - lean_action_engine
+  Stock transfer delay monitoring:
+    - sto_transfers
+  OTIF service dashboard:
+    - otif_service
+  Supplier lead-time monitoring:
+    - sto_transfers
+    - core_fillrate
+    - lean_action_engine
+  Demand variability alerts:
+    - core_fillrate
+default_modules:
+  - core_fillrate
+  - otif_service
+  - lean_action_engine
