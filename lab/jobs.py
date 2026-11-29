@@ -128,6 +128,13 @@ def build_command(kind: str, opts: dict) -> list[str]:
         ]
         if opts.get("dual_brand_agents", True):
             cmd.append("--dual-brand-agents")
+    elif kind == "lab_v2":
+        exp_path = opts.get("experiment_path")
+        if not exp_path:
+            raise ValueError("experiment_path is required for lab_v2 jobs")
+        # Run from repo root so `python -m lab` resolves the package.
+        # Flags live in experiment.yaml — do not append old CLI switches.
+        return [py, "-m", "lab", "run", str(exp_path)]
     else:
         raise ValueError(f"Unknown job kind: {kind}")
 
@@ -164,6 +171,10 @@ def start_job(kind: str, opts: dict, *, requested_by: str = "local") -> dict:
     else:
         kwargs["start_new_session"] = True
 
+    # lab_v2 needs the repo root on PYTHONPATH / as cwd for `python -m lab`.
+    if kind == "lab_v2":
+        kwargs["cwd"] = str(ROOT.parent)
+
     proc = subprocess.Popen(runner, **kwargs)
 
     job = {
@@ -180,6 +191,7 @@ def start_job(kind: str, opts: dict, *, requested_by: str = "local") -> dict:
         "started_utc": datetime.now(timezone.utc).isoformat(),
         "ended_utc": None,
         "friendly_summary": opts.get("friendly_summary") or "",
+        "experiment_path": opts.get("experiment_path") or "",
     }
     write_job(job)
     return job

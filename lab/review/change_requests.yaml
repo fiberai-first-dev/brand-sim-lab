@@ -1,0 +1,1048 @@
+items:
+- id: chg_3770465
+  summary: card_clarity, export, caveats
+  status: open
+  brand_ids:
+  - B02
+  - B01
+  quotes:
+  - brand_id: B02
+    quote: "Thank you, FyBud. Let's proceed with the pilot on Shopify for our hero\
+      \ SKUs. \n\nFor the accepted changes, I’d like to highlight a few concrete tweaks:\
+      \ \n\n1. **Caveats**: Make sure the caveat block clearly states the read-only\
+      \ nature and role assignment limitations. \n   \n2. **Card Clarity**: Simplify\
+      \ the labels as proposed; this will help in quick comprehension for our team.\
+      \ \n\n3. **CSV Export**: Having the recommendation log available for CSV export\
+      \ is a must for our records.\n\nLet’s get rolling and aim for impactful insights\
+      \ over the next 30 days! Please confirm once the setup is in place."
+    reaction: "Great, I see that card_clarity, export, and caveats are live now. Let’s\
+      \ ensure everyone is on the same page with these changes. \n\n1. **Card Clarity**:\
+      \ This should give us sharper insights into SKU performance—make sure the team\
+      \ regularly monitors this for variant-level replenishment errors.\n\n2. **Export**:\
+      \ We can pull more accurate data now, which should aid in decision-making. Let’s\
+      \ set up a process to use this effectively.\n\n3. **Caveats**: Important to\
+      \ communicate any limitations clearly. We need to ensure our vendors are aware\
+      \ so we're all aligned.\n\nPlease do the needful to share these updates with\
+      \ relevant teams and circle back with any initial takes in the next few days.\
+      \ Need measurable improvements in logistics by the next 90 days."
+    run_id: 20261129_183254_live_2brands
+  - brand_id: B01
+    quote: "Thanks for the proposal, FyBud. We’re ready to proceed on the website\
+      \ channel for the 30-day pilot. \n\nI'd like to confirm the following configuration\
+      \ changes:\n1) Card_clarity — please clarify recommendation cards with cause,\
+      \ confidence %, estimated lift, required data inputs, and named owner role.\n\
+      2) Export — enable a CSV export of the top-3 recommendations and before/after\
+      \ metrics.\n3) Caveats — add a visible caveats section per recommendation explaining\
+      \ assumptions and data gaps.\n\nI accept the $2,000/month pilot fee. Please\
+      \ send over the checklist of data access requirements and timeline, and let’s\
+      \ get things rolling!"
+    reaction: Great! We're all set with the changes applied to FyBud. With card clarity
+      now live, it should streamline our budgeting process and help us make more informed
+      decisions. The export functionality will be beneficial for pulling data easily
+      for analysis, and I appreciate the caveats being laid out upfront—they'll help
+      us navigate any potential bumps more smoothly. If there are further tweaks or
+      feedback as we go along, let’s circle back and keep things on track. Now, let’s
+      ensure we’re maximizing our ROI and keeping a close watch on those 90-day metrics!
+    run_id: 20261129_194720_live_2brands
+  runs:
+  - smoke_2brands_live/20261129_183254_live_2brands
+  - smoke_2brands_live/20261129_194720_live_2brands
+  accepted:
+  - card_clarity
+  - export
+  - caveats
+  brand_count: 2
+- id: chg_9665796
+  summary: filters
+  status: open
+  brand_ids:
+  - B01
+  - B02
+  quotes:
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_175714_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_175714_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_175715_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_175715_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_175800_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_175800_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_180741_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_180741_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_180742_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_180742_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_184219_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_184219_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_185051_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_185051_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_185406_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_185406_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_185407_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_185407_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_191525_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_191525_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_191546_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_191546_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_192404_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_192404_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_193150_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_193150_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_193151_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_193151_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_193601_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_193601_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_193602_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_193602_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_194455_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_194455_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_200311_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_200311_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_200312_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_200312_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201041_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201041_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201214_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201214_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201215_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201215_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201223_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201223_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201453_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201453_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201454_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201454_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201546_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201546_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201548_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201548_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201559_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201559_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201601_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201601_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201942_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201942_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201947_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201947_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201948_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201948_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201951_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_201951_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_203658_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_203658_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_203701_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_203701_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_203717_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_203717_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_203719_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_203719_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_203808_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_203808_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_203813_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_203813_dry-run_2brands
+  - brand_id: B01
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_203814_dry-run_2brands
+  - brand_id: B02
+    quote: Please adjust filters so the first screen shows our highest-priority items.
+    reaction: Please adjust tab_order so the first screen shows our highest-priority
+      items.
+    run_id: 20261129_203814_dry-run_2brands
+  - brand_id: B01
+    quote: 'Thanks for the clear outline! Here’s what I propose for the pilot with
+      some adjustments:
+
+
+      1) **Pilot**: Let''s proceed with the Lean Owner & Action Recommendation Engine
+      for the full 30 days on our Shopify channel. It’s crucial for our growth that
+      we leverage the best capabilities available.
+
+
+      2) **Pricing**: I agree with the Standard pilot at $1,500/mo for the 30-day
+      period. We need all the features to ensure we extract maximum value during this
+      pilot.
+
+
+      3) **Data Restrictions**: I’d like to add that while I appreciate the data-sharing
+      limitations, we should clarify that any demand forecasting data should also
+      be kept within agreed boundaries to mitigate risk.
+
+
+      Please confirm these adjustments, and let’s prep for a successful pilot!'
+    reaction: Great to hear that the filters are live! This should help us streamline
+      our SKU management, especially for the bestsellers and seasonal flavors. I expect
+      to see an improvement in stock visibility and quicker decision-making. Let's
+      keep an eye on the fill rates and OTIF—those are crucial for maintaining our
+      momentum on quick commerce. Circle back with me in 90 days with some ROI numbers
+      in rupees; that’ll really help us gauge the impact.
+    run_id: 20261129_183254_live_2brands
+  - brand_id: B02
+    quote: "Thanks for the proposal, FyBud. Let's proceed with the pilot, focusing\
+      \ on our Amazon channel for the initial analysis. This will give us a clear\
+      \ insight into fill-rate losses there, which is crucial for our growth.\n\n\
+      Please confirm the timeline for starting this pilot once we provide the read-only\
+      \ dataset and the contact for scope clarification. Also, I would like to see\
+      \ a quick breakdown of the measurable outcomes you expect—let’s ensure we’re\
+      \ aligned on the ROI in rupees within 90 days. \n\nOnce we nail down scalability\
+      \ post-pilot, we can circle back on pricing to accommodate further channels.\
+      \ Do the needful, and let's get the ball rolling!"
+    reaction: Alright, team, the FyBud filters are now live! This should help us fine-tune
+      our targeting and improve customer engagement significantly. Let's keep a close
+      eye on the metrics over the next few weeks — we need to see some measurable
+      impact on conversions. Remember to check the fill rate and OTIF so we can adjust
+      our approach as needed. Let’s ensure the team is prepped to leverage this new
+      capability effectively. Keep me posted!
+    run_id: 20261129_190001_live_2brands
+  - brand_id: B01
+    quote: "Thanks for confirming the pilot, FyBud. The pricing looks reasonable for\
+      \ the first 30 days, but I’d like to negotiate down the ongoing subscription\
+      \ to ₹1,800/month considering our growth stage and budget constraints. \n\n\
+      Also, can we clarify how the data handling aligns with our existing ERP? We\
+      \ can’t afford any disruptions, so ensuring seamless integration is key here.\
+      \ Let’s circle back on any necessary tweaks. Please share your thoughts by EOD."
+    reaction: Great team, it looks like the FyBud filters are now live and ready for
+      action! Let's keep a keen eye on how they're performing and gather feedback
+      from the ground. Remember, our goal is a quick turnaround with minimal disruption.
+      Please ensure the fill rate and OTIF metrics are closely monitored. I’ll circle
+      back in a week to see how we can optimize further. Do the needful and keep me
+      posted!
+    run_id: 20261129_192132_live_2brands
+  - brand_id: B02
+    quote: 'Thanks for the confirmation. Let’s get down to the specifics; here’s what
+      we’ll do:
+
+
+      1. **PII/Anonymization Filter**: We’ll implement a mandatory data anonymization
+      filter to ensure that all incoming data is stripped of direct PII before being
+      processed by our recommendation engine. We''ll specify that identifiers like
+      customer IDs are hashed but still usable for analysis.
+
+
+      2. **Pilot Offer**: We’ll proceed with the 30-day pilot that you’ve agreed to,
+      focusing solely on the fill-rate measurements. I suggest we target a channel
+      that aligns best with our operational capacity.
+
+
+      3. **Pricing Structure**: For simplicity, let’s set the flat pilot fee at $3,000/month,
+      which covers everything—onboarding, configuration, and analysis. This should
+      streamline your decision-making.
+
+
+      Please let me know if you need any tweaks or if we''re good to move forward
+      on this!'
+    reaction: Alright, team, we’ve gone live with the filters on FyBud! This should
+      enhance our outreach and help us engage better with our target audience. Let’s
+      ensure we’re monitoring the performance closely—look for ROI in rupees and any
+      traction within the next 90 days. Don’t forget to circle back with the CA after
+      we gather some data. Let’s make this work for us!
+    run_id: 20261129_192132_live_2brands
+  - brand_id: B01
+    quote: "Thanks for the detailed breakdown, FyBud. \n\n1) **Pilot**: The outlined\
+      \ pilot looks solid, and I appreciate the focus on actionable insights. The\
+      \ deliverables align well with our tight bandwidth. Just a quick note — we’ll\
+      \ also need clarity on metrics for success, specifically what constitutes a\
+      \ “measurable change” in fill rates.\n\n2) **Pricing**: The pricing seems reasonable\
+      \ for the value. I propose we start with the **Standard** option post-pilot,\
+      \ focusing on daily recommendations to adapt quickly. I'd also like you to consider\
+      \ making the pilot cost a flat ₹2.5 lakhs for ease of budgeting on our end —\
+      \ we can negotiate further if needed.\n\n3) **Data Handling**: I appreciate\
+      \ your clarity on data restrictions. No concerns here as long as we can work\
+      \ with the sanitized/aggregated figures; that’s crucial for our risk appetite.\n\
+      \nLet’s circle back on these adjustments and finalize the terms. Appreciate\
+      \ your promptness!"
+    reaction: Got it! The implementation of filters in FyBud is live and ready for
+      action. This will allow us to streamline our product offerings and make it easier
+      for customers to find what they're looking for. Let's ensure that we keep an
+      eye on how this impacts our fill rates and on-time delivery. Remember, driving
+      customer satisfaction with these updates is key, so let’s monitor the response
+      closely and circle back with any insights. If we see any bumps, we may need
+      to do the needful to tweak our logistics accordingly.
+    run_id: 20261129_193219_live_2brands
+  - brand_id: B01
+    quote: 'FyBud, thank you for the details. Here’s what we propose for the pilot:
+
+
+      1. **Channel Selection**: Let''s run the pilot on our Amazon channel, as it
+      has a significant volume and we face substantial challenges there.
+
+
+      2. **Budget Confirmation**: We’re comfortable with the suggested price of USD
+      1,500–3,000, and I believe we can allocate the higher end for comprehensive
+      insights, particularly given the last-mile delivery issues we''re facing.
+
+
+      3. **Operational Focus**: We need a strong emphasis on your action playbooks—prioritizing
+      fill-rate loss causes is crucial. Ownership role assignments must be clear to
+      ensure accountability.
+
+
+      4. **Deliverables Setup**: Please confirm that read-only measurement aligns
+      with our goal to establish baseline metrics before making further adjustments.
+      We’ll discuss the optional recommendation log if we see initial value.
+
+
+      Let’s finalize the agreement and prep for a quick start, as our operational
+      bandwidth needs this resolved sooner rather than later.'
+    reaction: "Great to see the filters live on FyBud. This should help streamline\
+      \ our operations significantly, especially in tracking metrics relevant to our\
+      \ last-mile delivery issues. Let’s leverage these filters to monitor bottlenecks\
+      \ more closely and pinpoint areas for improvement. \n\nNow, let’s circle back\
+      \ to our logistics partners and ensure they’re aligned with these changes to\
+      \ optimize our delivery flow. Keeping our fill rate high and OTIF in check is\
+      \ more crucial than ever as we move forward. Let's aim for a quicker turnaround\
+      \ on any adjustments needed based on this live data."
+    run_id: 20261129_202429_live_2brands
+  runs:
+  - smoke_2brands/20261129_175714_dry-run_2brands
+  - smoke_2brands/20261129_175715_dry-run_2brands
+  - smoke_2brands/20261129_175800_dry-run_2brands
+  - smoke_2brands/20261129_180741_dry-run_2brands
+  - smoke_2brands/20261129_180742_dry-run_2brands
+  - smoke_2brands/20261129_184219_dry-run_2brands
+  - smoke_2brands/20261129_185051_dry-run_2brands
+  - smoke_2brands/20261129_185406_dry-run_2brands
+  - smoke_2brands/20261129_185407_dry-run_2brands
+  - smoke_2brands/20261129_191525_dry-run_2brands
+  - smoke_2brands/20261129_191546_dry-run_2brands
+  - smoke_2brands/20261129_192404_dry-run_2brands
+  - smoke_2brands/20261129_193150_dry-run_2brands
+  - smoke_2brands/20261129_193151_dry-run_2brands
+  - smoke_2brands/20261129_193601_dry-run_2brands
+  - smoke_2brands/20261129_193602_dry-run_2brands
+  - smoke_2brands/20261129_194455_dry-run_2brands
+  - smoke_2brands/20261129_200311_dry-run_2brands
+  - smoke_2brands/20261129_200312_dry-run_2brands
+  - smoke_2brands/20261129_201041_dry-run_2brands
+  - smoke_2brands/20261129_201214_dry-run_2brands
+  - smoke_2brands/20261129_201215_dry-run_2brands
+  - smoke_2brands/20261129_201223_dry-run_2brands
+  - smoke_2brands/20261129_201453_dry-run_2brands
+  - smoke_2brands/20261129_201454_dry-run_2brands
+  - smoke_2brands/20261129_201546_dry-run_2brands
+  - smoke_2brands/20261129_201548_dry-run_2brands
+  - smoke_2brands/20261129_201559_dry-run_2brands
+  - smoke_2brands/20261129_201601_dry-run_2brands
+  - smoke_2brands/20261129_201942_dry-run_2brands
+  - smoke_2brands/20261129_201947_dry-run_2brands
+  - smoke_2brands/20261129_201948_dry-run_2brands
+  - smoke_2brands/20261129_201951_dry-run_2brands
+  - smoke_2brands/20261129_203658_dry-run_2brands
+  - smoke_2brands/20261129_203701_dry-run_2brands
+  - smoke_2brands/20261129_203717_dry-run_2brands
+  - smoke_2brands/20261129_203719_dry-run_2brands
+  - smoke_2brands/20261129_203808_dry-run_2brands
+  - smoke_2brands/20261129_203813_dry-run_2brands
+  - smoke_2brands/20261129_203814_dry-run_2brands
+  - smoke_2brands_live/20261129_183254_live_2brands
+  - smoke_2brands_live/20261129_190001_live_2brands
+  - smoke_2brands_live/20261129_192132_live_2brands
+  - smoke_2brands_live/20261129_193219_live_2brands
+  - smoke_2brands_live/20261129_202429_live_2brands
+  accepted:
+  - filters
+  brand_count: 2
+- id: chg_9176010
+  summary: filters, card_clarity, export
+  status: open
+  brand_ids:
+  - B01
+  - B02
+  quotes:
+  - brand_id: B01
+    quote: 'Thanks, FyBud. Let''s get the ball rolling.
+
+
+      **Policy Changes for Pilot:**
+
+      1. **Filters:** Filter out small orders < ₹150 to focus on larger ticket sizes.
+
+      2. **Card Clarity:** Change card label from ‘Fix’ to ‘Action’ for clarity.
+
+      3. **Caveats:** Add a disclaimer noting that recommendations are based on analyzed
+      data and may not guarantee outcomes.
+
+
+      **Operational Requests:**
+
+      - **Channel Identifier:** We’ll use CSV export for the data access method.
+
+      - **Default Role-Level Mapping:** I’d like “Demand Planner” as the default owner
+      mapping.
+
+      - **Recommendation Log:** Yes, please enable the optional recommendation log
+      for the pilot.
+
+
+      **Pilot Start Date:** Let’s prepone the start date to Monday. Please confirm.
+
+
+      Looking forward to your response!'
+    reaction: Great news that FyBud’s filters, card clarity, and export features are
+      now live! This should give us sharper insights and help streamline our reporting.
+      However, we need to keep an eye on those deferred caveats. Let’s circle back
+      with the tech team to ensure they don’t impact our operational flow or data
+      integrity. Can you prepare a quick update on any specific pain points we might
+      encounter?
+    run_id: 20261129_191701_live_2brands
+  - brand_id: B02
+    quote: 'FyBud,
+
+
+      Thanks for the structured outline. For the pilot, I''d like to proceed with
+      the following changes:
+
+
+      1. **Filters**: Please only include orders from the last 30 days for the channel
+      we’re piloting.
+
+      2. **Card Clarity**: Include confidence scores and rationale for each recommended
+      fix.
+
+      3. **Export**: Enable export in CSV format for ease of analysis.
+
+
+      Looking forward to seeing actionable insights from this pilot. Let’s make sure
+      we get those metrics right for a clear 90-day ROI!'
+    reaction: Great to see FyBud's filters and card clarity now live! This should
+      make tracking and managing our KPIs much more straightforward. The export feature
+      will also add significant value, especially when we need to crunch numbers or
+      circle back with the CA for deeper insights. I expect everyone to leverage these
+      new tools to improve our analysis and decision-making. Let’s keep an eye on
+      how these changes impact our operations in the next 90 days. Do the needful
+      and provide feedback once you've had a chance to use them!
+    run_id: 20261129_202429_live_2brands
+  runs:
+  - smoke_2brands_live/20261129_191701_live_2brands
+  - smoke_2brands_live/20261129_202429_live_2brands
+  accepted:
+  - filters
+  - card_clarity
+  - export
+  brand_count: 2
+- id: chg_3891505
+  summary: filters, tab_order, card_clarity
+  status: open
+  brand_ids:
+  - B02
+  - B01
+  quotes:
+  - brand_id: B02
+    quote: "Thanks for the quick response, FyBud. \n\nFor the pilot, let’s go with\
+      \ Shopify — we need to focus on our hero SKUs there. Regarding the price, I\
+      \ can accept the $1,500/month but would like to frame it based on clear outcomes;\
+      \ let’s aim for a 90-day ROI in rupees.\n\nAs for the adjustments, I’d like\
+      \ to request:\n1) **Filters** — Limit recommendations to SKU level and channel.\n\
+      2) **Tab order** — Sequence as Overview → Recommendations → Owners → Outcomes.\n\
+      3) **Card clarity** — Add a one-line rationale per recommendation to make insights\
+      \ clearer.\n\nLet’s do the needful and kick off this pilot with the agreed changes.\
+      \ Looking forward to seeing measurable results."
+    reaction: 'Great! With the filters, tab order, and card clarity now live, we should
+      see some immediate impact on the user experience. I expect to see a smoother
+      navigation flow for our customers, which should lead to faster conversions.
+
+
+      Let’s keep an eye on the metrics over the next 90 days to gauge ROI—specifically,
+      how this affects our fill rates and reduces replenishment errors at the variant
+      level. If we don’t see tangible improvements in rupees soon, we may need to
+      circle back and reassess. Please ensure the team is on it.'
+    run_id: 20261129_183517_live_2brands
+  - brand_id: B02
+    quote: 'Thanks for laying this out, FyBud. Let''s go with the **$5k/mo tier**
+      to maximize our outcome measurement capabilities. I’d like to pilot this on
+      **Amazon**, as it''s one of our key channels.
+
+
+      Here are my three change requests:
+
+      1. **Filters:** Please include additional filters that allow us to segment data
+      by product category, especially for high-demand SKUs.
+
+      2. **Tab_order:** Rearrange the tabs/views to prioritize the "Outcome Measurement"
+      tab right after the main dashboard for quicker insights.
+
+      3. **Card_clarity:** Ensure that the recommendation wording is straightforward,
+      especially for non-technical team members. Let''s simplify terms where possible.
+
+
+      Looking forward to moving ahead. Please confirm if all is good to go!'
+    reaction: Great to hear that FyBud updates are live! The new filters will definitely
+      help our customers navigate the product range better, while the tab order should
+      streamline the user experience. Card clarity is essential, too—clearer visuals
+      can lead to higher conversions. Let’s monitor the impact on our metrics over
+      the next 90 days and circle back with insights on ROI. Do the needful to ensure
+      our team leverages these updates fully!
+    run_id: 20261129_191701_live_2brands
+  - brand_id: B01
+    quote: 'Thanks for the details, FyBud. Let''s kick off the 30-day pilot on our
+      Amazon channel as discussed.
+
+
+      For the allowable changes, I’d like to adjust the following:
+
+
+      1. **Adjust filters**: Let’s modify the engine to exclude returns and focus
+      on our top SKUs. This should give us clearer insights.
+
+      2. **Tab order**: Reorder the tabs to have Recommendations first, followed by
+      Outcomes, and then the Log.
+
+      3. **Card clarity**: Change the phrasing on recommendation cards to include
+      impact estimates — we need to be clear on potential ROI.
+
+
+      Once this is confirmed, please share the next steps for onboarding. Looking
+      forward to seeing how this pilot enhances our operations!'
+    reaction: "Great! We’ve got the filters, tab order, and card clarity adjustments\
+      \ live now. This should streamline the user experience significantly. Let’s\
+      \ keep an eye on how these changes impact engagement metrics over the next 90\
+      \ days. \n\nIf we see a positive ROI, we can circle back and discuss further\
+      \ enhancements. Otherwise, we'll need to pivot quickly. Please do the needful\
+      \ and share any feedback from the team so we can address any issues right away."
+    run_id: 20261129_193427_live_2brands
+  runs:
+  - smoke_2brands_live/20261129_183517_live_2brands
+  - smoke_2brands_live/20261129_191701_live_2brands
+  - smoke_2brands_live/20261129_193427_live_2brands
+  accepted:
+  - filters
+  - tab_order
+  - card_clarity
+  brand_count: 2
+- id: chg_9330870
+  summary: export
+  status: open
+  brand_ids:
+  - B02
+  quotes:
+  - brand_id: B02
+    quote: 'Yes, let’s proceed with the pilot. I propose running it on our Amazon
+      channel, focusing on the last 90 days for analysis. Our main goal is to improve
+      the fill rate by at least 15% compared to our baseline during this period, which
+      we will define as the three months prior to the pilot.
+
+
+      For data access, I can provide the read-only export you require for fill events,
+      orders, inventory snapshots, timestamps, and cause tags.
+
+
+      As for adjustments, the key changes I’d like to request during this pilot are:
+
+      1. Prioritize visibility on fill reasons and their respective owners for faster
+      accountability.
+
+      2. Ensure an intuitive dashboard that clearly displays before/after metrics
+      and improvements.
+
+      3. Include a simple recommendation feature based on the root causes identified.
+
+
+      Let me know the next steps to kick this off.'
+    reaction: "Alright, noted that FyBud has been accepted for export. This opens\
+      \ a new avenue for us, and we need to ensure that we’re fully leveraging this\
+      \ opportunity. Let's focus on identifying potential markets for our products\
+      \ and understand the regulatory requirements for smooth entry. \n\nWe should\
+      \ also prep our fulfillment and logistics strategies to handle cross-border\
+      \ deliveries efficiently and avoid that final mile chaos we usually face. Let's\
+      \ circle back on this and assign tasks to get an export plan live within the\
+      \ next 30 days. Please keep me updated on any action items or resources you\
+      \ might need to get this moving!"
+    run_id: 20261129_193219_live_2brands
+  runs:
+  - smoke_2brands_live/20261129_193219_live_2brands
+  accepted:
+  - export
+  brand_count: 1
+- id: chg_0396307
+  summary: filters, card_clarity, caveats
+  status: open
+  brand_ids:
+  - B01
+  quotes:
+  - brand_id: B01
+    quote: "FyBud,\n\nThanks for the detailed outline. We’re ready to proceed with\
+      \ the pilot.\n\n**Selected Adjustments:**\n1. **Adjust Filters:** \"Only include\
+      \ events with fill-rate drop >= 5% and during daytime shifts.\" This will help\
+      \ us focus on significant issues that can have an immediate impact.\n   \n2.\
+      \ **Improve Card Clarity:** \"Shorten recommendation cards to 2-line summaries\
+      \ and attach a 1-sentence rationale.\" Clarity will help in quick decision-making\
+      \ during operational huddles.\n\n3. **Caveats:** \"Add a visible caveat: 'Recommendations\
+      \ are heuristic — validate before action.'\" This is essential to ensure that\
+      \ the team understands the context and recommends proper validation.\n\n**Pilot\
+      \ Channel:** We'll proceed with the pilot on our website. \n\n**Pricing Option:**\
+      \ The suggested pricing of $750 for the month seems fair, plus the one-time\
+      \ setup of $1,500.\n\nLet me know if you need anything else, and please confirm\
+      \ the next steps.\n\nBest,  \n[Your Name]  \nOperations Lead, MasalaTrail"
+    reaction: 'Great to see the FyBud filters, card clarity, and caveats now live!
+      This will certainly streamline our decision-making process and enhance transparency
+      across operations. I’m particularly keen to see how the card clarity will improve
+      our visibility on inventory levels and demand fluctuations.
+
+
+      Let’s monitor the impact over the next 90 days and circle back on the ROI generated
+      from these changes. Ensure the team is clear on leveraging these enhancements
+      without disrupting current ERP integrations. We need to maintain focus on last-mile
+      delivery efficiency while utilizing these new features. Do the needful!'
+    run_id: 20261129_194920_live_2brands
+  runs:
+  - smoke_2brands_live/20261129_194920_live_2brands
+  accepted:
+  - filters
+  - card_clarity
+  - caveats
+  brand_count: 1
+- id: chg_6631255
+  summary: filters, tab_order
+  status: open
+  brand_ids:
+  - B02
+  quotes:
+  - brand_id: B02
+    quote: 'Thanks for the proposal, FyBud. Let’s move forward with the pilot for
+      30 days focusing on our Amazon channel.
+
+
+      For the changes, I’d like to adjust the filters to include only SKUs with >500
+      units/month and to exclude any out-of-stock items that have been unavailable
+      for more than 7 days. Additionally, please set the tab order to show Recommendations
+      first, then Owners, and finally Measurements. Let''s ensure clarity in the recommendation
+      cards as well to help us digest the data swiftly.
+
+
+      Looking forward to getting started and seeing measurable improvements!'
+    reaction: "Alright, the filters and tab order adjustments are now live and should\
+      \ streamline the user experience significantly. This change will help our customers\
+      \ navigate better, making product discovery smoother on all channels. \n\nLet's\
+      \ keep an eye on the initial response to these updates; I want to see if it\
+      \ positively impacts our conversion rates. Given our growing demand volatility,\
+      \ we need to ensure we're maximizing every touchpoint. Please track the metrics\
+      \ closely and circle back with a report after 30 days. Let's do the needful!"
+    run_id: 20261129_193427_live_2brands
+  runs:
+  - smoke_2brands_live/20261129_193427_live_2brands
+  accepted:
+  - filters
+  - tab_order
+  brand_count: 1
+- id: chg_2304270
+  summary: filters, tab_order, caveats
+  status: open
+  brand_ids:
+  - B02
+  quotes:
+  - brand_id: B02
+    quote: 'Thanks for the details, FyBud. We’re keen on moving forward with the pilot.
+      Here’s what we’d like to request for the UI/UX changes:
+
+
+      1. **Filters**: Please add a “warehouse vs. channel” toggle. This will help
+      us drill down on fill-rate performance by individual warehouses versus overall
+      channel metrics.
+
+
+      2. **Tab Order**: Rearrange the tabs to prioritize ‘Fill-Rate Data’ over ‘Metadata’.
+      We need quick visibility into performance metrics, so this will save us time.
+
+
+      3. **Caveats**: Include a section that briefly outlines any potential limitations
+      or nuances in the data being presented. Clarity here will help us contextualize
+      the metrics during our evaluation.
+
+
+      Let’s circle back on this after the changes are implemented, ideally within
+      the next few days. Please do the needful!'
+    reaction: Great, the changes are live! We now have the filters in place to easily
+      navigate through our product offerings, which should streamline our operations.
+      The tab order that we established will help prioritize visibility for our bestselling
+      serums and facial masks, ensuring they’re front and center. As for caveats,
+      it’s essential we keep a close eye on demand fluctuations and communicate effectively
+      across teams to manage any potential stockouts. Let’s circle back in the next
+      30 days to assess how these adjustments are impacting our order fulfillment
+      and customer satisfaction. Please do the needful to track any feedback that
+      comes in.
+    run_id: 20261129_194920_live_2brands
+  runs:
+  - smoke_2brands_live/20261129_194920_live_2brands
+  accepted:
+  - filters
+  - tab_order
+  - caveats
+  brand_count: 1
+- id: chg_8857529
+  summary: filters, tab_order, export
+  status: open
+  brand_ids:
+  - B02
+  quotes:
+  - brand_id: B02
+    quote: 'FyBud, thanks for the proposal details. I’d like to proceed with the pilot
+      under the following adjustments:
+
+
+      1. **Filters:** Please include only our top SKUs for analysis to keep the focus
+      sharp and relevant.
+
+      2. **Tab Order:** Adjust the dashboard tab order to: Recommendations → Playbooks
+      → Owners → Outcomes → Logs. This aligns better with our decision-making priorities.
+
+      3. **Export:** Allow exports in CSV and PDF formats, including the fields for
+      SKU/channel IDs and performance metrics.
+
+
+      Let me know once you confirm these changes, and we can circle back to initiate
+      the pilot. Do the needful!'
+    reaction: "Great to see the updates from FyBud live! With the filters now in place,\
+      \ we can drill down on our key metrics more effectively. I expect the tab order\
+      \ adjustment to provide a smoother navigation experience, allowing the team\
+      \ to access critical data faster. Export functionality is a welcome addition\
+      \ for sharing reports without hassle. \n\nLet’s leverage these features to gain\
+      \ insights into our demand patterns for better inventory management and ensure\
+      \ we're prepped for any spikes in demand. I'll circle back in a week to discuss\
+      \ the ROI we’re observing from these changes. Do the needful and keep tracking\
+      \ how it shapes our operational flow!"
+    run_id: 20261129_194720_live_2brands
+  runs:
+  - smoke_2brands_live/20261129_194720_live_2brands
+  accepted:
+  - filters
+  - tab_order
+  - export
+  brand_count: 1
+- id: chg_7005055
+  summary: tab_order
+  status: open
+  brand_ids:
+  - B01
+  quotes:
+  - brand_id: B01
+    quote: "Let’s get this rolling, but we need clarity first. \n\n1) For the monthly\
+      \ payment, let’s start at ₹3,00,000 (roughly $3,600) for the one-channel pilot;\
+      \ it’s a sweet spot considering the integration effort and SLA.\n\n2) As for\
+      \ data sharing, I’ll need to keep our customer names and full SKU details confidential.\
+      \ We can share general sales trends and aggregate data instead.\n\nFor the pilot\
+      \ configuration, let’s go with the \"web-orders-prod\" channel. Also, I propose\
+      \ we adjust the tab order for easier navigation.\n\nLet’s circle back to finalize\
+      \ this and hit the ground running."
+    reaction: Great, the tab_order change is live! This should help streamline our
+      operations and ensure our bestsellers are prioritised. Now, let's monitor the
+      impact on quick commerce fill rates closely. We need to confirm that our stockouts
+      reduce significantly in this cycle. Please keep an eye on the next replenishment
+      cycle coming up in six days—let’s circle back with the latest figures to see
+      if we’re seeing any ROI in rupees from this tweak.
+    run_id: 20261129_183517_live_2brands
+  runs:
+  - smoke_2brands_live/20261129_183517_live_2brands
+  accepted:
+  - tab_order
+  brand_count: 1
+updated_utc: '2026-11-29T20:38:18.328152+00:00'

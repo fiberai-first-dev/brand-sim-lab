@@ -10,23 +10,19 @@ import streamlit as st
 
 WEBAPP = Path(__file__).resolve().parent
 LAB = WEBAPP.parent
-if str(LAB) not in sys.path:
-    sys.path.insert(0, str(LAB))
-if str(WEBAPP) not in sys.path:
-    sys.path.insert(0, str(WEBAPP))
+REPO = LAB.parent
+for p in (REPO, LAB, WEBAPP):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
 
 from labels import GLOSSARY, glossary_help, glossary_label  # noqa: E402
 
-# page path relative to webapp/ for st.page_link
+# Four pages per docs/LAB_V2_PROPOSAL.md "Keeping it simple"
 NAV = [
-    {"label": "Start here", "path": "Home.py", "host_only": False},
-    {"label": "Verdict", "path": "pages/1_Verdict.py", "host_only": False},
-    {"label": "Brand feedback", "path": "pages/2_Brand_feedback.py", "host_only": False},
-    {"label": "Run a test", "path": "pages/3_Run_a_test.py", "host_only": False},
-    {"label": "Ask for a feature", "path": "pages/4_Ask_for_a_feature.py", "host_only": False},
-    {"label": "Brand apps", "path": "pages/5_Brand_apps.py", "host_only": False},
-    {"label": "Brands", "path": "pages/6_Brands.py", "host_only": False},
-    {"label": "Jobs", "path": "pages/7_Jobs.py", "host_only": True},
+    {"label": "New experiment", "path": "pages/1_New_experiment.py", "host_only": False},
+    {"label": "Experiments", "path": "pages/2_Experiments.py", "host_only": False},
+    {"label": "Library", "path": "pages/3_Library.py", "host_only": False},
+    {"label": "Changes", "path": "pages/4_Changes.py", "host_only": False},
 ]
 
 HIDE_DEFAULT_NAV_CSS = """
@@ -120,6 +116,14 @@ def render_nav() -> None:
             continue
         st.sidebar.page_link(item["path"], label=item["label"])
     st.sidebar.markdown("---")
+    try:
+        from lab.core.changes import open_count
+
+        n = open_count()
+        if n:
+            st.sidebar.info(f"{n} open change request{'s' if n != 1 else ''}")
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def page_setup(title: str, subtitle: str | None = None) -> None:
@@ -140,4 +144,5 @@ def glossary_expander() -> None:
     with st.expander("Glossary", expanded=False):
         for term, (label, tip) in GLOSSARY.items():
             st.markdown(f"**{label}** — {tip}")
-            st.caption(f"Internal: {term}")
+            if is_host():
+                st.caption(f"Internal: {term}")

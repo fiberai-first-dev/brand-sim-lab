@@ -113,9 +113,30 @@ class TestDryRunUsesLibrarySheet(unittest.TestCase):
         lib_channels = set(lib_sheet.slots["channels"])
 
         path = LAB_ROOT / "experiments" / "smoke_2brands" / "experiment.yaml"
+        lib_data = library.root / "brands" / "data" / "B01" / "fill_rate_otif"
+
+        def _fp(root: Path) -> dict[str, str]:
+            import hashlib
+
+            out: dict[str, str] = {}
+            if not root.is_dir():
+                return out
+            for f in sorted(root.rglob("*")):
+                if f.is_file():
+                    out[f.relative_to(root).as_posix()] = hashlib.sha256(
+                        f.read_bytes()
+                    ).hexdigest()
+            return out
+
+        lib_data_before = _fp(lib_data)
         run_dir = run_experiment(path)
         after = sheet_path.read_bytes()
         self.assertEqual(before, after, "dry-run must not write library fact sheets")
+        self.assertEqual(
+            lib_data_before,
+            _fp(lib_data),
+            "dry-run must not create or change files under lab/library/brands/data/",
+        )
 
         data_dir = run_dir / "data" / "B01" / "fill_rate_otif"
         self.assertTrue(
@@ -131,12 +152,6 @@ class TestDryRunUsesLibrarySheet(unittest.TestCase):
             found,
             lib_channels,
             f"expected library channels {lib_channels} in generated data, got {found}",
-        )
-        # Dry-run must not write pack CSVs into the library data tree.
-        lib_data = library.root / "brands" / "data" / "B01" / "fill_rate_otif"
-        self.assertFalse(
-            lib_data.is_dir() and any(lib_data.glob("*.csv")),
-            "dry-run must not write pack CSVs under lab/library/brands/data/",
         )
 
 
