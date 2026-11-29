@@ -1,0 +1,105 @@
+brand_id: B02
+slots:
+  channels:
+  - Website
+  - Amazon
+  - Nykaa
+  - D2C subscriptions
+  sku_mix:
+  - bestselling serums
+  - facial masks
+  sku_count: 50
+  replenishment_cycle_days: 10
+  demand_volatility: 0.32
+  primary_pain: unpredictability of demand
+  warehouses: null
+  lead_time_days: 7
+evidence:
+  channels: 'At GlowSutra, we primarily sell through our own website, key marketplaces
+    like Amazon and Nykaa, and D2C subscriptions. [new: D2C subscriptions]'
+  sku_mix: 'As for our product mix, we focus primarily on high-velocity SKUs, such
+    as our bestselling serums and facial masks, that move quickly and often have a
+    shelf life of around 12 to 18 months. [new: bestselling serums, facial masks]'
+  sku_count: Right now, we actively manage about 50 SKUs across our portfolio, primarily
+    focusing on our high-velocity products like serums and masks.
+  replenishment_cycle_days: 'derived from: We typically see a supplier lead time of
+    about 14 days and usually run inventory reviews every two weeks to align on replenishment
+    needs.'
+  demand_volatility: 'derived from: No specific node serves just one channel; we prefer
+    a unified approach to keep things agile and responsive to demand fluctuations.'
+  primary_pain: The single biggest operational pain we’re facing is the unpredictability
+    of demand; it creates significant challenges in inventory management.
+  lead_time_days: Typically, our supplier lead time is around 7 days, and we maintain
+    a replenishment cycle of 10 days.
+locked_slots:
+- channels
+- demand_volatility
+- lead_time_days
+- primary_pain
+- replenishment_cycle_days
+- sku_count
+- sku_mix
+source_turn_ids:
+  channels:
+  - 20261129_194720_live_2brands:B02:1
+  - 20261129_194720_live_2brands:B02:2
+  - 20261129_194720_live_2brands:B02:3
+  - 20261129_194720_live_2brands:B02:4
+  - 20261129_194720_live_2brands:B02:5
+  - 20261129_194720_live_2brands:B02:6
+  - 20261129_194720_live_2brands:B02:8
+  - 20261129_194720_live_2brands:B02:9
+  sku_mix:
+  - 20261129_194720_live_2brands:B02:1
+  - 20261129_194720_live_2brands:B02:2
+  - 20261129_194720_live_2brands:B02:3
+  - 20261129_194720_live_2brands:B02:4
+  - 20261129_194720_live_2brands:B02:5
+  - 20261129_194720_live_2brands:B02:6
+  - 20261129_194720_live_2brands:B02:8
+  - 20261129_194720_live_2brands:B02:9
+  sku_count:
+  - 20261129_194720_live_2brands:B02:1
+  - 20261129_194720_live_2brands:B02:2
+  - 20261129_194720_live_2brands:B02:3
+  - 20261129_194720_live_2brands:B02:4
+  - 20261129_194720_live_2brands:B02:5
+  - 20261129_194720_live_2brands:B02:6
+  - 20261129_194720_live_2brands:B02:8
+  - 20261129_194720_live_2brands:B02:9
+  replenishment_cycle_days:
+  - 20261129_194720_live_2brands:B02:1
+  - 20261129_194720_live_2brands:B02:2
+  - 20261129_194720_live_2brands:B02:3
+  - 20261129_194720_live_2brands:B02:4
+  - 20261129_194720_live_2brands:B02:5
+  - 20261129_194720_live_2brands:B02:6
+  - 20261129_194720_live_2brands:B02:8
+  - 20261129_194720_live_2brands:B02:9
+  demand_volatility:
+  - 20261129_194720_live_2brands:B02:1
+  - 20261129_194720_live_2brands:B02:2
+  - 20261129_194720_live_2brands:B02:3
+  - 20261129_194720_live_2brands:B02:4
+  - 20261129_194720_live_2brands:B02:5
+  - 20261129_194720_live_2brands:B02:6
+  - 20261129_194720_live_2brands:B02:8
+  - 20261129_194720_live_2brands:B02:9
+  primary_pain:
+  - 20261129_194720_live_2brands:B02:1
+  - 20261129_194720_live_2brands:B02:2
+  - 20261129_194720_live_2brands:B02:3
+  - 20261129_194720_live_2brands:B02:4
+  - 20261129_194720_live_2brands:B02:5
+  - 20261129_194720_live_2brands:B02:6
+  - 20261129_194720_live_2brands:B02:8
+  - 20261129_194720_live_2brands:B02:9
+  lead_time_days:
+  - 20261129_194920_live_2brands:B02:1
+  - 20261129_194920_live_2brands:B02:2
+  - 20261129_194920_live_2brands:B02:3
+  - 20261129_194920_live_2brands:B02:4
+  - 20261129_194920_live_2brands:B02:6
+  - 20261129_194920_live_2brands:B02:7
+filled_at: '2026-11-29T19:49:40.007072+00:00'
+locked: false

@@ -27,9 +27,13 @@ from lab.core.session import (  # noqa: E402
     SlotValue,
     _askable_slots,
     _derive_slots,
+    _evidence_supports_value,
     _load_fact_sheet,
+    _midpoint_for_slot,
+    _private_realism_block,
     _run_fact_sheet_path,
     _stated_facts_block,
+    _validate_extraction,
     _validate_slot_value,
     load_experiment,
 )
@@ -515,6 +519,217 @@ class TestLiveContextExtract(unittest.TestCase):
             self.assertIn(BRAND_REPLY, block)
         finally:
             tmp.cleanup()
+
+    def test_private_realism_hides_numeric_ranges(self):
+        library = load_library()
+        brand = next(b for b in library.roster.brands if b.id == "B01")
+        block = _private_realism_block(
+            brand, ["lead_time_days", "warehouses", "sku_count"]
+        )
+        self.assertIn("one typical number", block)
+        self.assertNotIn(
+            f"{brand.slots.lead_time_days.min:g}-{brand.slots.lead_time_days.max:g}",
+            block,
+        )
+        self.assertNotIn(
+            f"{brand.slots.warehouses.min:g}-{brand.slots.warehouses.max:g}",
+            block,
+        )
+        # Brand agent instructions in a live run must also omit the bounds.
+        responses = FakeResponses()
+        tmp, _brand, client, _run_dir, _path, _sheet = _run_live_context(
+            "B01", client=FakeOpenAI(responses)
+        )
+        try:
+            joined = "\n".join(responses.brand_instructions)
+            self.assertNotRegex(joined, r"lead time days\s+2-8")
+            self.assertNotRegex(joined, r"warehouses\s+1-3")
+            self.assertNotIn("2-8", joined)
+            self.assertNotIn("1-3", joined)
+        finally:
+            tmp.cleanup()
+
+    def test_numeric_range_defers_then_saves_midpoint(self):
+        """Range answer → follow-up; still a range → midpoint, never the minimum."""
+        library = load_library()
+        brand = next(b for b in library.roster.brands if b.id == "B01")
+        replies = "Lead time is around 2 to 8 days for most suppliers."
+        items = [
+            SlotValue(
+                slot="lead_time_days",
+                value_text=None,
+                value_list=None,
+                value_number=2.0,  # extractor wrongly picked the minimum
+                evidence="Lead time is around 2 to 8 days",
+            )
+        ]
+        extracted = SlotExtraction(items=items)
+
+        values, evidence, still, range_pending = _validate_extraction(
+            brand,
+            ["lead_time_days"],
+            extracted,
+            brand_replies=replies,
+            accept_range_midpoint=False,
+        )
+        self.assertIsNone(values["lead_time_days"])
+        self.assertIn("lead_time_days", still)
+        self.assertEqual(range_pending, ["lead_time_days"])
+        self.assertNotIn("lead_time_days", evidence)
+
+        values2, evidence2, still2, _ = _validate_extraction(
+            brand,
+            ["lead_time_days"],
+            extracted,
+            brand_replies=replies,
+            accept_range_midpoint=True,
+        )
+        mid = _midpoint_for_slot(brand, "lead_time_days", 2, 8)
+        self.assertEqual(mid, 5)
+        self.assertEqual(values2["lead_time_days"], 5)
+        self.assertNotEqual(values2["lead_time_days"], 2)  # never the minimum
+        self.assertEqual(still2, [])
+        self.assertIn("2 to 8", evidence2["lead_time_days"])
+        self.assertTrue(
+            _evidence_supports_value(
+                brand,
+                "lead_time_days",
+                5,
+                evidence2["lead_time_days"],
+                range_source=(2.0, 8.0),
+            )
+        )
+
+        # End-to-end: both interview + follow-up still echo the range → midpoint saved
+        range_reply = (
+            "We operate 1 to 3 warehouses depending on season. "
+            "Lead time is around 2 to 8 days."
+        )
+
+        def _range_extraction(slot_names=None):
+            names = slot_names or list(
+                _askable_slots(
+                    [
+                        "channels",
+                        "sku_mix",
+                        "sku_count",
+                        "warehouses",
+                        "lead_time_days",
+                        "primary_pain",
+                    ]
+                )
+            )
+            out = [_null_item(s) for s in names]
+            for i, s in enumerate(names):
+                if s == "warehouses":
+                    out[i] = SlotValue(
+                        slot="warehouses",
+                        value_text=None,
+                        value_list=None,
+                        value_number=1.0,
+                        evidence="We operate 1 to 3 warehouses",
+                    )
+                if s == "lead_time_days":
+                    out[i] = SlotValue(
+                        slot="lead_time_days",
+                        value_text=None,
+                        value_list=None,
+                        value_number=2.0,
+                        evidence="Lead time is around 2 to 8 days",
+                    )
+            return SlotExtraction(items=out)
+
+        responses = FakeResponses(
+            brand_text=range_reply, extraction=_range_extraction()
+        )
+        tmp, _brand, _client, _run_dir, _path, sheet = _run_live_context(
+            "B01", client=FakeOpenAI(responses)
+        )
+        try:
+            assert sheet is not None
+            self.assertEqual(sheet.slots["warehouses"], 2)  # midpoint of 1–3
+            self.assertEqual(sheet.slots["lead_time_days"], 5)  # midpoint of 2–8
+            self.assertNotEqual(sheet.slots["warehouses"], 1)
+            self.assertNotEqual(sheet.slots["lead_time_days"], 2)
+            self.assertIn("1 to 3", sheet.evidence["warehouses"])
+            self.assertIn("2 to 8", sheet.evidence["lead_time_days"])
+        finally:
+            tmp.cleanup()
+
+    def test_evidence_must_support_value(self):
+        """Mismatched evidence → treat as unstated (follow-up); matching evidence OK."""
+        library = load_library()
+        brand = next(b for b in library.roster.brands if b.id == "B01")
+
+        # List slot: evidence missing the values
+        bad_list = SlotExtraction(
+            items=[
+                SlotValue(
+                    slot="channels",
+                    value_text=None,
+                    value_list=["Blinkit", "Amazon"],
+                    value_number=None,
+                    evidence="We manage about 40 SKUs right now",
+                )
+            ]
+        )
+        values, evidence, still, _ = _validate_extraction(
+            brand,
+            ["channels"],
+            bad_list,
+            brand_replies="We manage about 40 SKUs right now. Demand is steady.",
+        )
+        self.assertIsNone(values["channels"])
+        self.assertIn("channels", still)
+        self.assertNotIn("channels", evidence)
+
+        # Numeric slot: evidence missing the number
+        bad_num = SlotExtraction(
+            items=[
+                SlotValue(
+                    slot="warehouses",
+                    value_text=None,
+                    value_list=None,
+                    value_number=2.0,
+                    evidence="We sell mainly on Amazon and Blinkit",
+                )
+            ]
+        )
+        values2, evidence2, still2, _ = _validate_extraction(
+            brand,
+            ["warehouses"],
+            bad_num,
+            brand_replies="We sell mainly on Amazon and Blinkit.",
+        )
+        self.assertIsNone(values2["warehouses"])
+        self.assertIn("warehouses", still2)
+        self.assertFalse(
+            _evidence_supports_value(
+                brand, "warehouses", 2, "We sell mainly on Amazon and Blinkit"
+            )
+        )
+
+        # Matching evidence is accepted
+        good = SlotExtraction(
+            items=[
+                SlotValue(
+                    slot="warehouses",
+                    value_text=None,
+                    value_list=None,
+                    value_number=2.0,
+                    evidence="We operate out of 2 warehouses",
+                )
+            ]
+        )
+        values3, evidence3, still3, _ = _validate_extraction(
+            brand,
+            ["warehouses"],
+            good,
+            brand_replies="We operate out of 2 warehouses in the region.",
+        )
+        self.assertEqual(values3["warehouses"], 2)
+        self.assertEqual(still3, [])
+        self.assertIn("2", evidence3["warehouses"])
 
 
 if __name__ == "__main__":

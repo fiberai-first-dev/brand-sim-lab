@@ -272,12 +272,24 @@ def _slot_hint_value(brand: BrandEntry, slot_name: str) -> Any:
     raise SessionError(f"Brand {brand.id} has no slot named {slot_name!r}")
 
 
-def _open_questions_block(slot_names: list[str]) -> str:
+def _open_questions_block(
+    slot_names: list[str],
+    *,
+    single_number_slots: set[str] | frozenset[str] | None = None,
+) -> str:
+    prefer_single = single_number_slots or set()
     lines = []
     for name in _askable_slots(slot_names):
-        q = SLOT_OPEN_QUESTIONS.get(
-            name, f"Tell me about your {name.replace('_', ' ')} in plain language."
-        )
+        if name in prefer_single:
+            label = name.replace("_", " ")
+            q = (
+                f"You mentioned a range for {label} — "
+                "what's a typical single number for your brand (not a min/max)?"
+            )
+        else:
+            q = SLOT_OPEN_QUESTIONS.get(
+                name, f"Tell me about your {name.replace('_', ' ')} in plain language."
+            )
         lines.append(f"- ({name}) {q}")
     return "\n".join(lines)
 
@@ -434,7 +446,7 @@ def _derive_slots(
 
 
 def _private_realism_block(brand: BrandEntry, slot_names: list[str]) -> str:
-    """Brand-only guardrails: ranges, never hint values or form field dumps."""
+    """Brand-only guardrails — never leak numeric min/max (those are for validation only)."""
     lines = [
         "PRIVATE REALISM GUARDRAILS (do not quote these; stay realistic):",
     ]
@@ -442,7 +454,11 @@ def _private_realism_block(brand: BrandEntry, slot_names: list[str]) -> str:
         slot = getattr(brand.slots, name)
         label = name.replace("_", " ")
         if isinstance(slot, NumericSlot):
-            lines.append(f"- stay realistic: {label} {slot.min:g}-{slot.max:g}")
+            # Do NOT include slot.min/slot.max — brands echo them back as fake answers.
+            lines.append(
+                f"- stay realistic: {label} — give one typical number for your brand, "
+                "not a min/max range"
+            )
         elif isinstance(slot, CandidateSlot):
             lo = slot.min if slot.min is not None else 1
             hi = slot.max if slot.max is not None else lo
@@ -559,6 +575,9 @@ def _validate_slot_value(
         return None, "not mentioned", []
     slot = getattr(brand.slots, name)
     if isinstance(slot, NumericSlot):
+        # String ranges are handled by `_validate_extraction` (follow-up / midpoint).
+        if isinstance(value, str) and _parse_number_range(value) is not None:
+            return None, "answered with a range", []
         try:
             num = float(value)
         except (TypeError, ValueError):
@@ -611,15 +630,153 @@ def _validate_slot_value(
     return None, f"unknown slot type for {name}", []
 
 
+_NUMBER_RANGE_RE = re.compile(
+    r"(?P<a>\d+(?:\.\d+)?)\s*(?:-|–|—|to)\s*(?P<b>\d+(?:\.\d+)?)",
+    re.IGNORECASE,
+)
+_BETWEEN_RANGE_RE = re.compile(
+    r"between\s+(?P<a>\d+(?:\.\d+)?)\s+and\s+(?P<b>\d+(?:\.\d+)?)",
+    re.IGNORECASE,
+)
+
+
+def _parse_number_range(text: Any) -> tuple[float, float] | None:
+    """Return (lo, hi) if ``text`` clearly states a numeric range."""
+    if text is None or isinstance(text, (int, float)):
+        return None
+    s = str(text).strip()
+    if not s:
+        return None
+    m = _BETWEEN_RANGE_RE.search(s) or _NUMBER_RANGE_RE.search(s)
+    if not m:
+        return None
+    a, b = float(m.group("a")), float(m.group("b"))
+    if a == b:
+        return None
+    return (min(a, b), max(a, b))
+
+
+def _number_appears_in_text(text: str, num: float) -> bool:
+    if not text:
+        return False
+    if abs(num - round(num)) < 1e-9:
+        n = int(round(num))
+        return re.search(rf"(?<![\d.]){n}(?![\d.])", text) is not None
+    token = f"{num:g}"
+    return token in text.replace(",", "")
+
+
+def _strip_evidence_annotation(evidence: str) -> str:
+    return re.sub(r"\s*\[new:.*?\]\s*$", "", (evidence or "").strip()).strip()
+
+
+def _evidence_supports_value(
+    brand: BrandEntry,
+    name: str,
+    value: Any,
+    evidence: str,
+    *,
+    range_source: tuple[float, float] | None = None,
+) -> bool:
+    """Evidence must mention the saved value (or the range it came from)."""
+    body = _strip_evidence_annotation(evidence)
+    if not body or body == "(no quote captured)":
+        return False
+    try:
+        slot = getattr(brand.slots, name)
+    except AttributeError:
+        return True
+    if isinstance(slot, NumericSlot):
+        try:
+            num = float(value)
+        except (TypeError, ValueError):
+            return False
+        if _number_appears_in_text(body, num):
+            return True
+        if range_source is not None:
+            lo, hi = range_source
+            return _number_appears_in_text(body, lo) and _number_appears_in_text(body, hi)
+        return False
+    if isinstance(value, list):
+        low = body.lower()
+        return any(str(v).lower() in low for v in value if str(v).strip())
+    if isinstance(value, str) and value.strip():
+        low = body.lower()
+        tokens = re.findall(r"[a-z0-9]{4,}", value.lower())
+        if tokens:
+            return any(t in low for t in tokens)
+        return value.lower() in low
+    return True
+
+
+def _midpoint_for_slot(
+    brand: BrandEntry, name: str, lo: float, hi: float
+) -> Any | None:
+    """Clamp midpoint into the roster numeric bounds — never prefer the minimum."""
+    slot = getattr(brand.slots, name)
+    if not isinstance(slot, NumericSlot):
+        return None
+    mid = (lo + hi) / 2.0
+    if float(slot.min).is_integer() and float(slot.max).is_integer():
+        mid = float(round(mid))
+    mid = max(float(slot.min), min(float(slot.max), mid))
+    if float(slot.min).is_integer() and float(slot.max).is_integer() and float(mid).is_integer():
+        return int(mid)
+    return float(mid)
+
+
+def _find_stated_number_range(
+    *,
+    raw: Any,
+    quote: str,
+    brand_replies: str,
+) -> tuple[float, float] | None:
+    """Detect a brand-stated numeric range (raw string, quote, or reply sentence).
+
+    Scoped to the quote / value sentence — never scan the whole transcript for
+    an unrelated range (e.g. warehouses while filling lead_time_days).
+    """
+    for blob in (raw, quote):
+        rng = _parse_number_range(blob)
+        if rng is not None:
+            return rng
+    needles: list[str] = []
+    if quote:
+        needles.extend(w for w in re.findall(r"[A-Za-z0-9]+", quote) if len(w) > 2)
+    if isinstance(raw, (int, float)) or (isinstance(raw, str) and raw.strip()):
+        needles.append(str(raw))
+    if not needles:
+        return None
+    sentence = _sentence_containing(brand_replies, tuple(needles))
+    if not sentence:
+        return None
+    return _parse_number_range(sentence)
+
+
 def _evidence_sentence(
     brand_replies: str,
     *,
     needles: tuple[str, ...],
     extractor_quote: str | None,
     new_values: list[str] | None = None,
+    require_all: tuple[str, ...] | None = None,
 ) -> str:
     """Full sentence the value came from; annotate out-of-list values as new."""
-    sentence = _sentence_containing(brand_replies, needles)
+    sentence = None
+    if require_all:
+        # Prefer a sentence that contains every required token (e.g. both range ends).
+        parts = re.split(r"(?<=[.!?])\s+", (brand_replies or "").strip())
+        sentences: list[str] = []
+        for part in parts:
+            sentences.extend(s.strip() for s in part.split("\n") if s.strip())
+        req = [r.lower() for r in require_all if r]
+        for sent in sentences:
+            low = sent.lower()
+            if req and all(r in low for r in req):
+                sentence = sent.strip()
+                break
+    if not sentence:
+        sentence = _sentence_containing(brand_replies, needles)
     if not sentence and extractor_quote:
         sentence = _sentence_containing(extractor_quote, needles) or extractor_quote.strip()
     if not sentence:
@@ -634,12 +791,20 @@ def _validate_extraction(
     slot_names: list[str],
     extracted: SlotExtraction,
     brand_replies: str = "",
-) -> tuple[dict[str, Any], dict[str, str], list[str]]:
-    """Validate extraction against roster. Returns values, evidence, still_needed."""
+    *,
+    accept_range_midpoint: bool = False,
+) -> tuple[dict[str, Any], dict[str, str], list[str], list[str]]:
+    """Validate extraction. Returns values, evidence, still_needed, range_pending.
+
+    Range answers are deferred for a single-number follow-up unless
+    ``accept_range_midpoint`` is set (then midpoint is saved, never the min).
+    Evidence must support the value or the slot is treated as unstated.
+    """
     by_slot = {item.slot: item for item in extracted.items}
     values: dict[str, Any] = {}
     evidence: dict[str, str] = {}
     still: list[str] = []
+    range_pending: list[str] = []
     for name in slot_names:
         item = by_slot.get(name)
         if item is None:
@@ -648,28 +813,86 @@ def _validate_extraction(
             continue
         raw = _pick_raw_value(brand, item)
         quote = (item.evidence or "").strip()
-        normalized, err, new_vals = _validate_slot_value(brand, name, raw)
-        if err or normalized is None:
-            values[name] = None
-            still.append(name)
-            continue
-        values[name] = normalized
+        slot = getattr(brand.slots, name, None)
+        range_source: tuple[float, float] | None = None
+        normalized: Any | None = None
+        new_vals: list[str] = []
+
+        if isinstance(slot, NumericSlot):
+            range_source = _find_stated_number_range(
+                raw=raw, quote=quote, brand_replies=brand_replies
+            )
+            single, err, new_vals = _validate_slot_value(brand, name, raw)
+            quote_is_range = _parse_number_range(quote) is not None or (
+                isinstance(raw, str) and _parse_number_range(raw) is not None
+            )
+            if range_source is not None and (
+                quote_is_range
+                or single is None
+                or abs(float(single) - range_source[0]) < 1e-9
+                or abs(float(single) - range_source[1]) < 1e-9
+            ):
+                # Brand answered with a range (or extractor echoed an endpoint).
+                if not accept_range_midpoint:
+                    values[name] = None
+                    still.append(name)
+                    range_pending.append(name)
+                    continue
+                normalized = _midpoint_for_slot(brand, name, *range_source)
+                if normalized is None:
+                    values[name] = None
+                    still.append(name)
+                    continue
+            elif single is not None and err is None:
+                # Clear single number (follow-up may have superseded an earlier range).
+                normalized = single
+                range_source = None
+            else:
+                values[name] = None
+                still.append(name)
+                continue
+        else:
+            normalized, err, new_vals = _validate_slot_value(brand, name, raw)
+            if err or normalized is None:
+                values[name] = None
+                still.append(name)
+                continue
+
         needles: list[str] = []
-        if isinstance(normalized, list):
+        if range_source is not None:
+            # Prefer the range endpoints / quote — avoid generic tokens like "to"
+            # that match unrelated ranged sentences in the same reply.
+            needles.extend([f"{range_source[0]:g}", f"{range_source[1]:g}"])
+            if quote:
+                needles.append(quote)
+        elif isinstance(normalized, list):
             needles.extend(str(x) for x in normalized)
         else:
             needles.append(str(normalized))
         if isinstance(raw, list):
             needles.extend(str(x) for x in raw)
-        elif isinstance(raw, str):
+        elif isinstance(raw, str) and _parse_number_range(raw) is None:
             needles.append(raw)
-        evidence[name] = _evidence_sentence(
+
+        require_all = None
+        if range_source is not None:
+            require_all = (f"{range_source[0]:g}", f"{range_source[1]:g}")
+        ev = _evidence_sentence(
             brand_replies,
             needles=tuple(needles),
             extractor_quote=quote or None,
             new_values=new_vals or None,
+            require_all=require_all,
         )
-    return values, evidence, still
+        if not _evidence_supports_value(
+            brand, name, normalized, ev, range_source=range_source
+        ):
+            values[name] = None
+            still.append(name)
+            continue
+        values[name] = normalized
+        evidence[name] = ev
+    return values, evidence, still, range_pending
 
 
 # Back-compat alias used by older call sites / tests.
@@ -999,9 +1222,13 @@ class BrandSession:
             "value_number for numeric slots, and value_text for single text slots "
             "(e.g. primary_pain). Set every unused value_* field to null. "
             "If a slot was not clearly stated, set all value_* fields to null. "
+            "If the brand only gave a min–max range for a numeric slot "
+            "(e.g. '2 to 8 days'), set value_number to null and put that "
+            "range phrase in evidence — do not pick the minimum. "
             "Do not invent values, do not use interviewer suggestions, "
             "and do not fill from prior knowledge. "
-            "Set evidence to a short verbatim brand quote, or null if unset."
+            "Set evidence to a short verbatim brand quote that contains the "
+            "value (or the range it came from), or null if unset."
         )
         prompt = (
             f"SLOTS TO EXTRACT (one item each, exact names): {', '.join(askable)}\n\n"
@@ -1338,6 +1565,7 @@ class BrandSession:
         values: dict[str, Any] = {}
         evidence: dict[str, str] = {}
         still: list[str] = list(askable)
+        range_pending: list[str] = []
 
         extracted, emodel, etokens, ecost, err = self._extract_slots_live(
             slot_names=askable, brand_replies=brand_only
@@ -1363,7 +1591,7 @@ class BrandSession:
                 tokens=etokens,
                 cost_usd=ecost,
             )
-            values, evidence, still = _validate_extraction(
+            values, evidence, still, range_pending = _validate_extraction(
                 self.brand, askable, extracted, brand_replies=brand_only
             )
             self._remember_run_slots(values)
@@ -1371,14 +1599,24 @@ class BrandSession:
         still_askable = _askable_slots(still)
         if still_askable:
             role = _role_for_turn(roles, MAX_CONTEXT_FYBUD_TURNS + 1)
-            questions = _open_questions_block(still_askable)
+            range_set = set(range_pending)
+            questions = _open_questions_block(
+                still_askable, single_number_slots=range_set
+            )
+            fy_prompt = (
+                f"Follow-up — these details are still unclear: {', '.join(still_askable)}.\n"
+                f"Ask ONLY these open questions (no numeric min/max, no candidates):\n"
+                f"{questions}\n"
+                f"Transcript:\n{self._history()}"
+            )
+            if range_set:
+                fy_prompt += (
+                    "\nFor any slot where the brand previously gave a range, "
+                    "explicitly ask for one typical single number."
+                )
             fy_text, model, tokens, cost = self._fybud_reply(
                 stage="context",
-                prompt=(
-                    f"Follow-up — these details are still unclear: {', '.join(still_askable)}.\n"
-                    f"Ask ONLY these open questions (no ranges, no candidates):\n{questions}\n"
-                    f"Transcript:\n{self._history()}"
-                ),
+                prompt=fy_prompt,
                 instructions=fy_instructions + " This is a single follow-up turn.",
             )
             fy_event = self._record(
@@ -1397,7 +1635,8 @@ class BrandSession:
                 private_slots=still_askable,
                 prompt=(
                     f"FyBud follow-up:\n{fy_text}\n"
-                    "Answer the missing points naturally in prose."
+                    "Answer the missing points naturally in prose. "
+                    "If asked for a typical number, give one number — not a range."
                 ),
             )
             self._note_brand_context_reply(brand_text)
@@ -1436,11 +1675,13 @@ class BrandSession:
                     tokens=etokens,
                     cost_usd=ecost,
                 )
-                values2, evidence2, still = _validate_extraction(
+                # After one follow-up, range answers collapse to midpoint (never min).
+                values2, evidence2, still, _range2 = _validate_extraction(
                     self.brand,
                     still_askable,
                     extracted2,
                     brand_replies=brand_only,
+                    accept_range_midpoint=True,
                 )
                 for k, v in values2.items():
                     if v is not None and not _is_filled(values.get(k)):

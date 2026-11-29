@@ -1,0 +1,98 @@
+brand_id: B01
+slots:
+  channels:
+  - Website
+  - Amazon
+  - Nykaa
+  - Modern trade
+  sku_mix:
+  - popular snack offerings
+  - everyday flavors
+  sku_count: 30
+  replenishment_cycle_days: 6
+  demand_volatility: 0.16
+  primary_pain: last-mile delivery logistics causing bottlenecks and delays from logistics
+    partners
+  warehouses: null
+  lead_time_days: null
+evidence:
+  channels: 'At MasalaTrail, we primarily sell through our own D2C website and key
+    e-commerce marketplaces like Amazon and Nykaa. [new: Website, Modern trade]'
+  sku_mix: 'At MasalaTrail, our product mix leans heavily towards popular snack offerings,
+    specifically focusing on everyday flavors in convenient pack sizes. [new: popular
+    snack offerings, everyday flavors]'
+  sku_count: At MasalaTrail, we actively manage around 30 SKUs across various channels
+    and pack sizes, focusing on those that really resonate with our consumers.
+  replenishment_cycle_days: 'derived from: Typically, our replenishment lead time
+    for main SKUs is around 15 days, which can vary slightly based on the supplier
+    or specific product type.'
+  demand_volatility: 'derived from: However, we aim to keep this as consistent as
+    possible to avoid disruptions in our supply chain and satisfy consumer demand.'
+  primary_pain: Our biggest operational pain point right now is managing the last-mile
+    delivery logistics, especially with fluctuating demand causing bottlenecks. ...
+    unexpected delays from our logistics partners can impact our overall delivery
+    timelines
+locked_slots:
+- channels
+- demand_volatility
+- primary_pain
+- replenishment_cycle_days
+- sku_count
+- sku_mix
+source_turn_ids:
+  channels:
+  - 20261129_194720_live_2brands:B01:1
+  - 20261129_194720_live_2brands:B01:2
+  - 20261129_194720_live_2brands:B01:3
+  - 20261129_194720_live_2brands:B01:4
+  - 20261129_194720_live_2brands:B01:5
+  - 20261129_194720_live_2brands:B01:6
+  - 20261129_194720_live_2brands:B01:8
+  - 20261129_194720_live_2brands:B01:9
+  sku_mix:
+  - 20261129_194720_live_2brands:B01:1
+  - 20261129_194720_live_2brands:B01:2
+  - 20261129_194720_live_2brands:B01:3
+  - 20261129_194720_live_2brands:B01:4
+  - 20261129_194720_live_2brands:B01:5
+  - 20261129_194720_live_2brands:B01:6
+  - 20261129_194720_live_2brands:B01:8
+  - 20261129_194720_live_2brands:B01:9
+  sku_count:
+  - 20261129_194720_live_2brands:B01:1
+  - 20261129_194720_live_2brands:B01:2
+  - 20261129_194720_live_2brands:B01:3
+  - 20261129_194720_live_2brands:B01:4
+  - 20261129_194720_live_2brands:B01:5
+  - 20261129_194720_live_2brands:B01:6
+  - 20261129_194720_live_2brands:B01:8
+  - 20261129_194720_live_2brands:B01:9
+  replenishment_cycle_days:
+  - 20261129_194720_live_2brands:B01:1
+  - 20261129_194720_live_2brands:B01:2
+  - 20261129_194720_live_2brands:B01:3
+  - 20261129_194720_live_2brands:B01:4
+  - 20261129_194720_live_2brands:B01:5
+  - 20261129_194720_live_2brands:B01:6
+  - 20261129_194720_live_2brands:B01:8
+  - 20261129_194720_live_2brands:B01:9
+  demand_volatility:
+  - 20261129_194720_live_2brands:B01:1
+  - 20261129_194720_live_2brands:B01:2
+  - 20261129_194720_live_2brands:B01:3
+  - 20261129_194720_live_2brands:B01:4
+  - 20261129_194720_live_2brands:B01:5
+  - 20261129_194720_live_2brands:B01:6
+  - 20261129_194720_live_2brands:B01:8
+  - 20261129_194720_live_2brands:B01:9
+  primary_pain:
+  - 20261129_194720_live_2brands:B01:1
+  - 20261129_194720_live_2brands:B01:2
+  - 20261129_194720_live_2brands:B01:3
+  - 20261129_194720_live_2brands:B01:4
+  - 20261129_194720_live_2brands:B01:5
+  - 20261129_194720_live_2brands:B01:6
+  - 20261129_194720_live_2brands:B01:8
+  - 20261129_194720_live_2brands:B01:9
+filled_at: '2026-11-29T19:49:43.841584+00:00'
+locked: false
