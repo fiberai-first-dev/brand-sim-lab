@@ -112,3 +112,12 @@ default_modules:
   - core_fillrate
   - otif_service
   - lean_action_engine
+slots_needed:
+  - channels
+  - sku_mix
+  - sku_count
+  - warehouses
+  - lead_time_days
+  - replenishment_cycle_days
+  - demand_volatility
+  - primary_pain

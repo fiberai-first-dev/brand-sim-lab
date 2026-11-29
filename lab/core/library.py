@@ -1,6 +1,7 @@
 """Load and validate the YAML experiment library (brands, problems, proposals, mixes)."""
 from __future__ import annotations
 
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -10,35 +11,47 @@ from pydantic import BaseModel, Field, ValidationError, field_validator, model_v
 LIBRARY_DIR_NAME = "library"
 DEFAULT_LIBRARY_ROOT = Path(__file__).resolve().parents[1] / LIBRARY_DIR_NAME
 
+# Slot names brands may leave open for Phase A fact-sheet fill.
+KNOWN_SLOT_NAMES = frozenset(
+    {
+        "channels",
+        "sku_mix",
+        "sku_count",
+        "warehouses",
+        "lead_time_days",
+        "replenishment_cycle_days",
+        "demand_volatility",
+        "primary_pain",
+    }
+)
+
 
 class LibraryError(Exception):
     """Raised when a library file is missing, unreadable, or fails validation."""
 
 
-# --- Brand roster -----------------------------------------------------------
+# --- Brand roster (skeleton) ------------------------------------------------
 
 
-class LockedFacts(BaseModel):
+class BrandIdentity(BaseModel):
+    """Locked brand identity — not filled during the experiment interview."""
+
+    id: str
+    name: str
     fictional: bool = True
     region: str
     country: str
     industry: str
-    channels: list[str] = Field(min_length=1)
-    primary_pain: str
-    constraint: str
-    operations_lead: str
-    finance_lead: str
-    lead_time_days: int = Field(ge=1)
-    replenishment_cycle_days: int = Field(ge=1)
-    demand_volatility: float = Field(ge=0)
-    hidden_tradeoff: str
-    customer_maturity: str
-    seeded_problem_family: str
     currency: str
     arr_band_label: str
     arr_local: float = Field(ge=0)
-    sku_count_seed: int = Field(ge=1)
-    warehouse_count_seed: int = Field(ge=1)
+
+    @field_validator("id")
+    @classmethod
+    def _id_shape(cls, v: str) -> str:
+        if not v or not str(v).strip():
+            raise ValueError("brand id cannot be empty")
+        return str(v).strip()
 
 
 class BrandPersona(BaseModel):
@@ -49,24 +62,76 @@ class BrandPersona(BaseModel):
     language_notes: str
     ops_name_style: str
     finance_name_style: str
+    constraint: str
+    hidden_tradeoff: str
+    customer_maturity: str
+
+
+class CandidateSlot(BaseModel):
+    """Open slot with a candidate list (optionally min/max picks)."""
+
+    candidates: list[str] = Field(min_length=1)
+    min: int | None = Field(default=None, ge=0)
+    max: int | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def _bounds(self) -> CandidateSlot:
+        if self.min is not None and self.max is not None and self.min > self.max:
+            raise ValueError(f"min ({self.min}) cannot be greater than max ({self.max})")
+        if self.min is not None and self.min > len(self.candidates):
+            raise ValueError(
+                f"min ({self.min}) cannot exceed the number of candidates "
+                f"({len(self.candidates)})"
+            )
+        return self
+
+
+class NumericSlot(BaseModel):
+    """Open numeric slot with an allowed range; hint is today's seed only."""
+
+    min: float
+    max: float
+    hint: float | None = None
+
+    @model_validator(mode="after")
+    def _bounds(self) -> NumericSlot:
+        if self.min > self.max:
+            raise ValueError(f"min ({self.min}) cannot be greater than max ({self.max})")
+        if self.hint is not None and not (self.min <= self.hint <= self.max):
+            raise ValueError(
+                f"hint ({self.hint}) must sit inside the allowed range "
+                f"[{self.min}, {self.max}]"
+            )
+        return self
+
+
+class BrandSlots(BaseModel):
+    channels: CandidateSlot
+    sku_mix: CandidateSlot
+    sku_count: NumericSlot
+    warehouses: NumericSlot
+    lead_time_days: NumericSlot
+    replenishment_cycle_days: NumericSlot
+    demand_volatility: NumericSlot
+    primary_pain: CandidateSlot
 
 
 class BrandEntry(BaseModel):
-    id: str
-    name: str
-    locked_facts: LockedFacts
+    identity: BrandIdentity
     persona: BrandPersona
+    slots: BrandSlots
 
-    @field_validator("id")
-    @classmethod
-    def _id_shape(cls, v: str) -> str:
-        if not v or not v.strip():
-            raise ValueError("brand id cannot be empty")
-        return v.strip()
+    @property
+    def id(self) -> str:
+        return self.identity.id
+
+    @property
+    def name(self) -> str:
+        return self.identity.name
 
 
 class Roster(BaseModel):
-    version: int = 1
+    version: int = 2
     brands: list[BrandEntry] = Field(min_length=1)
 
     @model_validator(mode="after")
@@ -84,6 +149,38 @@ class Roster(BaseModel):
         return self
 
 
+# --- Fact sheets (filled slot values from Phase A) --------------------------
+
+
+class FactSheet(BaseModel):
+    """Concrete slot values for one brand after interview / dry-run fill."""
+
+    brand_id: str
+    slots: dict[str, Any] = Field(default_factory=dict)
+    source_turn_ids: list[str] = Field(default_factory=list)
+    filled_at: datetime | str | None = None
+    locked: bool = False
+
+    @field_validator("brand_id")
+    @classmethod
+    def _brand_id(cls, v: str) -> str:
+        if not v or not str(v).strip():
+            raise ValueError("brand_id cannot be empty")
+        return str(v).strip()
+
+    @model_validator(mode="after")
+    def _known_slots(self) -> FactSheet:
+        unknown = sorted(set(self.slots) - KNOWN_SLOT_NAMES)
+        if unknown:
+            raise ValueError(
+                "unknown slot name(s): "
+                + ", ".join(unknown)
+                + ". Allowed slots: "
+                + ", ".join(sorted(KNOWN_SLOT_NAMES))
+            )
+        return self
+
+
 # --- Problems ---------------------------------------------------------------
 
 
@@ -96,6 +193,7 @@ class ProblemSpec(BaseModel):
     family_modules: dict[str, list[str]] = Field(default_factory=dict)
     feature_to_modules: dict[str, list[str]] = Field(default_factory=dict)
     default_modules: list[str] = Field(default_factory=list)
+    slots_needed: list[str] = Field(min_length=1)
 
     @model_validator(mode="after")
     def _cross_refs(self) -> ProblemSpec:
@@ -112,6 +210,14 @@ class ProblemSpec(BaseModel):
                     f"feature_to_modules has key {feature!r}, "
                     f"which is not in known_features"
                 )
+        bad = [s for s in self.slots_needed if s not in KNOWN_SLOT_NAMES]
+        if bad:
+            raise ValueError(
+                "slots_needed has unknown slot name(s): "
+                + ", ".join(bad)
+                + ". Allowed: "
+                + ", ".join(sorted(KNOWN_SLOT_NAMES))
+            )
         return self
 
 
@@ -122,6 +228,13 @@ class ProposalCapability(BaseModel):
     id: str
     name: str
     summary: str = ""
+
+
+class ChangePolicy(BaseModel):
+    """What the proposal may change between Phase C rounds."""
+
+    allowed: list[str] = Field(min_length=1)
+    max_per_round: int = Field(ge=1)
 
 
 class ProposalSpec(BaseModel):
@@ -135,7 +248,7 @@ class ProposalSpec(BaseModel):
     capabilities: list[ProposalCapability] = Field(min_length=1)
     explicitly_not_built: list[str] = Field(default_factory=list)
     iteration_policy: str = ""
-    demo_brief_sections: list[str] = Field(default_factory=list)
+    change_policy: ChangePolicy
     default_ui_config: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -160,6 +273,7 @@ class Library(BaseModel):
     problems: dict[str, ProblemSpec]
     proposals: dict[str, ProposalSpec]
     mixes: dict[str, MixSpec] = Field(default_factory=dict)
+    fact_sheets: dict[str, FactSheet] = Field(default_factory=dict)
 
     model_config = {"arbitrary_types_allowed": True}
 
@@ -187,6 +301,12 @@ class Library(BaseModel):
                     f"proposal {prop.id!r} references unknown problem_id "
                     f"{prop.problem_id!r}"
                 )
+        for sheet in self.fact_sheets.values():
+            if sheet.brand_id not in brand_ids:
+                raise ValueError(
+                    f"fact sheet for {sheet.brand_id!r} has no matching brand "
+                    "in the roster"
+                )
         return self
 
 
@@ -195,7 +315,6 @@ def _plain_english_validation(exc: ValidationError, *, where: str) -> str:
     for err in exc.errors():
         loc = ".".join(str(x) for x in err.get("loc", ()) if x != "__root__")
         msg = err.get("msg", "invalid value")
-        # Strip pydantic's "Value error, " prefix for cleaner English
         if msg.startswith("Value error, "):
             msg = msg[len("Value error, ") :]
         if loc:
@@ -239,7 +358,7 @@ def _stem_id(data: dict, path: Path) -> str:
 
 
 def load_library(root: Path | None = None) -> Library:
-    """Load roster + all problems/proposals/mixes under ``lab/library/``.
+    """Load roster + problems/proposals/mixes/fact sheets under ``lab/library/``.
 
     Raises ``LibraryError`` with plain-English messages on any failure.
     """
@@ -251,9 +370,10 @@ def load_library(root: Path | None = None) -> Library:
     if not roster_path.is_file():
         raise LibraryError(
             f"Brand roster missing — expected {roster_path}. "
-            "Create brands/roster.yaml with locked_facts and persona per brand."
+            "Each brand needs identity (locked), persona, and open slots."
         )
     roster = _validate(Roster, _read_yaml(roster_path), where=str(roster_path))
+    assert isinstance(roster, Roster)
 
     problems: dict[str, ProblemSpec] = {}
     problems_dir = lib_root / "problems"
@@ -315,6 +435,22 @@ def load_library(root: Path | None = None) -> Library:
                 )
             mixes[spec.id] = spec
 
+    fact_sheets: dict[str, FactSheet] = {}
+    sheets_dir = lib_root / "brands" / "fact_sheets"
+    if sheets_dir.is_dir():
+        for path in sorted(sheets_dir.glob("*.yaml")):
+            raw = _read_yaml(path)
+            if "brand_id" not in raw:
+                raw = {**raw, "brand_id": path.stem}
+            spec = _validate(FactSheet, raw, where=str(path))
+            assert isinstance(spec, FactSheet)
+            if spec.brand_id in fact_sheets:
+                raise LibraryError(
+                    f"Duplicate fact sheet for brand {spec.brand_id!r} "
+                    f"(seen again in {path.name})"
+                )
+            fact_sheets[spec.brand_id] = spec
+
     try:
         return Library(
             root=lib_root,
@@ -322,6 +458,7 @@ def load_library(root: Path | None = None) -> Library:
             problems=problems,
             proposals=proposals,
             mixes=mixes,
+            fact_sheets=fact_sheets,
         )
     except ValidationError as e:
         raise LibraryError(_plain_english_validation(e, where=str(lib_root))) from e

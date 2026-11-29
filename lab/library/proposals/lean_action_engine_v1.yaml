@@ -1,6 +1,5 @@
 # Solution proposal: Lean Owner & Action Recommendation Engine (POC v1).
-# Content distilled from lab/satisfaction_loop.py build_demo_brief() and
-# docs/FyBud_Lean_Action_Engine_Build_Spec.md (five in-scope capabilities).
+# Capabilities from docs/FyBud_Lean_Action_Engine_Build_Spec.md.
 id: lean_action_engine_v1
 title: Lean Owner & Action Recommendation Engine
 version: v1
@@ -48,14 +47,16 @@ explicitly_not_built:
   - reminders
   - owner inbox
 iteration_policy: >
-  Between Phase C feedback rounds only UI/presentation adjustments are applied
-  (filters, tab order, card clarity, export, caveats). No new product features
-  from wishlists in this loop.
-demo_brief_sections:
-  - existing_diagnosis_surfaces
-  - lean_action_extension
-  - streamlit_ui
-  - iteration_policy
+  Between Phase C feedback rounds only UI/presentation adjustments are applied.
+  No new product features from wishlists in this loop.
+change_policy:
+  allowed:
+    - filters
+    - tab_order
+    - card_clarity
+    - export
+    - caveats
+  max_per_round: 3
 default_ui_config:
   version: 1
   landing_tab: Monthly KPIs
