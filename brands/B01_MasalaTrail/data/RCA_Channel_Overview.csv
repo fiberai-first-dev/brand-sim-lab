@@ -1,0 +1,6 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B01,Blinkit,quick_commerce_po,9233,89.14,87.2,36.66
+B01,Zepto,quick_commerce_po,9312,89.16,87.22,36.73
+B01,Amazon,marketplace,9340,91.79,90.81,82.18
+B01,Nykaa,marketplace,9332,91.83,90.86,80.42
+B01,Direct,owned_d2c,9273,91.79,91.79,77.57

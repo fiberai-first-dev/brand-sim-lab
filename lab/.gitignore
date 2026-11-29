@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+runs/
+jobs/*.log
+jobs/*.rc
+jobs/*.json
+!jobs/.gitkeep
+experiment_config.yaml

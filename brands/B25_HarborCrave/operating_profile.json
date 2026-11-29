@@ -1,0 +1,64 @@
+{
+  "brand_id": "B25",
+  "brand_name": "HarborCrave",
+  "fictional": true,
+  "region": "Asia-Pacific",
+  "country": "Singapore",
+  "currency": "USD",
+  "industry": "Snacking",
+  "customer_maturity": "growth",
+  "arr_local": 800000.0,
+  "arr_band_label": "$0.4–2M ARR equiv.",
+  "channels": [
+    "Shopify",
+    "supermarkets",
+    "convenience_stores"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Shopify",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 96.0,
+      "usual_accepted_fill_pct": 96.0,
+      "usual_on_time_unit_fill_pct": 64.0,
+      "notes": "E‑commerce SLA: 24h (orders placed by 23:59 local time). Evening demand peaks; split shipments allowed for >5 SKUs and not counted as short shipments."
+    },
+    {
+      "channel": "supermarkets",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 94.0,
+      "usual_accepted_fill_pct": 93.5,
+      "usual_on_time_unit_fill_pct": 55.0,
+      "notes": "Higher target (98%) but constrained by warehouse capacity; OTIF window = 48h for offline deliveries."
+    },
+    {
+      "channel": "convenience_stores",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 92.0,
+      "usual_accepted_fill_pct": 91.5,
+      "usual_on_time_unit_fill_pct": 50.0,
+      "notes": "Smaller volume channel (~10% of units). OTIF window = 48h for offline deliveries."
+    }
+  ],
+  "sku_count": 50,
+  "warehouse_count": 2,
+  "observation_months": 12,
+  "lead_time_days": 4,
+  "replenishment_cycle_days": 5,
+  "demand_volatility": 0.23,
+  "primary_pain": "multi-channel short shipments",
+  "seeded_problem_family": "appointments",
+  "constraint": "tight warehouse capacity",
+  "hidden_tradeoff": "Cannot accept major disruption to current ERP/WMS integrations.",
+  "exception_types_claimed": [
+    "stockout",
+    "picking_error",
+    "carrier_delay",
+    "wms_sync_failure",
+    "quality_reject",
+    "appointment_miss",
+    "late_acceptance"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

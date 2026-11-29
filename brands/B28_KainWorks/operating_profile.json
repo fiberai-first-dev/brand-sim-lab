@@ -1,0 +1,61 @@
+{
+  "brand_id": "B28",
+  "brand_name": "KainWorks",
+  "fictional": true,
+  "region": "Asia-Pacific",
+  "country": "Indonesia",
+  "currency": "USD",
+  "industry": "Apparel",
+  "customer_maturity": "growth",
+  "arr_local": 976000.0,
+  "arr_band_label": "$0.4–2M ARR equiv.",
+  "channels": [
+    "Shopify",
+    "Tokopedia",
+    "Shopee"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Shopify",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 85.0,
+      "usual_accepted_fill_pct": 90.0,
+      "usual_on_time_unit_fill_pct": 88.0,
+      "notes": "D2C (Shopify) prioritized less during flash sales; slightly better on-time performance outside promo peaks."
+    },
+    {
+      "channel": "Tokopedia",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 85.0,
+      "usual_accepted_fill_pct": 90.0,
+      "usual_on_time_unit_fill_pct": 83.0,
+      "notes": "Marketplaces are prioritized for visibility during flash sales; higher risk of cancellations due to reallocation."
+    },
+    {
+      "channel": "Shopee",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 85.0,
+      "usual_accepted_fill_pct": 90.0,
+      "usual_on_time_unit_fill_pct": 83.0,
+      "notes": "Similar profile to Tokopedia; flash-sale dynamics can reduce on-time unit fill."
+    }
+  ],
+  "sku_count": 150,
+  "warehouse_count": 2,
+  "observation_months": 6,
+  "lead_time_days": 6,
+  "replenishment_cycle_days": 8,
+  "demand_volatility": 0.44,
+  "primary_pain": "marketplace versus D2C stock splitting",
+  "seeded_problem_family": "expiry planning",
+  "constraint": "flash-sale spikes",
+  "hidden_tradeoff": "Cannot accept major disruption to current ERP/WMS integrations.",
+  "exception_types_claimed": [
+    "expiry_constraint",
+    "stock_shortfall",
+    "backorder",
+    "cancellation"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

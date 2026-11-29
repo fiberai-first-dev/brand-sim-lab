@@ -1,0 +1,394 @@
+{
+  "brand_id": "B18",
+  "brand_name": "PawNord",
+  "config": {
+    "brand_id": "B18",
+    "brand_name": "PawNord",
+    "currency": "EUR",
+    "timezone": "unknown",
+    "channels": [
+      "subscriptions",
+      "Shopify",
+      "marketplaces",
+      "pet shops"
+    ],
+    "roles": {
+      "operations_lead": {
+        "label": "Operations Lead",
+        "person": null,
+        "status": "proposed"
+      },
+      "procurement_lead": {
+        "label": "Ops / Procurement (combined)",
+        "person": null,
+        "status": "proposed"
+      },
+      "warehouse_lead": {
+        "label": "Ops / Warehouse (combined)",
+        "person": null,
+        "status": "proposed"
+      },
+      "logistics_lead": {
+        "label": "Logistics Lead",
+        "person": null,
+        "status": "proposed"
+      },
+      "systems_lead": {
+        "label": "Systems / Catalogue Lead",
+        "person": null,
+        "status": "proposed"
+      }
+    },
+    "default_owner_role": "operations_lead",
+    "constraints": [
+      "read_only_erp_wms",
+      "primary_pain:subscriptions competing with retail replenishment",
+      "constraint:high service commitment"
+    ],
+    "family": "appointments"
+  },
+  "family": "appointments",
+  "extension": "Lean Owner & Action Recommendation Engine",
+  "capabilities": [
+    "M1_ownership",
+    "M2_playbooks",
+    "M3_priority",
+    "M4_optional_log",
+    "M5_outcomes"
+  ],
+  "exclusions": [
+    "no_tickets",
+    "no_writeback",
+    "no_escalation_timers"
+  ],
+  "recommendations": [
+    {
+      "recommendation_id": "c690ff200191096ca235",
+      "brand_id": "B18",
+      "flag_id": "B18-C-2",
+      "config_version": "lean_action_engine_v1",
+      "channel": "pet shops",
+      "sku": "B18-SKU-001",
+      "cause": {
+        "code": "receiving_damage_or_rejection",
+        "confidence": 0.85,
+        "observed": true
+      },
+      "owner": {
+        "role": "Logistics Lead",
+        "role_key": "logistics_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "receiving_damage_or_rejection",
+        "action_type": "mitigate"
+      },
+      "action": {
+        "playbook_id": "APPOINTMENT_REBOOK",
+        "instruction": "Identify booking/cutoff failure for PO B18-PO-0001 on pet shops. Recommend rebook or logistics coordination; do not auto-notify carrier.",
+        "prerequisites": [
+          "slot_sla",
+          "booking_records"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "mitigate"
+      },
+      "priority": {
+        "score": 61,
+        "band": "medium",
+        "rationale": [
+          "urgency",
+          "severity",
+          "expected_benefit"
+        ],
+        "components": {
+          "severity": 61.59861591695501,
+          "urgency": 80.0,
+          "expected_benefit": 51.6,
+          "evidence_quality": 49.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 43,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "EUR",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B18-PO-0001",
+        "B18-PO-0001-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "b3f995ed004d",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "pet shops",
+          "accepted_fill_pct": 89.48,
+          "on_time_unit_fill_pct": 45.71,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "c690ff200191096ca235"
+      }
+    },
+    {
+      "recommendation_id": "c5191aa07fef0d5070c8",
+      "brand_id": "B18",
+      "flag_id": "B18-C-3",
+      "config_version": "lean_action_engine_v1",
+      "channel": "pet shops",
+      "sku": "B18-SKU-032",
+      "cause": {
+        "code": "insufficient_warehouse_stock",
+        "confidence": 0.7,
+        "observed": true
+      },
+      "owner": {
+        "role": "Operations Lead",
+        "role_key": "operations_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "insufficient_warehouse_stock",
+        "action_type": "mitigate"
+      },
+      "action": {
+        "playbook_id": "STOCK_COVER_RECHECK",
+        "instruction": "Review stock-cover shortfall for B18-SKU-032 on pet shops: ordered 579.0, fulfilled 535.0 (gap 44). Confirm free vs committed stock and whether a feasible reorder or redistribution review is warranted.",
+        "prerequisites": [
+          "inventory_by_location",
+          "committed_stock",
+          "replenishment_lead_time"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "mitigate"
+      },
+      "priority": {
+        "score": 59,
+        "band": "medium",
+        "rationale": [
+          "urgency",
+          "severity",
+          "expected_benefit"
+        ],
+        "components": {
+          "severity": 62.998272884283246,
+          "urgency": 80.0,
+          "expected_benefit": 52.8,
+          "evidence_quality": 29.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 44,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "EUR",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B18-PO-0002",
+        "B18-PO-0002-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "1fa3563c009f",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "pet shops",
+          "accepted_fill_pct": 89.48,
+          "on_time_unit_fill_pct": 45.71,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "c5191aa07fef0d5070c8"
+      }
+    },
+    {
+      "recommendation_id": "aeb1db4a2996296df184",
+      "brand_id": "B18",
+      "flag_id": "B18-C-4",
+      "config_version": "lean_action_engine_v1",
+      "channel": "pet shops",
+      "sku": "B18-SKU-032",
+      "cause": {
+        "code": "warehouse_picking_failure",
+        "confidence": 0.7,
+        "observed": true
+      },
+      "owner": {
+        "role": "Ops / Warehouse (combined)",
+        "role_key": "warehouse_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "warehouse_picking_failure",
+        "action_type": "diagnose"
+      },
+      "action": {
+        "playbook_id": "PICK_EXCEPTION_REVIEW",
+        "instruction": "Surface pick-exception for B18-SKU-032 at warehouse serving pet shops. Recommend bin/master-data check or re-pick process review for affected units (44).",
+        "prerequisites": [
+          "pick_records",
+          "exception_log"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "diagnose"
+      },
+      "priority": {
+        "score": 59,
+        "band": "medium",
+        "rationale": [
+          "urgency",
+          "severity",
+          "expected_benefit"
+        ],
+        "components": {
+          "severity": 62.998272884283246,
+          "urgency": 80.0,
+          "expected_benefit": 52.8,
+          "evidence_quality": 29.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 44,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "EUR",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B18-PO-0002",
+        "B18-PO-0002-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "1e6b52e0869d",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "pet shops",
+          "accepted_fill_pct": 89.48,
+          "on_time_unit_fill_pct": 45.71,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "aeb1db4a2996296df184"
+      }
+    }
+  ],
+  "requirement_trace": [
+    {
+      "requirement_id": "REQ-B01",
+      "source_phase": "B",
+      "requirement": "Supplier lead-time monitoring",
+      "mapped_module": "SUPPLIER_ETA_RECHECK",
+      "status": "demonstrated"
+    },
+    {
+      "requirement_id": "REQ-B02",
+      "source_phase": "B",
+      "requirement": "Automated reorder alerts",
+      "mapped_module": "STOCK_COVER_RECHECK",
+      "status": "demonstrated"
+    },
+    {
+      "requirement_id": "REQ-SCOPE",
+      "source_phase": "C",
+      "requirement": "Realtime ERP writeback / automatic PO execution / causal ROI",
+      "mapped_module": "out_of_scope_poc",
+      "status": "not_implemented"
+    }
+  ],
+  "card_count": 3
+}

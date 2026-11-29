@@ -1,0 +1,217 @@
+{
+  "brand_id": "B29",
+  "brand_name": "SeoulPulse",
+  "region": "Asia-Pacific",
+  "country": "South Korea",
+  "industry": "Consumer electronics",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "consumer_order_rca",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Website",
+    "Coupang",
+    "retail"
+  ],
+  "arr_band_label": "$0.4–2M ARR equiv.",
+  "data_path": "brands/B29_SeoulPulse/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": false,
+    "final_score": 3,
+    "final_ui_score": 3,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 2,
+        "what_works": [
+          "Separation of accepted fill rate vs on-time unit fill (diagnostic clarity)",
+          "Lean Action Engine (LAE) concept with ownership mapping and playbooks — good scaffold for ops workflows",
+          "Recommendations surface key meta-info: urgency/priority, impacted units, highlighted data gaps, and baseline/outcome measurement",
+          "Outcomes banner and data-gap highlighting communicate limitations transparently"
+        ],
+        "gaps": [
+          "Recommendations tab buried too deep — users want Recommendations above Causes for faster action",
+          "No SKU search/filter — prevents quick drill-down to product-level issues",
+          "Causes list lacks channel and confidence filters (hard to focus by channel or reliability)",
+          "Recommendation cards lack expandable rationale and a compact/summary view for quick scanning",
+          "No export (CSV/PDF) for recommendations or logs — blocks handoff to downstream teams",
+          "Cannot collapse Profile JSON or use compact tables — large tables reduce scannability",
+          "Owner assignment workflow is minimal (needs_review flag present but no simple contact/export to follow-up)",
+          "Recommendation confidence & evidence presentation is low-contrast/low-visibility (confidence=0.3 shown but rationale hard to surface)"
+        ],
+        "must_have_next": [
+          "Move Recommendations tab earlier in tab order (e.g., after Monthly KPIs or after Trade PO RCA)",
+          "Add SKU search (global) and channel filter on Causes and Recommendations views",
+          "Add confidence and channel filters to Causes and Recommendations (toggleable)",
+          "Enable compact table mode and collapsing of large JSON/profile sections for denser screens",
+          "Make recommendation cards expandable to show full rationale and evidence; add a compact summary card view for scanning",
+          "Add CSV export for current Recommendations view and append-only recommendation log export",
+          "Prominently surface data gaps on cards and link to the dataset/row/source that’s missing (click-to-inspect)"
+        ],
+        "sentiment_summary": "Interested but cautious. The diagnosis and LAE architecture are promising, but the current iteration’s usability gaps (SKU search, filters, recommendations placement, card expandability, and export) prevent piloting until addressed. The team requests quick UI fixes rather than new backend features before adoption.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "fe64c8b6f9e36a3ad260"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 3,
+        "what_works": [
+          "Recommendations landing as default (faster access)",
+          "Channel and confidence filters added on Causes tab",
+          "SKU search added (partially; present on Causes/PO lines per notes)",
+          "Compact table density and expandable rationale on recommendation cards",
+          "Export recommendations CSV implemented",
+          "Priority component breakdown visible on cards",
+          "Data gaps highlighted and Outcomes non-causal banner present"
+        ],
+        "gaps": [
+          "Recommendations compact/summary scanning view is missing (cards are verbose by default)",
+          "Causes tab still not easy to reach relative to other needs — users want Causes and Recommendations both highly prominent and quick-switchable",
+          "SKU-level search/filter not consistently available or obvious in Causes (brand says it still hinders drill-down)",
+          "Recommendation confidence and evidence visibility is low-contrast and hard to surface quickly (confidence 0.3 shown but not prominent)",
+          "Recommendation cards show data gaps but do not include immediate, actionable next steps to close those gaps",
+          "Export options limited — CSV exists but PDF/export-to-handout and export of recommendation logs/owner lists not apparent",
+          "Owner follow-up workflow is minimal: needs_review flag exists but no easy contact/export/assign flow to drive handoff",
+          "Profile JSON cannot be collapsed (reduces scannability)"
+        ],
+        "must_have_next": [
+          "Add a compact/summary card view toggle (dense list of headline + score, expand for full rationale) on the Recommendations landing",
+          "Make Causes as prominent as Recommendations (e.g., adjacent tabs or quick-toggle, and surface Causes+Recommendations together in a split view or pinned shortcut)",
+          "Ensure SKU-level search/filter is available and prominent on Causes and Recommendations (single-field SKU filter across tabs)",
+          "Increase confidence/evidence salience on cards (visual weight for confidence score, evidence bullets shown in collapsed summary)",
+          "Augment data-gap callouts with suggested immediate next steps (e.g., API fields to fetch, exact fields to collect) and an exportable checklist",
+          "Expand export controls to include PDF export and export of recommendation logs + owner lists (CSV + PDF)",
+          "Add a simple owner contact/export action from cards (export owner list, copy email, or CSV of owners with needs_review)",
+          "Allow collapsing Profile JSON and ensure compact table toggle persists per-user"
+        ],
+        "sentiment_summary": "Positive progress acknowledged (better tab order, filters, compact tables, and rationale), but still short of pilot-readiness. Primary blockers are scanability (compact card view), SKU-level drill-down, clearer confidence/evidence presentation, actionable data-gap guidance, richer export options, and minimal owner follow-up workflow.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "fe64c8b6f9e36a3ad260"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Korean commerce speed — Coupang-era urgency, detail + pace",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 1,
+    "family": "stock availability"
+  },
+  "ui_config_path": "brands/B29_SeoulPulse/ui_config.json"
+}

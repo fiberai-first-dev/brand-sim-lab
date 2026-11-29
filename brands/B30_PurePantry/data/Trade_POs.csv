@@ -1,0 +1,13 @@
+po_id,brand_id,channel,po_date,promised_date,status,warehouse_id
+B30-PO-0001,B30,grocery,2026-04-06,2026-04-24,closed,B30-WH-3
+B30-PO-0002,B30,grocery,2026-04-15,2026-04-25,closed,B30-WH-2
+B30-PO-0003,B30,grocery,2026-05-13,2026-05-07,closed,B30-WH-3
+B30-PO-0004,B30,grocery,2026-05-21,2026-05-26,closed,B30-WH-1
+B30-PO-0005,B30,grocery,2026-06-20,2026-06-18,closed,B30-WH-2
+B30-PO-0006,B30,grocery,2026-06-10,2026-06-15,closed,B30-WH-2
+B30-PO-0007,B30,grocery,2026-07-15,2026-07-06,closed,B30-WH-1
+B30-PO-0008,B30,grocery,2026-07-12,2026-07-13,closed,B30-WH-3
+B30-PO-0009,B30,grocery,2026-08-24,2026-08-13,closed,B30-WH-1
+B30-PO-0010,B30,grocery,2026-08-09,2026-08-29,closed,B30-WH-1
+B30-PO-0011,B30,grocery,2026-09-11,2026-09-21,closed,B30-WH-3
+B30-PO-0012,B30,grocery,2026-09-08,2026-09-21,closed,B30-WH-2

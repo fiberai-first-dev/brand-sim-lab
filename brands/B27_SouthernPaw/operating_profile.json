@@ -1,0 +1,50 @@
+{
+  "brand_id": "B27",
+  "brand_name": "SouthernPaw",
+  "fictional": true,
+  "region": "Asia-Pacific",
+  "country": "Australia",
+  "currency": "USD",
+  "industry": "Pet care",
+  "customer_maturity": "growth",
+  "arr_local": 1984000.0,
+  "arr_band_label": "$0.4–2M ARR equiv.",
+  "channels": [
+    "Shopify",
+    "retail"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Shopify",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 95.0,
+      "usual_accepted_fill_pct": 95.0,
+      "usual_on_time_unit_fill_pct": 80.0,
+      "notes": "Online direct channel; subscriptions prioritised where possible. Aiming for next-day dispatch; on-time fill can slip to ~80% in peak periods."
+    },
+    {
+      "channel": "retail",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 92.0,
+      "usual_accepted_fill_pct": 91.5,
+      "usual_on_time_unit_fill_pct": 70.0,
+      "notes": "Local pet-store replenishment POs from warehouses in Sydney and Melbourne. Longer lead-times and inter-warehouse transfer complexity reduce on-time performance."
+    }
+  ],
+  "sku_count": 50,
+  "warehouse_count": 2,
+  "observation_months": 6,
+  "lead_time_days": 14,
+  "replenishment_cycle_days": 7,
+  "demand_volatility": 0.37,
+  "primary_pain": "subscription demand forecasting",
+  "seeded_problem_family": "picking",
+  "constraint": "long distances between fulfilment centres",
+  "hidden_tradeoff": "Cash is tight: reject solutions requiring a large inventory build.",
+  "exception_types_claimed": [
+    "picking_shortfall",
+    "dispatch_exception"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

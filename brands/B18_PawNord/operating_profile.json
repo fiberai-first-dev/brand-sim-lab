@@ -1,0 +1,69 @@
+{
+  "brand_id": "B18",
+  "brand_name": "PawNord",
+  "fictional": true,
+  "region": "Europe",
+  "country": "Sweden",
+  "currency": "EUR",
+  "industry": "Pet care",
+  "customer_maturity": "growth",
+  "arr_local": 1786000.0,
+  "arr_band_label": "€0.4–2.5M ARR",
+  "channels": [
+    "subscriptions",
+    "Shopify",
+    "marketplaces",
+    "pet shops"
+  ],
+  "channel_fills": [
+    {
+      "channel": "subscriptions",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 95.0,
+      "usual_accepted_fill_pct": 95.0,
+      "usual_on_time_unit_fill_pct": 68.0,
+      "notes": "Overall dispatch (fill-rate) reported as 95% and subscriptions are prioritized when constrained (transcript). SLA for on-time is 48 hours."
+    },
+    {
+      "channel": "Shopify",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 96.5,
+      "usual_accepted_fill_pct": 96.5,
+      "usual_on_time_unit_fill_pct": 63.0,
+      "notes": "Seed-provided channel-specific figures retained for direct online channel."
+    },
+    {
+      "channel": "marketplaces",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 95.0,
+      "usual_accepted_fill_pct": 95.0,
+      "usual_on_time_unit_fill_pct": 57.0,
+      "notes": "Seed-provided marketplace fill stats; overall dispatch aligns with transcript."
+    },
+    {
+      "channel": "pet shops",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 93.0,
+      "usual_accepted_fill_pct": 92.5,
+      "usual_on_time_unit_fill_pct": 50.0,
+      "notes": "Seed-provided retail PO figures retained for brick-and-mortar partners."
+    }
+  ],
+  "sku_count": 33,
+  "warehouse_count": 2,
+  "observation_months": 6,
+  "lead_time_days": 7,
+  "replenishment_cycle_days": 8,
+  "demand_volatility": 0.16,
+  "primary_pain": "Forecasting demand and coordinating subscription vs retail replenishment while maintaining high service commitment",
+  "seeded_problem_family": "appointments",
+  "constraint": "high service commitment",
+  "hidden_tradeoff": "Cash is tight: reject solutions requiring a large inventory build.",
+  "exception_types_claimed": [
+    "SKUs out of stock",
+    "pick/pack errors",
+    "carrier delays"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

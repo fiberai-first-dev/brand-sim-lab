@@ -1,0 +1,68 @@
+{
+  "brand_id": "B17",
+  "brand_name": "CasaRia",
+  "fictional": true,
+  "region": "Europe",
+  "country": "Spain",
+  "currency": "EUR",
+  "industry": "Home & living",
+  "customer_maturity": "growth",
+  "arr_local": 1009000.0,
+  "arr_band_label": "€0.4–2.5M ARR",
+  "channels": [
+    "Website (CasaRia)",
+    "Amazon",
+    "eBay",
+    "Physical retail"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Website (CasaRia)",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 85.0,
+      "usual_accepted_fill_pct": 85.0,
+      "usual_on_time_unit_fill_pct": 80.0,
+      "notes": "Direct website sales ~50% of volume. Company-stated pick-pack-dispatch vs customer-accepted orders ~85%; overall OTIF actual ~80% (target 90%)."
+    },
+    {
+      "channel": "Amazon",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 85.0,
+      "usual_accepted_fill_pct": 85.0,
+      "usual_on_time_unit_fill_pct": 78.0,
+      "notes": "Marketplaces ~30% of volume (Amazon + eBay). Slightly lower on-time performance due to SLA pressure and cross-border supplier delays."
+    },
+    {
+      "channel": "eBay",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 85.0,
+      "usual_accepted_fill_pct": 85.0,
+      "usual_on_time_unit_fill_pct": 78.0,
+      "notes": "Grouped with marketplaces; performance similar to Amazon."
+    },
+    {
+      "channel": "Physical retail",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 88.0,
+      "usual_accepted_fill_pct": 88.0,
+      "usual_on_time_unit_fill_pct": 82.0,
+      "notes": "Physical retail accounts for ~20% of sales. Inventory is pooled across channels; retail replenishment slightly better due to bulk transfer cadence."
+    }
+  ],
+  "sku_count": 350,
+  "warehouse_count": 4,
+  "observation_months": 6,
+  "lead_time_days": 9,
+  "replenishment_cycle_days": 7,
+  "demand_volatility": 0.51,
+  "primary_pain": "long supplier replenishment lead times",
+  "seeded_problem_family": "supplier delays",
+  "constraint": "cross-border freight",
+  "hidden_tradeoff": "Needs measurable value within 90 days, not just dashboard visuals.",
+  "exception_types_claimed": [
+    "stockout",
+    "supplier_delay"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

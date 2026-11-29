@@ -1,0 +1,210 @@
+{
+  "brand_id": "B28",
+  "brand_name": "KainWorks",
+  "region": "Asia-Pacific",
+  "country": "Indonesia",
+  "industry": "Apparel",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "expiry_replenishment",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Tokopedia",
+    "Shopee"
+  ],
+  "arr_band_label": "$0.4–2M ARR equiv.",
+  "data_path": "brands/B28_KainWorks/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts",
+    "OTIF service dashboard"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 4,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "expiry_replenishment",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 3,
+        "what_works": [
+          "Diagnosis separates accepted fill rate from on-time unit fill (clearer KPI semantics)",
+          "Recommendation cards surface data gaps and show who can act (owner needs_review badge present)",
+          "Outcome measurement shows baseline and non-causal banner (transparent expectations)",
+          "Prioritization/ranking of recommendations (max 3) with impact-at-risk shown",
+          "Streamlit tab structure is logical as a starting point"
+        ],
+        "gaps": [
+          "No SKU search or SKU-level filter (limits drilldown to problematic SKUs)",
+          "No channel or confidence filters on Causes (hard to focus on specific channels like Shopify)",
+          "Recommendations tab positioned late — should appear immediately after Causes for quicker decision flow",
+          "No expandable rationale on cards or priority component breakdown (limits card interpretability)",
+          "No CSV export for recommendations (blocks sharing and operational handoff)",
+          "Recommendation card confidence/explainability is low (e.g., cause=unknown with confidence=0.3 needs clearer next-step checklist)",
+          "Compact tables and collapse-able Profile JSON missing (UI clutter for larger datasets)"
+        ],
+        "must_have_next": [
+          "Add SKU search and SKU-level filter across Causes and Recommendations",
+          "Add channel and confidence filters on Causes view",
+          "Move Recommendations tab to immediately follow Causes in tab order",
+          "Enable expandable rationale on recommendation cards and show priority component breakdown",
+          "Add CSV export for Recommendations (at minimum recommendations + data_gaps + owners)",
+          "Prominently surface card confidence and a short checklist of concrete evidence to collect when cause=unknown (sku, available_stock_units, unit_price, root_cause)",
+          "Add compact table mode and allow collapsing Profile JSON to reduce visual noise"
+        ],
+        "sentiment_summary": "Interest in piloting but not yet ready to adopt. Reviewer sees clear potential in the diagnosis and recommendation logic but needs UI fixes (filters, tab order, expandable rationales, CSV export) and clearer guidance on handling low-confidence “unknown” causes before they would commit to a pilot.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "538b878dab11dc2c6749"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "expiry_replenishment",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 3,
+        "ui_score": 4,
+        "what_works": [
+          "Diagnosis separates accepted fill rate from on-time unit fill (helps marketplace vs D2C decisions)",
+          "Lean Action Engine surfaced prioritized, explanation-rich recommendation cards (max 3) with impact ranges",
+          "Causes tab now has channel and confidence filters and SKU search / compact tables (improves focus and density)",
+          "Recommendation cards show priority component breakdown and expandable rationale",
+          "Export recommendations CSV and Outcomes non-causal banner are present",
+          "Landing tab = Recommendations (streamlines access to actionables)"
+        ],
+        "gaps": [
+          "Recommendation card clarity: cards with low-confidence causes (e.g., cause=unknown, confidence=0.3) lack a clear, checklist-style next-steps sequence to act on immediately",
+          "Global SKU-level filter is still missing (SKU search exists on Causes/PO lines but not a single top-level SKU filter to drive all views)",
+          "Recommendation → Causes tab ordering could be improved; teams want Recommendations immediately after Causes for a decision flow",
+          "Expandable rationale depth is present but needs clearer, prioritized ‘first checks’ and required data fields called out on the card",
+          "Profile JSON cannot be collapsed (UI clutter for larger datasets / slower machines)",
+          "Recommendation confidence/explainability needs a compact human-readable justification (why confidence is low and what minimal data unlocks higher-confidence actions)"
+        ],
+        "must_have_next": [
+          "On-card checklist for low-confidence recommendations: explicit short list (e.g., confirm SKU, available_stock_units, unit_price, root_cause) with links to the view/tab where that data can be obtained",
+          "Add a global SKU-level filter that cascades to Recommendations, Causes, PO lines, and KPI views (not only Causes/PO lines)",
+          "Re-order tabs so Causes → Recommendations → Outcomes (or place Recommendations immediately after Causes) to match discovery→action workflow",
+          "Show a concise confidence explanation on each recommendation card (confidence score, top evidence lines, what data is missing and how to collect it)",
+          "Make Profile JSON collapsible and ensure compact density applies to large JSON blocks to reduce visual clutter",
+          "Ensure exported recommendations CSV includes data-gap fields and confidence/explainability columns for operational handoff"
+        ],
+        "sentiment_summary": "Positive and constructive. The brand is willing to pilot this iteration — they value the diagnostic separation of fill/on-time metrics and the new recommendation surfacing — but want clearer, checklist-style next steps on low-confidence cards, a global SKU filter, improved tab ordering to match workflow, and small UI cleanups (collapsible profile JSON, clearer confidence explanations) before wider adoption.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "538b878dab11dc2c6749"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Indonesian marketplace-first growth — Shopee/Tokopedia reality",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 1,
+    "family": "expiry planning"
+  },
+  "ui_config_path": "brands/B28_KainWorks/ui_config.json"
+}

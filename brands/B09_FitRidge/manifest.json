@@ -1,0 +1,115 @@
+{
+  "brand_id": "B09",
+  "brand_name": "FitRidge",
+  "region": "USA",
+  "country": "United States",
+  "industry": "Sports & outdoors",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "consumer_order_rca",
+    "variant_allocation",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Amazon",
+    "specialty retail"
+  ],
+  "arr_band_label": "$0.5–3M ARR",
+  "data_path": "brands/B09_FitRidge/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 3,
+    "iterations": 1,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "variant_allocation",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 4,
+        "ui_score": 3,
+        "what_works": [
+          "Diagnosis quality — explicit separation of accepted fill rate vs on-time unit fill addresses core KPI confusion",
+          "Lean Action Engine produces focused, ranked recommendation cards with confidence and evidence",
+          "Data gaps are surfaced on cards and outcomes banner correctly states non-causal observational measurement",
+          "Recommendation cards include concrete interventions, checks, and impact-at-risk estimates (useful for triage)"
+        ],
+        "gaps": [
+          "No SKU search — makes validating and acting on SKU-specific recommendations slow",
+          "No channel filter on Causes/Recommendations and no confidence filter — hard to focus on high-value signals",
+          "Tables are not compact — large tables slow visual scanning for ops users",
+          "Cannot export recommendations (CSV) — prevents easy handoff into operational trackers",
+          "Owner assignment is weak (person=None, no inbox/assignment queue) — unclear accountability in practice",
+          "Recommendation cards lack a visible priority component breakdown and expandable rationale for quick trust-building"
+        ],
+        "must_have_next": [
+          "Add SKU search on Causes/Recommendations screens (required before pilot kickoff)",
+          "Add channel and confidence filters (Causes and Recommendations) and make them prominent",
+          "Provide a compact-table toggle (densify rows) for ops-heavy views",
+          "Enable export of recommendations to CSV (including evidence, data gaps, impact and checks)",
+          "Make ownership clearer — show assigned person prominently and a clear 'needs_review' CTA; consider an explicit next-step link to the SKU/PO context"
+        ],
+        "sentiment_summary": "Positive — brand is willing to pilot. Diagnosis and recommendation content are strong. Main blockers are UI ergonomics for ops (search, filters, density, export) and clearer ownership signaling.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "a13195a91a9f17035ea2",
+          "3ac71e99ab474b0048d0",
+          "b009906fb24d5783b31f"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "US DTC operator — metrics-first, blunt, time-boxed pilots",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "allocation"
+  },
+  "ui_config_path": "brands/B09_FitRidge/ui_config.json"
+}

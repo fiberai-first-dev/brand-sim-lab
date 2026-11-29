@@ -1,0 +1,394 @@
+{
+  "brand_id": "B04",
+  "brand_name": "NourishNest",
+  "config": {
+    "brand_id": "B04",
+    "brand_name": "NourishNest",
+    "currency": "INR",
+    "timezone": "unknown",
+    "channels": [
+      "Shopify",
+      "Amazon",
+      "Nykaa",
+      "Blinkit/Zepto (quick-commerce)"
+    ],
+    "roles": {
+      "operations_lead": {
+        "label": "Operations Lead",
+        "person": null,
+        "status": "proposed"
+      },
+      "procurement_lead": {
+        "label": "Ops / Procurement (combined)",
+        "person": null,
+        "status": "proposed"
+      },
+      "warehouse_lead": {
+        "label": "Ops / Warehouse (combined)",
+        "person": null,
+        "status": "proposed"
+      },
+      "logistics_lead": {
+        "label": "Logistics Lead",
+        "person": null,
+        "status": "proposed"
+      },
+      "systems_lead": {
+        "label": "Systems / Catalogue Lead",
+        "person": null,
+        "status": "proposed"
+      }
+    },
+    "default_owner_role": "operations_lead",
+    "constraints": [
+      "read_only_erp_wms",
+      "primary_pain:replenishment and batch-availability gaps",
+      "constraint:batch traceability and expiry"
+    ],
+    "family": "appointments"
+  },
+  "family": "appointments",
+  "extension": "Lean Owner & Action Recommendation Engine",
+  "capabilities": [
+    "M1_ownership",
+    "M2_playbooks",
+    "M3_priority",
+    "M4_optional_log",
+    "M5_outcomes"
+  ],
+  "exclusions": [
+    "no_tickets",
+    "no_writeback",
+    "no_escalation_timers"
+  ],
+  "recommendations": [
+    {
+      "recommendation_id": "e1713484964c3d18169e",
+      "brand_id": "B04",
+      "flag_id": "B04-C-2",
+      "config_version": "lean_action_engine_v1",
+      "channel": "Blinkit/Zepto",
+      "sku": "B04-SKU-008",
+      "cause": {
+        "code": "receiving_damage_or_rejection",
+        "confidence": 0.85,
+        "observed": true
+      },
+      "owner": {
+        "role": "Logistics Lead",
+        "role_key": "logistics_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "receiving_damage_or_rejection",
+        "action_type": "mitigate"
+      },
+      "action": {
+        "playbook_id": "APPOINTMENT_REBOOK",
+        "instruction": "Identify booking/cutoff failure for PO B04-PO-0001 on Blinkit/Zepto. Recommend rebook or logistics coordination; do not auto-notify carrier.",
+        "prerequisites": [
+          "slot_sla",
+          "booking_records"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "mitigate"
+      },
+      "priority": {
+        "score": 85,
+        "band": "high",
+        "rationale": [
+          "severity",
+          "expected_benefit",
+          "urgency"
+        ],
+        "components": {
+          "severity": 100.0,
+          "urgency": 90.0,
+          "expected_benefit": 100.0,
+          "evidence_quality": 49.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 191,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "INR",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B04-PO-0001",
+        "B04-PO-0001-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "4c70c9ece918",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "Blinkit/Zepto",
+          "accepted_fill_pct": 67.84,
+          "on_time_unit_fill_pct": 55.13,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "e1713484964c3d18169e"
+      }
+    },
+    {
+      "recommendation_id": "0f35e6974f11bf9e8f05",
+      "brand_id": "B04",
+      "flag_id": "B04-C-0",
+      "config_version": "lean_action_engine_v1",
+      "channel": "Blinkit/Zepto",
+      "sku": "B04-SKU-008",
+      "cause": {
+        "code": "insufficient_warehouse_stock",
+        "confidence": 0.7,
+        "observed": true
+      },
+      "owner": {
+        "role": "Operations Lead",
+        "role_key": "operations_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "insufficient_warehouse_stock",
+        "action_type": "mitigate"
+      },
+      "action": {
+        "playbook_id": "STOCK_COVER_RECHECK",
+        "instruction": "Review stock-cover shortfall for B04-SKU-008 on Blinkit/Zepto: ordered 637.0, fulfilled 446.0 (gap 191). Confirm free vs committed stock and whether a feasible reorder or redistribution review is warranted.",
+        "prerequisites": [
+          "inventory_by_location",
+          "committed_stock",
+          "replenishment_lead_time"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "mitigate"
+      },
+      "priority": {
+        "score": 82,
+        "band": "high",
+        "rationale": [
+          "severity",
+          "expected_benefit",
+          "urgency"
+        ],
+        "components": {
+          "severity": 100.0,
+          "urgency": 90.0,
+          "expected_benefit": 100.0,
+          "evidence_quality": 29.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 191,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "INR",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B04-PO-0001",
+        "B04-PO-0001-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "ae201d4e587b",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "Blinkit/Zepto",
+          "accepted_fill_pct": 67.84,
+          "on_time_unit_fill_pct": 55.13,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "0f35e6974f11bf9e8f05"
+      }
+    },
+    {
+      "recommendation_id": "64d1903472d933a2650f",
+      "brand_id": "B04",
+      "flag_id": "B04-C-1",
+      "config_version": "lean_action_engine_v1",
+      "channel": "Blinkit/Zepto",
+      "sku": "B04-SKU-008",
+      "cause": {
+        "code": "warehouse_picking_failure",
+        "confidence": 0.7,
+        "observed": true
+      },
+      "owner": {
+        "role": "Ops / Warehouse (combined)",
+        "role_key": "warehouse_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "warehouse_picking_failure",
+        "action_type": "diagnose"
+      },
+      "action": {
+        "playbook_id": "PICK_EXCEPTION_REVIEW",
+        "instruction": "Surface pick-exception for B04-SKU-008 at warehouse serving Blinkit/Zepto. Recommend bin/master-data check or re-pick process review for affected units (191).",
+        "prerequisites": [
+          "pick_records",
+          "exception_log"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "diagnose"
+      },
+      "priority": {
+        "score": 82,
+        "band": "high",
+        "rationale": [
+          "severity",
+          "expected_benefit",
+          "urgency"
+        ],
+        "components": {
+          "severity": 100.0,
+          "urgency": 90.0,
+          "expected_benefit": 100.0,
+          "evidence_quality": 29.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 191,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "INR",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B04-PO-0001",
+        "B04-PO-0001-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "b19fc2d08aa6",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "Blinkit/Zepto",
+          "accepted_fill_pct": 67.84,
+          "on_time_unit_fill_pct": 55.13,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "64d1903472d933a2650f"
+      }
+    }
+  ],
+  "requirement_trace": [
+    {
+      "requirement_id": "REQ-B01",
+      "source_phase": "B",
+      "requirement": "Automated reorder alerts",
+      "mapped_module": "STOCK_COVER_RECHECK",
+      "status": "demonstrated"
+    },
+    {
+      "requirement_id": "REQ-B02",
+      "source_phase": "B",
+      "requirement": "Supplier lead-time monitoring",
+      "mapped_module": "SUPPLIER_ETA_RECHECK",
+      "status": "demonstrated"
+    },
+    {
+      "requirement_id": "REQ-SCOPE",
+      "source_phase": "C",
+      "requirement": "Realtime ERP writeback / automatic PO execution / causal ROI",
+      "mapped_module": "out_of_scope_poc",
+      "status": "not_implemented"
+    }
+  ],
+  "card_count": 3
+}

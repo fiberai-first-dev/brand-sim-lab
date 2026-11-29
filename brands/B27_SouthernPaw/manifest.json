@@ -1,0 +1,116 @@
+{
+  "brand_id": "B27",
+  "brand_name": "SouthernPaw",
+  "region": "Asia-Pacific",
+  "country": "Australia",
+  "industry": "Pet care",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "picking_exceptions",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "retail"
+  ],
+  "arr_band_label": "$0.4–2M ARR equiv.",
+  "data_path": "brands/B27_SouthernPaw/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 3,
+    "iterations": 1,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "picking_exceptions",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": false,
+        "action_engine_score": 4,
+        "ui_score": 3,
+        "what_works": [
+          "Diagnosis correctly separates accepted fill rate from on-time unit fill (clarifies root causes).",
+          "Recommendation cards surface clear causes, concrete interventions, and urgency/impact estimates.",
+          "Data gaps are highlighted on cards and outcomes include a non-causal banner (appropriate caution).",
+          "Owner needs_review badge is visible so teams know human review is required."
+        ],
+        "gaps": [
+          "Tab order — Recommendations are buried; urgent items should be surfaced earlier.",
+          "No SKU search/filter — hard to jump to a specific SKU like B27-SKU-036.",
+          "Cards lack expandable rationale / compact view — long scroll and limited at-a-glance clarity.",
+          "No breakdown of priority components on cards (why score=85 vs 82 isn’t easily parsed).",
+          "No export (CSV) for recommendations — difficult to share or track offline.",
+          "Causes filters missing (channel filter and confidence filter) — reduces interactive triage.",
+          "Profile JSON uncollapsed — noisy profile tab; needs compacting or collapsing for readability.",
+          "Owner assignment remains ambiguous (person=None) — UI should make it clear how to route owners even if POC is read-only."
+        ],
+        "must_have_next": [
+          "Reorder tabs so Recommendations appear earlier (e.g., Monthly KPIs → Recommendations → Trade PO RCA → ...).",
+          "Add SKU search and quick filters (channel, confidence band) on Causes and Recommendations screens.",
+          "Add compact table mode and expandable rationale on recommendation cards (summary + ‘show rationale’).",
+          "Show priority component breakdown on cards (severity vs expected_benefit vs urgency) and surface confidence score.",
+          "Enable export of recommendations to CSV (append-only snapshot export) for handoff to ops.",
+          "Collapse/summary view for Profile JSON and long tables; provide clear visual cues for owner routing (even if person=None show 'assignable roles')."
+        ],
+        "sentiment_summary": "Overall positive: the diagnosis and action cards are useful and mostly credible. The Streamlit presentation needs modest but concrete UI tweaks (tab order, SKU search, compact/expandable card views, priority breakdown, and export) before the brand would confidently pilot.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "a9eeee43573c171d1fd5",
+          "5b8fef78a82389f1f2d7",
+          "d604b6f14a86de2f101e"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Australian retail/DTC — straightforward, mateship pragmatism",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "picking"
+  },
+  "ui_config_path": "brands/B27_SouthernPaw/ui_config.json"
+}

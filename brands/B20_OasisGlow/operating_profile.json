@@ -1,0 +1,54 @@
+{
+  "brand_id": "B20",
+  "brand_name": "OasisGlow",
+  "fictional": true,
+  "region": "Middle East",
+  "country": "Saudi Arabia",
+  "currency": "USD",
+  "industry": "Beauty & personal care",
+  "customer_maturity": "growth",
+  "arr_local": 1040000.0,
+  "arr_band_label": "$0.4–2M ARR",
+  "channels": [
+    "Amazon.sa",
+    "retail"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Amazon.sa",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 82.0,
+      "usual_accepted_fill_pct": 82.0,
+      "usual_on_time_unit_fill_pct": 76.0,
+      "notes": "Seller-fulfilled from Riyadh/Jeddah warehouses (not FBA); dispatch = units shipped / units ordered; OTIF window = within 2 days of promised date; supplier delays count as OTIF failures."
+    },
+    {
+      "channel": "retail",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 78.0,
+      "usual_accepted_fill_pct": 77.0,
+      "usual_on_time_unit_fill_pct": 72.0,
+      "notes": "Strategic retail partners across major Saudi cities; dispatch/accepted definitions same as Amazon; promotions and campaign surges drive shortages."
+    }
+  ],
+  "sku_count": 50,
+  "warehouse_count": 2,
+  "observation_months": 6,
+  "lead_time_days": 17,
+  "replenishment_cycle_days": 7,
+  "demand_volatility": 0.3,
+  "primary_pain": "high-demand SKU shortages driven by quarterly promotional surges causing stock-outs",
+  "seeded_problem_family": "picking",
+  "constraint": "campaign surges (quarterly promotions with ~25–30% uplift)",
+  "hidden_tradeoff": "Needs measurable value within 90 days, not just dashboard visuals.",
+  "exception_types_claimed": [
+    "picking_shortfall",
+    "dispatch_exception",
+    "supplier_delay",
+    "carrier_late",
+    "cancellation_customer",
+    "inventory_short"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

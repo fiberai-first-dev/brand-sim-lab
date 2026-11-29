@@ -1,0 +1,19 @@
+po_id,brand_id,channel,po_date,promised_date,status,warehouse_id
+B09-PO-0001,B09,big-box retail,2026-04-11,2026-04-22,closed,B09-WH-2
+B09-PO-0002,B09,big-box retail,2026-04-07,2026-04-09,closed,B09-WH-3
+B09-PO-0003,B09,big-box retail,2026-04-17,2026-04-14,closed,B09-WH-3
+B09-PO-0004,B09,big-box retail,2026-05-03,2026-05-18,closed,B09-WH-3
+B09-PO-0005,B09,big-box retail,2026-05-13,2026-05-08,closed,B09-WH-1
+B09-PO-0006,B09,big-box retail,2026-05-12,2026-05-12,closed,B09-WH-1
+B09-PO-0007,B09,big-box retail,2026-06-08,2026-06-21,closed,B09-WH-2
+B09-PO-0008,B09,big-box retail,2026-06-09,2026-06-28,closed,B09-WH-2
+B09-PO-0009,B09,big-box retail,2026-06-23,2026-06-24,closed,B09-WH-3
+B09-PO-0010,B09,big-box retail,2026-07-08,2026-07-29,closed,B09-WH-1
+B09-PO-0011,B09,big-box retail,2026-07-04,2026-07-18,closed,B09-WH-2
+B09-PO-0012,B09,big-box retail,2026-07-15,2026-07-20,closed,B09-WH-2
+B09-PO-0013,B09,big-box retail,2026-08-25,2026-08-25,closed,B09-WH-1
+B09-PO-0014,B09,big-box retail,2026-08-06,2026-08-10,closed,B09-WH-1
+B09-PO-0015,B09,big-box retail,2026-08-01,2026-08-13,closed,B09-WH-3
+B09-PO-0016,B09,big-box retail,2026-09-15,2026-09-28,closed,B09-WH-2
+B09-PO-0017,B09,big-box retail,2026-09-11,2026-09-26,closed,B09-WH-3
+B09-PO-0018,B09,big-box retail,2026-09-25,2026-09-04,closed,B09-WH-1

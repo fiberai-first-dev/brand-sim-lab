@@ -1,0 +1,4 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B28,Shopify,owned_d2c,10865,82.17,82.17,79.72
+B28,Tokopedia,marketplace,10214,82.07,82.07,75.79
+B28,Shopee,marketplace,10678,82.24,82.24,76.01

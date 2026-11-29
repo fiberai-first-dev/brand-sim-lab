@@ -1,0 +1,62 @@
+{
+  "brand_id": "B26",
+  "brand_name": "KireiForm",
+  "fictional": true,
+  "region": "Asia-Pacific",
+  "country": "Japan",
+  "currency": "USD",
+  "industry": "Beauty & personal care",
+  "customer_maturity": "growth",
+  "arr_local": 1392000.0,
+  "arr_band_label": "$0.4–2M ARR equiv.",
+  "channels": [
+    "Website",
+    "Rakuten",
+    "retail"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Website",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 87.0,
+      "usual_accepted_fill_pct": 83.0,
+      "usual_on_time_unit_fill_pct": 78.0,
+      "notes": "DTC site ~40% of volume. Fulfilled from in-house warehouses. Target promised lead time ~3 days. Split shipments occur ~15% of multi-SKU orders. Cancellation window 24 hrs."
+    },
+    {
+      "channel": "Rakuten",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 83.0,
+      "usual_accepted_fill_pct": 80.0,
+      "usual_on_time_unit_fill_pct": 74.0,
+      "notes": "Rakuten ~50% of volume. Fulfilled from same in-house warehouses (no dedicated location). Promised lead time typically 2–5 days depending on item/location."
+    },
+    {
+      "channel": "retail",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 80.0,
+      "usual_accepted_fill_pct": 76.0,
+      "usual_on_time_unit_fill_pct": 68.0,
+      "notes": "Wholesale/retail partners ~10% of volume. Occasionally use 3PLs during peaks."
+    }
+  ],
+  "sku_count": 49,
+  "warehouse_count": 2,
+  "observation_months": 6,
+  "lead_time_days": 18,
+  "replenishment_cycle_days": 7,
+  "demand_volatility": 0.3,
+  "primary_pain": "high SKU complexity",
+  "seeded_problem_family": "master-data validation",
+  "constraint": "tight product quality standards",
+  "hidden_tradeoff": "Needs measurable value within 90 days, not just dashboard visuals.",
+  "exception_types_claimed": [
+    "stockouts/backorders (~15%)",
+    "order_cancellations (~5%)",
+    "pick_pack_errors (~7%)",
+    "carrier_delays (~8%)",
+    "returns (~10%)"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

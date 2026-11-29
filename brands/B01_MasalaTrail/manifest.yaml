@@ -1,0 +1,18 @@
+brand_id: B01
+brand_name: MasalaTrail
+region: India
+country: India
+industry: "Snacking"
+tier: C
+score: 84.5
+arr_band_label: "₹2–10 Cr ARR"
+data_path: brands/B01_MasalaTrail/data
+enabled_modules:
+  - core_fillrate
+  - trade_po_rca
+  - consumer_order_rca
+  - otif_service
+channels:
+  - "Shopify"
+  - "Blinkit"
+  - "Zepto"

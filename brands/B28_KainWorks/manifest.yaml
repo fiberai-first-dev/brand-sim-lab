@@ -1,0 +1,17 @@
+brand_id: B28
+brand_name: KainWorks
+region: Asia-Pacific
+country: Indonesia
+industry: "Apparel"
+tier: C
+score: 93.0
+arr_band_label: "$0.4–2M ARR equiv."
+data_path: brands/B28_KainWorks/data
+enabled_modules:
+  - core_fillrate
+  - expiry_replenishment
+  - otif_service
+channels:
+  - "Shopify"
+  - "Tokopedia"
+  - "Shopee"

@@ -1,0 +1,18 @@
+brand_id: B08
+brand_name: RadiantForge
+region: USA
+country: United States
+industry: "Beauty & personal care"
+tier: C
+score: 80.2
+arr_band_label: "$0.5–3M ARR"
+data_path: brands/B08_RadiantForge/data
+enabled_modules:
+  - core_fillrate
+  - trade_po_rca
+  - consumer_order_rca
+  - otif_service
+channels:
+  - "Shopify"
+  - "Amazon"
+  - "retail"

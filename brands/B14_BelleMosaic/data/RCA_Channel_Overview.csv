@@ -1,0 +1,4 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B14,Shopify,owned_d2c,10254,87.17,87.17,80.75
+B14,Sephora,retail_po,9951,87.11,87.11,82.18
+B14,Marketplaces,marketplace,10316,82.08,82.08,73.14

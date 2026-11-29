@@ -1,0 +1,114 @@
+{
+  "brand_id": "B03",
+  "brand_name": "LoomLane",
+  "region": "India",
+  "country": "India",
+  "industry": "Apparel",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Myntra",
+    "retail"
+  ],
+  "arr_band_label": "₹2–10 Cr ARR",
+  "data_path": "brands/B03_LoomLane/data",
+  "discovery_features": [
+    "Automated reorder alerts",
+    "Supplier lead-time monitoring"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 3,
+    "iterations": 1,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 4,
+        "ui_score": 3,
+        "what_works": [
+          "Clear separation of accepted fill rate vs on-time—helps diagnose root causes correctly.",
+          "Recommendation cards are concrete, role-targeted, and include check-first steps and data gaps.",
+          "Impact-at-risk and urgency bands surface material exposure that teams can act on.",
+          "Outcome measurement and non-causal banner are appropriately cautious and useful for observational follow-up.",
+          "Owner needs_review badge surfaces required human review (avoids false automation expectations)."
+        ],
+        "gaps": [
+          "Recommendations tab placement: currently buried; should be second after Monthly KPIs for quicker action.",
+          "No SKU search/filter — makes it slow to zoom into specific SKUs like B03-SKU-131.",
+          "No export (CSV/PDF) for recommendations — limits sharing with Ops/Procurement.",
+          "Urgency banding ('high') lacks actionable thresholds or recommended SLAs — unclear when exactly to act.",
+          "Confidence explanation is minimal — users need clearer provenance (what drives 0.85 vs 0.7) and suggested trust thresholds.",
+          "Causes/channel/confidence filtering missing on Causes view — hard to focus by channel or confidence band.",
+          "Recommendation cards lack compact priority breakdown and expandable rationale for quicker read vs deep-dive.",
+          "Profile JSON not collapsible — noisy for routine use; compact tables missing throughout."
+        ],
+        "must_have_next": [
+          "Reorder tabs so Recommendations is immediately after Monthly KPIs (Monthly KPIs -> Recommendations -> Trade PO RCA ...).",
+          "Add SKU search and ability to deep-link from a recommendation to the PO/PO-line and inventory views for that SKU.",
+          "Enable export of current Recommendations view to CSV (and simple PDF/print) with card key fields and evidence links.",
+          "Add urgency drilldown on cards: explicit recommended SLA (e.g., act within X hours/days) and a one-line action priority summary.",
+          "Surface confidence drivers on each card (top 2 evidence items, confidence band definition) and allow filtering by confidence threshold.",
+          "Add channel and confidence filters to Causes view and a compact/table mode toggle for dense operational review."
+        ],
+        "sentiment_summary": "Overall positive and pragmatic — diagnosis and recommendation content is actionable and trustworthy enough to pilot. The team requests targeted UI/presentation fixes (tab order, SKU search, exports, clearer urgency and confidence cues) before widespread roll-out.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "e598a21ed496505679fa",
+          "34f863b6b7b355866de3",
+          "cc689206e59a67453c15"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Indian growth-stage D2C / FMCG operator — pragmatic, price-sensitive, WhatsApp-speed decisions",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "supplier delays"
+  },
+  "ui_config_path": "brands/B03_LoomLane/ui_config.json"
+}

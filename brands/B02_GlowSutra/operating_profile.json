@@ -1,0 +1,59 @@
+{
+  "brand_id": "B02",
+  "brand_name": "GlowSutra",
+  "fictional": true,
+  "region": "India",
+  "country": "India",
+  "currency": "INR",
+  "industry": "Beauty & personal care",
+  "customer_maturity": "growth",
+  "arr_local": 79200000.0,
+  "arr_band_label": "₹2–10 Cr ARR",
+  "channels": [
+    "Shopify",
+    "Nykaa",
+    "Amazon"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Shopify",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 92.0,
+      "usual_accepted_fill_pct": 92.0,
+      "usual_on_time_unit_fill_pct": 80.0,
+      "notes": "OTIF SLA target 48h; cancellation ~5%, returns ~10%; expedited baseline ~₹150 includes pickup+packaging (company-reported)."
+    },
+    {
+      "channel": "Nykaa",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 86.0,
+      "usual_accepted_fill_pct": 86.0,
+      "usual_on_time_unit_fill_pct": 70.0,
+      "notes": "OTIF SLA target 48h; cancellation ~8%, returns ~10%."
+    },
+    {
+      "channel": "Amazon",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 89.0,
+      "usual_accepted_fill_pct": 89.0,
+      "usual_on_time_unit_fill_pct": 75.0,
+      "notes": "OTIF SLA target 48h; cancellation ~7%, returns ~10%."
+    }
+  ],
+  "sku_count": 50,
+  "warehouse_count": 3,
+  "observation_months": 6,
+  "lead_time_days": 5,
+  "replenishment_cycle_days": 14,
+  "demand_volatility": 0.3,
+  "primary_pain": "variant-level replenishment errors",
+  "seeded_problem_family": "allocation",
+  "constraint": "high launch and promotional volatility",
+  "hidden_tradeoff": "Needs measurable value within 90 days, not just dashboard visuals.",
+  "exception_types_claimed": [
+    "allocation_gap",
+    "stock_shortfall"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

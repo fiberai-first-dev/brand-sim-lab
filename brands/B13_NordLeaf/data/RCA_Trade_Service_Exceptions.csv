@@ -1,0 +1,8 @@
+po_id,channel,exception_type,affects_accepted_qty,month
+B13-PO-0022,retail,late_vs_promise,N,2026-07-01
+B13-PO-0023,retail,appointment_miss,N,2026-07-01
+B13-PO-0024,retail,late_vs_promise,N,2026-07-01
+B13-PO-0025,retail,appointment_miss,N,2026-07-01
+B13-PO-0026,retail,late_vs_promise,N,2026-07-01
+B13-PO-0027,retail,late_vs_promise,N,2026-07-01
+B13-PO-0028,retail,late_vs_promise,N,2026-07-01

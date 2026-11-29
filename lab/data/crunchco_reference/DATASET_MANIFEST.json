@@ -1,0 +1,20 @@
+{
+  "synthetic_company": "CrunchCo",
+  "months": "Apr-Sep 2026",
+  "channels": [
+    "Shopify",
+    "Amazon",
+    "Flipkart",
+    "Blinkit",
+    "Offline Retail"
+  ],
+  "trade_purchase_orders": 327,
+  "trade_po_lines": 1314,
+  "consumer_orders": 16990,
+  "consumer_order_lines": 25314,
+  "appoinments": 762,
+  "validation_events": 5256,
+  "new_commercially_blocked_pos": 12,
+  "checks_passed": 23,
+  "complete_flat_dataset": true
+}

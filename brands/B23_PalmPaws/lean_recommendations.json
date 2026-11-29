@@ -1,0 +1,392 @@
+{
+  "brand_id": "B23",
+  "brand_name": "PalmPaws",
+  "config": {
+    "brand_id": "B23",
+    "brand_name": "PalmPaws",
+    "currency": "USD",
+    "timezone": "unknown",
+    "channels": [
+      "Shopify",
+      "pet retail"
+    ],
+    "roles": {
+      "operations_lead": {
+        "label": "Operations Lead",
+        "person": null,
+        "status": "proposed"
+      },
+      "procurement_lead": {
+        "label": "Ops / Procurement (combined)",
+        "person": null,
+        "status": "proposed"
+      },
+      "warehouse_lead": {
+        "label": "Ops / Warehouse (combined)",
+        "person": null,
+        "status": "proposed"
+      },
+      "logistics_lead": {
+        "label": "Logistics Lead",
+        "person": null,
+        "status": "proposed"
+      },
+      "systems_lead": {
+        "label": "Systems / Catalogue Lead",
+        "person": null,
+        "status": "proposed"
+      }
+    },
+    "default_owner_role": "operations_lead",
+    "constraints": [
+      "read_only_erp_wms",
+      "primary_pain:distributor and storefront stock mismatch",
+      "constraint:imports and customs timing"
+    ],
+    "family": "allocation"
+  },
+  "family": "allocation",
+  "extension": "Lean Owner & Action Recommendation Engine",
+  "capabilities": [
+    "M1_ownership",
+    "M2_playbooks",
+    "M3_priority",
+    "M4_optional_log",
+    "M5_outcomes"
+  ],
+  "exclusions": [
+    "no_tickets",
+    "no_writeback",
+    "no_escalation_timers"
+  ],
+  "recommendations": [
+    {
+      "recommendation_id": "914d4be4a6dd5b9954ba",
+      "brand_id": "B23",
+      "flag_id": "B23-C-2",
+      "config_version": "lean_action_engine_v1",
+      "channel": "pet retail",
+      "sku": "B23-SKU-126",
+      "cause": {
+        "code": "receiving_damage_or_rejection",
+        "confidence": 0.85,
+        "observed": true
+      },
+      "owner": {
+        "role": "Operations Lead",
+        "role_key": "operations_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "receiving_damage_or_rejection",
+        "action_type": "mitigate"
+      },
+      "action": {
+        "playbook_id": "ALLOCATION_RULE_REVIEW",
+        "instruction": "Review reservation / channel allocation for B23-SKU-126 on pet retail. Compare free vs reserved stock against channel commitments before any reallocation.",
+        "prerequisites": [
+          "free_vs_reserved_stock",
+          "channel_commitments"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "mitigate"
+      },
+      "priority": {
+        "score": 85,
+        "band": "high",
+        "rationale": [
+          "severity",
+          "expected_benefit",
+          "urgency"
+        ],
+        "components": {
+          "severity": 100.0,
+          "urgency": 90.0,
+          "expected_benefit": 100.0,
+          "evidence_quality": 49.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 192,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "USD",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B23-PO-0001",
+        "B23-PO-0001-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "764d66a64f1e",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "pet retail",
+          "accepted_fill_pct": 79.41,
+          "on_time_unit_fill_pct": 59.5,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "914d4be4a6dd5b9954ba"
+      }
+    },
+    {
+      "recommendation_id": "5628df37baff50b7ff9d",
+      "brand_id": "B23",
+      "flag_id": "B23-C-0",
+      "config_version": "lean_action_engine_v1",
+      "channel": "pet retail",
+      "sku": "B23-SKU-126",
+      "cause": {
+        "code": "insufficient_warehouse_stock",
+        "confidence": 0.7,
+        "observed": true
+      },
+      "owner": {
+        "role": "Operations Lead",
+        "role_key": "operations_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "insufficient_warehouse_stock",
+        "action_type": "mitigate"
+      },
+      "action": {
+        "playbook_id": "STOCK_COVER_RECHECK",
+        "instruction": "Review stock-cover shortfall for B23-SKU-126 on pet retail: ordered 1066.0, fulfilled 874.0 (gap 192). Confirm free vs committed stock and whether a feasible reorder or redistribution review is warranted.",
+        "prerequisites": [
+          "inventory_by_location",
+          "committed_stock",
+          "replenishment_lead_time"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "mitigate"
+      },
+      "priority": {
+        "score": 82,
+        "band": "high",
+        "rationale": [
+          "severity",
+          "expected_benefit",
+          "urgency"
+        ],
+        "components": {
+          "severity": 100.0,
+          "urgency": 90.0,
+          "expected_benefit": 100.0,
+          "evidence_quality": 29.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 192,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "USD",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B23-PO-0001",
+        "B23-PO-0001-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "61912d0922c2",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "pet retail",
+          "accepted_fill_pct": 79.41,
+          "on_time_unit_fill_pct": 59.5,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "5628df37baff50b7ff9d"
+      }
+    },
+    {
+      "recommendation_id": "3e67cb4579a9353d5da3",
+      "brand_id": "B23",
+      "flag_id": "B23-C-1",
+      "config_version": "lean_action_engine_v1",
+      "channel": "pet retail",
+      "sku": "B23-SKU-126",
+      "cause": {
+        "code": "warehouse_picking_failure",
+        "confidence": 0.7,
+        "observed": true
+      },
+      "owner": {
+        "role": "Operations Lead",
+        "role_key": "operations_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "warehouse_picking_failure",
+        "action_type": "mitigate"
+      },
+      "action": {
+        "playbook_id": "ALLOCATION_RULE_REVIEW",
+        "instruction": "Review reservation / channel allocation for B23-SKU-126 on pet retail. Compare free vs reserved stock against channel commitments before any reallocation.",
+        "prerequisites": [
+          "free_vs_reserved_stock",
+          "channel_commitments"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "mitigate"
+      },
+      "priority": {
+        "score": 82,
+        "band": "high",
+        "rationale": [
+          "severity",
+          "expected_benefit",
+          "urgency"
+        ],
+        "components": {
+          "severity": 100.0,
+          "urgency": 90.0,
+          "expected_benefit": 100.0,
+          "evidence_quality": 29.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 192,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "USD",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B23-PO-0001",
+        "B23-PO-0001-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "612a3541c1b9",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "pet retail",
+          "accepted_fill_pct": 79.41,
+          "on_time_unit_fill_pct": 59.5,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "3e67cb4579a9353d5da3"
+      }
+    }
+  ],
+  "requirement_trace": [
+    {
+      "requirement_id": "REQ-B01",
+      "source_phase": "B",
+      "requirement": "Supplier lead-time monitoring",
+      "mapped_module": "SUPPLIER_ETA_RECHECK",
+      "status": "demonstrated"
+    },
+    {
+      "requirement_id": "REQ-B02",
+      "source_phase": "B",
+      "requirement": "Automated reorder alerts",
+      "mapped_module": "STOCK_COVER_RECHECK",
+      "status": "demonstrated"
+    },
+    {
+      "requirement_id": "REQ-SCOPE",
+      "source_phase": "C",
+      "requirement": "Realtime ERP writeback / automatic PO execution / causal ROI",
+      "mapped_module": "out_of_scope_poc",
+      "status": "not_implemented"
+    }
+  ],
+  "card_count": 3
+}

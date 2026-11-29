@@ -1,0 +1,116 @@
+{
+  "brand_id": "B04",
+  "brand_name": "NourishNest",
+  "region": "India",
+  "country": "India",
+  "industry": "Supplements",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "appointments",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Amazon",
+    "pharmacies"
+  ],
+  "arr_band_label": "₹2–10 Cr ARR",
+  "data_path": "brands/B04_NourishNest/data",
+  "discovery_features": [
+    "Automated reorder alerts",
+    "Supplier lead-time monitoring"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 3,
+    "iterations": 1,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "appointments",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 4,
+        "ui_score": 3,
+        "what_works": [
+          "Clear separation of accepted fill rate vs on-time unit fill (diagnosis)",
+          "Channel-specific diagnosis highlighting Blinkit/Zepto poor performance",
+          "Action recommendation cards are concrete, ranked, and include checks/data gaps",
+          "Owner needs_review badge and outcomes non-causal banner communicate operability and limits",
+          "Modules enabled cover relevant flows (trade PO RCA, appointments, transfers)"
+        ],
+        "gaps": [
+          "Insufficient explanation of causal reasoning — more ‘why’ needed on cards (evidence synthesis, decision logic)",
+          "UI density and visual emphasis are low — priority scores and impact-at-risk need stronger visual prominence",
+          "Cannot export recommendations (CSV) or log exports — blocks operational handoff",
+          "No channel filter or SKU search makes isolating Blinkit/Zepto and specific SKUs cumbersome",
+          "Tab order buries Recommendations — discovery/triage friction; compact table / density options missing",
+          "Expandable rationale/prioritization detail not available for fast drilldown"
+        ],
+        "must_have_next": [
+          "Move Recommendations tab earlier in tab order (e.g., right after Trade PO RCA or as the landing for ops)",
+          "Add channel filter (Blinkit/Zepto) and SKU search on Causes/Recommendations screens",
+          "Add export for recommendations (CSV) and recommendation-log export download",
+          "Increase visual prominence of priority/urgency (badge + color band + sortable priority column) and show impact-at-risk in the card header",
+          "Add a compact/dense table view and an expandable rationale section per card (expand to show evidence list and checks)",
+          "Enable causes confidence filter and make data gaps visually prominent with a one-click checklist to access the referenced checks"
+        ],
+        "sentiment_summary": "Positive — brand sees this as pilot-ready. They value the diagnosis and concrete recommendations but want clearer ‘why’, denser visuals, better filtering/search, and CSV export to operationalize recommendations.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "e1713484964c3d18169e",
+          "0f35e6974f11bf9e8f05",
+          "64d1903472d933a2650f"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Indian growth-stage D2C / FMCG operator — pragmatic, price-sensitive, WhatsApp-speed decisions",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "appointments"
+  },
+  "ui_config_path": "brands/B04_NourishNest/ui_config.json"
+}

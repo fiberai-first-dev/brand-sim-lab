@@ -1,0 +1,4 @@
+location_id,location_type,country,region
+B25-WH-1,warehouse,Singapore,Asia-Pacific
+B25-WH-2,warehouse,Singapore,Asia-Pacific
+B25-MFG-1,contract_manufacturer,Singapore,Asia-Pacific

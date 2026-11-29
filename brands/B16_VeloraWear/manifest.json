@@ -1,0 +1,217 @@
+{
+  "brand_id": "B16",
+  "brand_name": "VeloraWear",
+  "region": "Europe",
+  "country": "Netherlands",
+  "industry": "Apparel",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "consumer_order_rca",
+    "variant_allocation",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Zalando"
+  ],
+  "arr_band_label": "€0.4–2.5M ARR",
+  "data_path": "brands/B16_VeloraWear/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": false,
+    "final_score": 2,
+    "final_ui_score": 3,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "variant_allocation",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 2,
+        "what_works": [
+          "Diagnosis separates accepted fill rate from on-time unit fill — helpful and accurate.",
+          "Recommendation cards include impact range, urgency/priority and evidence list — useful for triage.",
+          "Data gaps are highlighted and outcomes include a non-causal banner (clearly stated limitations).",
+          "Owner needs_review badge is surfaced so items that require human attention are visible."
+        ],
+        "gaps": [
+          "Recommendation card clarity: 'unknown' cause + low confidence (0.3) is presented without an explicit 'insufficient evidence' banner or clear next-step prompt.",
+          "Missing actionable prompts for each missing field — current text says 'collect missing fields' but not how/where to obtain them.",
+          "No causes or confidence filters on the Causes screen — hard to drill down to medium/high priority issues.",
+          "UI density: tables are too spacious (no compact table option), making large lists hard to scan.",
+          "No export (CSV) for recommendations — prevents offline review and team sharing.",
+          "Expandable rationale and priority component breakdowns are missing — cards are explanation-rich but not scannable.",
+          "SKU search absent — difficult to validate card evidence quickly against product-level data.",
+          "Tab ordering and discoverability: Recommendations tab is not early enough for action-focused users."
+        ],
+        "must_have_next": [
+          "Add an explicit 'Insufficient Evidence' banner on recommendation cards when confidence < 0.5, with clear binary next steps (e.g., 'Collect SKU / Stock / Price / Root Cause — link to relevant screens or data export').",
+          "Add causes and confidence filters on the Causes screen (confidence bands and channel filters) and expose SKU search across Causes/Recommendations.",
+          "Enable compact table mode for long lists (toggle) to improve scanability and reduce vertical whitespace.",
+          "Provide CSV export for Recommendations (cards + data_gaps + impact metrics) and a simple 'Copy to clipboard' option.",
+          "Make data gaps actionable: each missing-field item becomes a clickable hint linking to the screen or an export/supporting query to retrieve that field.",
+          "Add expandable rationale and a small 'priority component' breakdown on cards (hover/chevron) so users can read short vs full explanations on demand.",
+          "Promote Recommendations earlier in the tab order (e.g., place after Monthly KPIs) so actionables surface faster."
+        ],
+        "sentiment_summary": "Positive on core diagnosis and the structure of recommendation cards (impact/urgency). Not ready to pilot: needs clearer insufficient-evidence signaling, actionable prompts for missing fields, filters (causes/confidence/SKU), compact tables, and CSV export before adoption.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "dd122d219003e50a52a4"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "variant_allocation",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 2,
+        "satisfied": false,
+        "action_engine_score": 2,
+        "ui_score": 3,
+        "what_works": [
+          "Landing on Recommendations tab by default (improves discoverability for action users).",
+          "Recommendations are explanation-rich with priority component breakdowns and expandable rationale.",
+          "Causes screen now has channel and confidence filters and SKU search available.",
+          "Compact table density option was added (but still needs tuning).",
+          "Export recommendations CSV is present."
+        ],
+        "gaps": [
+          "Recommendation cards show 'unknown' cause with low confidence (0.3) but lack a prominent 'insufficient evidence' banner or clear next-step CTA.",
+          "Action guidance is vague: card says 'collect missing fields' but does not show where/how to fetch those fields (links, filters, or jump-to data context).",
+          "Missing per-card quick-links: no direct jump from a recommendation to the SKU/PO/causes lists or to filtered views that surface the missing fields.",
+          "Causes screen still hard to scan for prioritization: causes/confidence filters exist but UI doesn't make it easy to surface medium/high priority issues quickly (no sort by urgency/impact).",
+          "Table density remains too spacious for large lists despite a compact mode; visual density and column packing need further tightening.",
+          "Export and collaboration flows are limited: recommendations CSV exists but not obvious affordances to export filtered subsets or include context (data gaps, baseline metrics).",
+          "Owner assignment UX is weak: 'needs_review' badge exists but no lightweight assignment/acknowledgement path (even a read-only owner link) to show who will act.",
+          "Outcome measurement banner is present but the non-causal caveat and baseline-only status are not prominent enough, risking misinterpretation of impact."
+        ],
+        "must_have_next": [
+          "Add a prominent 'Insufficient Evidence' banner/visual on low-confidence ('unknown' cause) cards with explicit next steps.",
+          "On each recommendation card, include quick-links that open pre-filtered views (SKU, PO lines, Causes) to surface the missing fields (sku, available_stock_units, unit_price, root_cause).",
+          "Add explicit, per-missing-field guidance: for each missing field show where to obtain it (e.g., 'Check Shopify SKU page', 'ERP stock available_units', with link or filter).",
+          "Enable 'jump-to' actions from a card to the matching rows in Causes / PO lines / Monthly KPIs, and allow exporting only the current filtered recommendations view (include data_gaps and baseline).",
+          "Improve table density further (tighter row height, smaller padding, optional condensed column layout) and ensure compact mode applies across all long lists.",
+          "Add sort-by and quick-filter controls on Causes (sort by urgency/impact/units_at_risk and filter by confidence bands) to surface highest-priority items.",
+          "Make owner metadata more actionable in the UI (clickable owner role → contact/person, clear 'needs_review' state with optional in-UI acknowledgement).",
+          "Make outcome caveats clearer on Outcomes tab and on recommendation cards (prominent 'non-causal' and 'baseline only' badges)."
+        ],
+        "sentiment_summary": "Brand would not pilot this iteration. They appreciate improved discoverability and richer cards, but low-confidence 'unknown' recommendations lack clear insufficient-evidence signalling and actionable next steps. Scannability and export/owner affordances need tightening before adoption.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "dd122d219003e50a52a4"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Dutch directness — egalitarian, efficient, no-nonsense",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 1,
+    "family": "allocation"
+  },
+  "ui_config_path": "brands/B16_VeloraWear/ui_config.json"
+}

@@ -1,0 +1,4 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B09,Shopify,owned_d2c,13998,83.28,83.28,66.0
+B09,Amazon,marketplace,14080,81.51,81.51,62.47
+B09,big-box retail,retail_po,14090,79.43,79.43,55.05

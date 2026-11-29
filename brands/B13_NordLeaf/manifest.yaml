@@ -1,0 +1,17 @@
+brand_id: B13
+brand_name: NordLeaf
+region: Europe
+country: Germany
+industry: "Personal care"
+tier: C
+score: 86.3
+arr_band_label: "€0.4–2.5M ARR"
+data_path: brands/B13_NordLeaf/data
+enabled_modules:
+  - core_fillrate
+  - trade_po_rca
+  - picking_exceptions
+channels:
+  - "Shopify"
+  - "Amazon EU"
+  - "retail"

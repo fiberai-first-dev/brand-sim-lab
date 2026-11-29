@@ -1,0 +1,52 @@
+{
+  "brand_id": "B23",
+  "brand_name": "PalmPaws",
+  "fictional": true,
+  "region": "Middle East",
+  "country": "Qatar",
+  "currency": "USD",
+  "industry": "Pet care",
+  "customer_maturity": "growth",
+  "arr_local": 1216000.0,
+  "arr_band_label": "$0.4–2M ARR",
+  "channels": [
+    "Shopify",
+    "pet retail"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Shopify",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 85.0,
+      "usual_accepted_fill_pct": 85.0,
+      "usual_on_time_unit_fill_pct": 75.0,
+      "notes": "B2C channel: ~60% of volume. Dispatch and accepted fill ~85% typical; on-time (ship-by) ~75%. Partial shipments allowed; cut-off 2 PM."
+    },
+    {
+      "channel": "pet retail",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 82.0,
+      "usual_accepted_fill_pct": 82.0,
+      "usual_on_time_unit_fill_pct": 65.0,
+      "notes": "B2B/distributor channel: ~40% of volume. Target OTIF 90% but actuals reduced by customs and stock mismatch; frequent storefront shortages reported."
+    }
+  ],
+  "sku_count": 150,
+  "warehouse_count": 1,
+  "observation_months": 6,
+  "lead_time_days": 9,
+  "replenishment_cycle_days": 17,
+  "demand_volatility": 0.51,
+  "primary_pain": "distributor and storefront stock mismatch",
+  "seeded_problem_family": "allocation",
+  "constraint": "imports and customs timing",
+  "hidden_tradeoff": "Needs measurable value within 90 days, not just dashboard visuals.",
+  "exception_types_claimed": [
+    "customs_delays",
+    "stockouts",
+    "inbound_late_receipts",
+    "pick_pack_errors"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

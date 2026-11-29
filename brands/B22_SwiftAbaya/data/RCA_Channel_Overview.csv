@@ -1,0 +1,4 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B22,own_site,owned_d2c,6868,85.18,85.18,75.17
+B22,Amazon.sa,marketplace,6728,80.29,80.29,71.48
+B22,retail_partners,retail_po,6643,83.09,83.09,68.51

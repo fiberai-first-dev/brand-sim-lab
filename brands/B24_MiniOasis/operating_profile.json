@@ -1,0 +1,53 @@
+{
+  "brand_id": "B24",
+  "brand_name": "MiniOasis",
+  "fictional": true,
+  "region": "Middle East",
+  "country": "UAE",
+  "currency": "USD",
+  "industry": "Baby & parenting",
+  "customer_maturity": "growth",
+  "arr_local": 1808000.0,
+  "arr_band_label": "$0.4–2M ARR",
+  "channels": [
+    "Noon (marketplace)",
+    "Amazon.ae (marketplace)"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Noon",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 95.0,
+      "usual_accepted_fill_pct": 95.0,
+      "usual_on_time_unit_fill_pct": 87.0,
+      "notes": "Dispatch eligibility ~95%. OTIF higher than Amazon (~87%)."
+    },
+    {
+      "channel": "Amazon.ae",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 95.0,
+      "usual_accepted_fill_pct": 95.0,
+      "usual_on_time_unit_fill_pct": 83.0,
+      "notes": "Dispatch eligibility ~95%. OTIF ~83%."
+    }
+  ],
+  "sku_count": 40,
+  "warehouse_count": 2,
+  "observation_months": 6,
+  "lead_time_days": 7,
+  "replenishment_cycle_days": 9,
+  "demand_volatility": 0.16,
+  "primary_pain": "fast replenishment of essentials",
+  "seeded_problem_family": "supplier delays",
+  "constraint": "premium-delivery promises",
+  "hidden_tradeoff": "Cash is tight: reject solutions requiring a large inventory build.",
+  "exception_types_claimed": [
+    "supplier_delay",
+    "stock_shortfall",
+    "carrier_delay",
+    "pick_pack_error",
+    "cancellation"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

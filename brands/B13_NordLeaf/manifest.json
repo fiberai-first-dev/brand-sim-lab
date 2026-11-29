@@ -1,0 +1,220 @@
+{
+  "brand_id": "B13",
+  "brand_name": "NordLeaf",
+  "region": "Europe",
+  "country": "Germany",
+  "industry": "Personal care",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "picking_exceptions",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Amazon EU",
+    "retail"
+  ],
+  "arr_band_label": "€0.4–2.5M ARR",
+  "data_path": "brands/B13_NordLeaf/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": false,
+    "final_score": 3,
+    "final_ui_score": 4,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "picking_exceptions",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 2,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 2,
+        "what_works": [
+          "Separation of accepted fill rate vs on-time unit fill (reduces OTIF confusion).",
+          "RCA is evidence-based and aligns with operational expectations (evidence items and confidence shown).",
+          "Recommendation cards are actionable and include who-can-act, checks-first, and measurable before/after snapshots.",
+          "Data gaps are surfaced and outcomes include a non-causal banner (transparent about limits)."
+        ],
+        "gaps": [
+          "Recommendations tab is too low in the tab order — users need faster access to actions.",
+          "No Causes channel filter, confidence filter, or SKU search — makes filtering to scope difficult in practice.",
+          "Urgency/priority visual cues and explicit intervention thresholds are insufficient for quick triage.",
+          "Data gap notices are present but not prominent or contextualized on cards.",
+          "No compact/condensed table view — long tables hinder scanning and comparison.",
+          "Cannot export recommendations (CSV) — limits handoff to ops/reporting workflows.",
+          "Priority component breakdown and expandable rationale missing — reduces transparency for skeptical users.",
+          "Profile JSON not collapsible — adds visual clutter for routine users."
+        ],
+        "must_have_next": [
+          "Move Recommendations tab earlier (suggest: Monthly KPIs → Recommendations → Trade PO RCA → ...).",
+          "Add Causes channel filter, Causes confidence slider/filter, and SKU search box on relevant screens.",
+          "Add clear visual urgency indicators on cards (color band + numeric priority) and show explicit intervention thresholds/criteria.",
+          "Make data gaps visually prominent on each card (top-right badge + contextual tooltip explaining missing fields).",
+          "Add a compact/condensed table toggle for lists (PO lines, Causes, Recommendations) to support rapid scanning.",
+          "Enable export of recommendations to CSV (include card id, sku, cause, priority, impact_at_risk, checks_first, data_gaps).",
+          "Allow expandable rationale on cards (collapsed summary by default, expand for full evidence & checks).",
+          "Make Profile JSON collapsible to reduce noise on routine navigation."
+        ],
+        "sentiment_summary": "The demo demonstrates a credible, evidence-driven diagnosis and useful recommendation scaffolding, but the Streamlit UI limits discoverability and operationalization. With focused UI fixes (tab order, filters, compact tables, clearer urgency/thresholds, prominent data gaps, and CSV export), this could be pilot-ready. As-is, I would not pilot.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "c0b5131231b30554e89a",
+          "bff107c6cfdeb479874b",
+          "36376f250388ea65a78f"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "picking_exceptions",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 4,
+        "what_works": [
+          "Diagnosis separates accepted fill rate from on-time unit fill — matches analytical needs",
+          "Recommendation cards consistently show what/why/who, with concrete interventions and checks",
+          "Export recommendations CSV, SKU search, Causes confidence/channel filters, and compact tables implemented",
+          "Priority component breakdown and expandable rationale present on cards",
+          "Outcomes tab includes non-causal banner and measurement baseline/follow-up fields"
+        ],
+        "gaps": [
+          "Recommendation cards: data gaps are visible but not prominent or contextualized (missing inline guidance on how critical gaps affect trust/next steps)",
+          "Urgency/priority visual cues insufficient for rapid triage — need stronger color/size/icon affordances and consistent thresholds",
+          "Causes filter controls and active filter state are not immediately visible from Recommendations landing tab (makes scoping slower)",
+          "Confidence rationale lacks granular evidence display (e.g., which PO lines, timestamps, or exception types drove the score)",
+          "Owner/needs_review state is shown but no lightweight pick/assign affordance or next-action CTA to hand off in practice",
+          "Profile JSON remains uncollapsed (visual clutter) or not easily toggled",
+          "Export and CSV metadata unclear (what fields are exported, whether data gaps/priority components included)",
+          "Outcome measurement remains baseline-only and lacks clear status labeling on cards (baseline vs follow-up vs measured)"
+        ],
+        "must_have_next": [
+          "Make data gaps visually prominent on each recommendation card (top-right badge) and add contextual guidance text that explains immediate impact on actionability",
+          "Add explicit color-coded urgency/priority visuals on cards and in list view (e.g., red/orange/green bands + legend) and surface simple thresholds used to compute bands",
+          "Expose the Causes filters (channel, confidence, SKU) as persistent, collapsed/expandable controls in the Recommendations landing tab so users can scope without switching tabs",
+          "Add an inline expandable evidence panel on cards that lists the key PO lines, timestamps, and exception counts that contributed to confidence score",
+          "Provide a compact owner action CTA (e.g., 'Mark to review' or lightweight owner hint) to make handoff clearer even if no ticket/writeback exists",
+          "Make Profile JSON collapsible by default and add a toggle to hide advanced JSON to reduce clutter",
+          "Clarify export CSV schema in the UI (preview or tooltip) and include an option toggle to include/exclude data gaps and priority component breakdown",
+          "Add a clear card-level outcome status label (baseline_only / follow_up_pending / measured) and show last-snapshot timestamp"
+        ],
+        "sentiment_summary": "Positive trajectory: the core diagnosis and recommendation structure is solid and several requested filters and exports were implemented. However, the build needs clearer, more prominent visual cues (urgency, data gaps), better visibility of Causes filters from the Recommendations landing tab, and more granular evidence for confidence scores before we'd pilot this version.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "c0b5131231b30554e89a",
+          "bff107c6cfdeb479874b",
+          "36376f250388ea65a78f"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "German Mittelstand-style precision — process, documentation, reliability",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "picking"
+  },
+  "ui_config_path": "brands/B13_NordLeaf/ui_config.json"
+}

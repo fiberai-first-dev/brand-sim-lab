@@ -1,0 +1,211 @@
+{
+  "brand_id": "B15",
+  "brand_name": "BiscuitVale",
+  "region": "Europe",
+  "country": "United Kingdom",
+  "industry": "Snacking",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "consumer_order_rca",
+    "sto_transfers",
+    "expiry_replenishment"
+  ],
+  "channels": [
+    "Shopify",
+    "grocery retail"
+  ],
+  "arr_band_label": "€0.4–2.5M ARR",
+  "data_path": "brands/B15_BiscuitVale/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Expiry-aware replenishment"
+  ],
+  "satisfaction": {
+    "final_satisfied": false,
+    "final_score": 3,
+    "final_ui_score": 3,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "sto_transfers",
+          "expiry_replenishment"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 3,
+        "what_works": [
+          "Diagnosis aligns with primary pain (short shelf-life/write-offs) and separates accepted fill rate from on-time unit fill.",
+          "Lean Action Engine presents prioritized, explanation-rich recommendation cards with confidence and evidence traces.",
+          "Outcome measurement and non-causal outcomes banner are sensible and set appropriate expectations.",
+          "Owner needs_review badge and highlighted data gaps call out where human review is required."
+        ],
+        "gaps": [
+          "Recommendation redundancy — cards all surface the same intervention for different root-cause labels; card diversification or clearer differentiation is needed.",
+          "Missing actionable filters: no channel/causes filter, no confidence cutoff, and no SKU search to focus recommendations.",
+          "No export (CSV) for recommendations — prevents easy handoff to ops or audit trails.",
+          "Card density and layout: large, sparse cards make scanning/prioritisation harder; priority component breakdown and expandable rationale are absent.",
+          "Profile/PO context navigation friction — tab order ok but no quick jump or contextual filters from recommendation → relevant PO/PO-line/Inventory views.",
+          "Data gaps visible but not actionable: fields flagged (e.g., available_stock_units, lead_time_days) lack links/buttons to view the underlying data snapshot."
+        ],
+        "must_have_next": [
+          "Add filters: channel (grocery/Shopify/etc.), cause type, confidence score slider, and SKU search on Recommendations and Causes tabs.",
+          "Enable export of visible recommendation cards to CSV (including evidence IDs, confidence, data gaps, owner, and measurement baseline).",
+          "Reduce card redundancy: show grouped root-causes or surface the primary distinguishing evidence + a short rationale line; include a compact/expanded card toggle.",
+          "Make data gaps actionable: each gap flag should link to the underlying inventory/PO snapshot or present the key missing metrics inline.",
+          "Improve navigation: add contextual deep-links from a recommendation card to the specific PO-line, inventory-by-location view, and trade PO RCA.",
+          "Add a compact table view option for recommendations (denser rows) and an expandable rationale panel for users who need more detail."
+        ],
+        "sentiment_summary": "Promising prototype with sound diagnosis and reasonable guardrails, but not yet pilot-ready. Key issues are repetitive recommendations, lack of filters/search, and missing export/actionability that block operational adoption. UI density and linking to source data are high-impact fixes.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "d3b0f57c986c712c6bf3",
+          "cc0190362d192383a529",
+          "a247afe03cab5b9ed445"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "sto_transfers",
+          "expiry_replenishment"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 3,
+        "what_works": [
+          "Core diagnosis separation of accepted fill vs on-time is clear and useful",
+          "Recommendation cards include confidence, evidence, data gaps and priority breakdowns",
+          "Filters (channel, confidence) and SKU search added; compact tables improve scan-ability",
+          "Export CSV, outcomes banner, and owner needs_review badge present — good ops/audit primitives"
+        ],
+        "gaps": [
+          "Recommendation redundancy — three cards surface the same intervention with different root-cause labels, reducing actionable differentiation",
+          "Card density/layout still too sparse for rapid triage; hard to scan when many cards exist",
+          "Data gaps are highlighted but not actionable (no direct links to the underlying inventory/PO/lead-time snapshots)",
+          "Navigation friction: no quick jump from a recommendation to the relevant PO/PO-line/inventory view",
+          "Missing global recommendation filters (channel, cause, confidence cutoff) on the Recommendations landing tab for focused work"
+        ],
+        "must_have_next": [
+          "Allow Recommendations tab filters: channel, cause(s), confidence cutoff, and SKU search (same filters as Causes tab)",
+          "Introduce direct drill-through links/buttons on each data-gap item to open the underlying snapshot or relevant PO/PO-line/inventory view",
+          "Increase card density/layout options (compact card list view or multi-column grid) to enable faster scanning and prioritisation",
+          "Differentiate recommendation cards: show primary suggested intervention per card and collapse/aggregate duplicate interventions (or group root causes under one actionable card)",
+          "Add a ‘jump to context’ control on each card to open the related PO line / waterfall / inventory view in a new tab/pane"
+        ],
+        "sentiment_summary": "Brand finds the diagnostic foundation strong and appreciates added filters and export, but will only pilot if UI clarity and actionability are improved—specifically de-duplicating recommendations, enabling drill-through on data gaps, denser card layouts, and targeted filters on the Recommendations landing tab.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "d3b0f57c986c712c6bf3",
+          "cc0190362d192383a529",
+          "a247afe03cab5b9ed445"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "UK grocery/DTC — understated, sceptical, evidence-led",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "stock availability"
+  },
+  "ui_config_path": "brands/B15_BiscuitVale/ui_config.json"
+}

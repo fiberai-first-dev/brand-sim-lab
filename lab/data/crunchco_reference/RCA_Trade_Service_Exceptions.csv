@@ -1,0 +1,891 @@
+po_id,po_line_id,channel,service_issue,units_delayed_at_cutoff,evidence_reference,causal_claim
+PO-00001,POL-000001,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,72,GRN-000010,Late acceptance documented; appointment causality must be separately established
+PO-00001,POL-000002,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,105,GRN-000011,Late acceptance documented; appointment causality must be separately established
+PO-00001,POL-000003,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,145,GRN-000009,Late acceptance documented; appointment causality must be separately established
+PO-00001,POL-000005,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,136,GRN-000002,Late acceptance documented; appointment causality must be separately established
+PO-00003,POL-000012,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,77,GRN-000018,Late acceptance documented; appointment causality must be separately established
+PO-00003,POL-000014,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,135,GRN-000016,Late acceptance documented; appointment causality must be separately established
+PO-00004,POL-000017,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,119,GRN-000017,Late acceptance documented; appointment causality must be separately established
+PO-00005,POL-000023,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,96,GRN-000028,Late acceptance documented; appointment causality must be separately established
+PO-00005,POL-000024,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,165,GRN-000026,Late acceptance documented; appointment causality must be separately established
+PO-00005,POL-000025,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,144,GRN-000022,Late acceptance documented; appointment causality must be separately established
+PO-00006,POL-000026,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,192,GRN-000024,Late acceptance documented; appointment causality must be separately established
+PO-00007,POL-000031,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,177,GRN-000035,Late acceptance documented; appointment causality must be separately established
+PO-00007,POL-000032,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,233,GRN-000036,Late acceptance documented; appointment causality must be separately established
+PO-00007,POL-000033,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,140,GRN-000032,Late acceptance documented; appointment causality must be separately established
+PO-00008,POL-000037,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,76,GRN-000038,Late acceptance documented; appointment causality must be separately established
+PO-00008,POL-000038,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,107,GRN-000037,Late acceptance documented; appointment causality must be separately established
+PO-00009,POL-000039,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,40,GRN-000039,Late acceptance documented; appointment causality must be separately established
+PO-00009,POL-000040,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,56,GRN-000045,Late acceptance documented; appointment causality must be separately established
+PO-00009,POL-000041,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,84,GRN-000046,Late acceptance documented; appointment causality must be separately established
+PO-00009,POL-000042,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,114,GRN-000047,Late acceptance documented; appointment causality must be separately established
+PO-00012,POL-000051,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,140,GRN-000052,Late acceptance documented; appointment causality must be separately established
+PO-00012,POL-000052,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,87,GRN-000051,Late acceptance documented; appointment causality must be separately established
+PO-00013,POL-000055,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,83,GRN-000061,Late acceptance documented; appointment causality must be separately established
+PO-00013,POL-000056,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,82,GRN-000058,Late acceptance documented; appointment causality must be separately established
+PO-00013,POL-000057,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,151,GRN-000054,Late acceptance documented; appointment causality must be separately established
+PO-00013,POL-000058,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,177,GRN-000059,Late acceptance documented; appointment causality must be separately established
+PO-00014,POL-000059,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,300,GRN-000057,Late acceptance documented; appointment causality must be separately established
+PO-00014,POL-000063,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,133,GRN-000062,Late acceptance documented; appointment causality must be separately established
+PO-00016,POL-000069,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,149,GRN-000065,Late acceptance documented; appointment causality must be separately established
+PO-00017,POL-000071,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,272,GRN-000078,Late acceptance documented; appointment causality must be separately established
+PO-00017,POL-000073,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,90,GRN-000079,Late acceptance documented; appointment causality must be separately established
+PO-00017,POL-000074,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,41,GRN-000077,Late acceptance documented; appointment causality must be separately established
+PO-00017,POL-000075,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,94,GRN-000075,Late acceptance documented; appointment causality must be separately established
+PO-00018,POL-000078,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,175,GRN-000067,Late acceptance documented; appointment causality must be separately established
+PO-00019,POL-000080,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,153,GRN-000080,Late acceptance documented; appointment causality must be separately established
+PO-00019,POL-000081,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,133,GRN-000081,Late acceptance documented; appointment causality must be separately established
+PO-00020,POL-000082,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,114,GRN-000082,Late acceptance documented; appointment causality must be separately established
+PO-00020,POL-000083,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,53,GRN-000085,Late acceptance documented; appointment causality must be separately established
+PO-00021,POL-000087,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,88,GRN-000084,Late acceptance documented; appointment causality must be separately established
+PO-00021,POL-000090,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,165,GRN-000089,Late acceptance documented; appointment causality must be separately established
+PO-00022,POL-000092,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,109,GRN-000097,Late acceptance documented; appointment causality must be separately established
+PO-00022,POL-000093,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,116,GRN-000094,Late acceptance documented; appointment causality must be separately established
+PO-00022,POL-000094,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,65,GRN-000093,Late acceptance documented; appointment causality must be separately established
+PO-00023,POL-000097,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,56,GRN-000098,Late acceptance documented; appointment causality must be separately established
+PO-00023,POL-000098,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,69,GRN-000095,Late acceptance documented; appointment causality must be separately established
+PO-00023,POL-000099,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,215,GRN-000099,Late acceptance documented; appointment causality must be separately established
+PO-00024,POL-000100,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,172,GRN-000103,Late acceptance documented; appointment causality must be separately established
+PO-00024,POL-000101,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,155,GRN-000102,Late acceptance documented; appointment causality must be separately established
+PO-00024,POL-000103,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,197,GRN-000104,Late acceptance documented; appointment causality must be separately established
+PO-00025,POL-000107,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,116,GRN-000108,Late acceptance documented; appointment causality must be separately established
+PO-00025,POL-000108,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,152,GRN-000106,Late acceptance documented; appointment causality must be separately established
+PO-00026,POL-000110,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,122,GRN-000112,Late acceptance documented; appointment causality must be separately established
+PO-00026,POL-000112,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,113,GRN-000116,Late acceptance documented; appointment causality must be separately established
+PO-00028,POL-000119,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,93,GRN-000129,Late acceptance documented; appointment causality must be separately established
+PO-00028,POL-000121,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,69,GRN-000130,Late acceptance documented; appointment causality must be separately established
+PO-00028,POL-000122,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,82,GRN-000126,Late acceptance documented; appointment causality must be separately established
+PO-00029,POL-000123,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,171,GRN-000125,Late acceptance documented; appointment causality must be separately established
+PO-00030,POL-000130,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,110,GRN-000124,Late acceptance documented; appointment causality must be separately established
+PO-00030,POL-000132,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,232,GRN-000119,Late acceptance documented; appointment causality must be separately established
+PO-00031,POL-000136,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,93,GRN-000137,Late acceptance documented; appointment causality must be separately established
+PO-00032,POL-000138,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,195,GRN-000138,Late acceptance documented; appointment causality must be separately established
+PO-00032,POL-000139,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,132,GRN-000144,Late acceptance documented; appointment causality must be separately established
+PO-00032,POL-000140,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,128,GRN-000142,Late acceptance documented; appointment causality must be separately established
+PO-00033,POL-000142,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,119,GRN-000143,Late acceptance documented; appointment causality must be separately established
+PO-00033,POL-000143,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,143,GRN-000139,Late acceptance documented; appointment causality must be separately established
+PO-00033,POL-000144,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,272,GRN-000145,Late acceptance documented; appointment causality must be separately established
+PO-00034,POL-000146,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,143,GRN-000151,Late acceptance documented; appointment causality must be separately established
+PO-00034,POL-000147,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,140,GRN-000150,Late acceptance documented; appointment causality must be separately established
+PO-00035,POL-000149,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,112,GRN-000154,Late acceptance documented; appointment causality must be separately established
+PO-00037,POL-000156,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,166,GRN-000157,Late acceptance documented; appointment causality must be separately established
+PO-00037,POL-000158,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,115,GRN-000156,Late acceptance documented; appointment causality must be separately established
+PO-00037,POL-000159,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,140,GRN-000159,Late acceptance documented; appointment causality must be separately established
+PO-00040,POL-000166,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,207,GRN-000164,Late acceptance documented; appointment causality must be separately established
+PO-00041,POL-000167,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,273,GRN-000168,Late acceptance documented; appointment causality must be separately established
+PO-00041,POL-000168,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,137,GRN-000167,Late acceptance documented; appointment causality must be separately established
+PO-00042,POL-000169,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,169,GRN-000169,Late acceptance documented; appointment causality must be separately established
+PO-00042,POL-000171,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,170,GRN-000171,Late acceptance documented; appointment causality must be separately established
+PO-00043,POL-000172,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,142,GRN-000184,Late acceptance documented; appointment causality must be separately established
+PO-00043,POL-000173,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,228,GRN-000174,Late acceptance documented; appointment causality must be separately established
+PO-00043,POL-000175,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,193,GRN-000187,Late acceptance documented; appointment causality must be separately established
+PO-00044,POL-000176,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,257,GRN-000177,Late acceptance documented; appointment causality must be separately established
+PO-00044,POL-000178,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,80,GRN-000179,Late acceptance documented; appointment causality must be separately established
+PO-00045,POL-000181,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,175,GRN-000180,Late acceptance documented; appointment causality must be separately established
+PO-00045,POL-000182,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,100,GRN-000183,Late acceptance documented; appointment causality must be separately established
+PO-00045,POL-000184,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,109,GRN-000185,Late acceptance documented; appointment causality must be separately established
+PO-00046,POL-000189,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,56,GRN-000189,Late acceptance documented; appointment causality must be separately established
+PO-00046,POL-000191,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,139,GRN-000188,Late acceptance documented; appointment causality must be separately established
+PO-00046,POL-000192,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,177,GRN-000192,Late acceptance documented; appointment causality must be separately established
+PO-00047,POL-000194,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,217,GRN-000199,Late acceptance documented; appointment causality must be separately established
+PO-00047,POL-000196,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,215,GRN-000200,Late acceptance documented; appointment causality must be separately established
+PO-00048,POL-000198,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,36,GRN-000198,Late acceptance documented; appointment causality must be separately established
+PO-00048,POL-000199,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,53,GRN-000194,Late acceptance documented; appointment causality must be separately established
+PO-00049,POL-000204,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,283,GRN-000203,Late acceptance documented; appointment causality must be separately established
+PO-00049,POL-000206,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,243,GRN-000207,Late acceptance documented; appointment causality must be separately established
+PO-00050,POL-000208,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,213,GRN-000205,Late acceptance documented; appointment causality must be separately established
+PO-00052,POL-000213,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,141,GRN-000219,Late acceptance documented; appointment causality must be separately established
+PO-00052,POL-000214,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,155,GRN-000218,Late acceptance documented; appointment causality must be separately established
+PO-00054,POL-000219,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,170,GRN-000227,Late acceptance documented; appointment causality must be separately established
+PO-00054,POL-000220,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,132,GRN-000225,Late acceptance documented; appointment causality must be separately established
+PO-00054,POL-000221,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,109,GRN-000231,Late acceptance documented; appointment causality must be separately established
+PO-00054,POL-000222,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,168,GRN-000224,Late acceptance documented; appointment causality must be separately established
+PO-00054,POL-000223,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,160,GRN-000228,Late acceptance documented; appointment causality must be separately established
+PO-00056,POL-000228,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,45,GRN-000226,Late acceptance documented; appointment causality must be separately established
+PO-00058,POL-000233,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,91,GRN-000233,Late acceptance documented; appointment causality must be separately established
+PO-00058,POL-000234,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,228,GRN-000236,Late acceptance documented; appointment causality must be separately established
+PO-00058,POL-000236,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,142,GRN-000234,Late acceptance documented; appointment causality must be separately established
+PO-00059,POL-000237,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,149,GRN-000244,Late acceptance documented; appointment causality must be separately established
+PO-00059,POL-000238,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,138,GRN-000247,Late acceptance documented; appointment causality must be separately established
+PO-00059,POL-000239,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,155,GRN-000243,Late acceptance documented; appointment causality must be separately established
+PO-00059,POL-000240,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,116,GRN-000245,Late acceptance documented; appointment causality must be separately established
+PO-00059,POL-000241,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,93,GRN-000248,Late acceptance documented; appointment causality must be separately established
+PO-00060,POL-000243,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,171,GRN-000239,Late acceptance documented; appointment causality must be separately established
+PO-00062,POL-000251,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,165,GRN-000254,Late acceptance documented; appointment causality must be separately established
+PO-00062,POL-000252,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,139,GRN-000255,Late acceptance documented; appointment causality must be separately established
+PO-00063,POL-000256,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,164,GRN-000253,Late acceptance documented; appointment causality must be separately established
+PO-00064,POL-000258,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,132,GRN-000258,Late acceptance documented; appointment causality must be separately established
+PO-00065,POL-000261,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,247,GRN-000263,Late acceptance documented; appointment causality must be separately established
+PO-00066,POL-000265,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,144,GRN-000265,Late acceptance documented; appointment causality must be separately established
+PO-00066,POL-000266,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,162,GRN-000269,Late acceptance documented; appointment causality must be separately established
+PO-00068,POL-000270,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,194,GRN-000278,Late acceptance documented; appointment causality must be separately established
+PO-00068,POL-000271,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,169,GRN-000275,Late acceptance documented; appointment causality must be separately established
+PO-00068,POL-000272,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,171,GRN-000277,Late acceptance documented; appointment causality must be separately established
+PO-00068,POL-000273,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,88,GRN-000274,Late acceptance documented; appointment causality must be separately established
+PO-00068,POL-000274,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,154,GRN-000276,Late acceptance documented; appointment causality must be separately established
+PO-00070,POL-000281,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,159,GRN-000279,Late acceptance documented; appointment causality must be separately established
+PO-00071,POL-000287,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,126,GRN-000284,Late acceptance documented; appointment causality must be separately established
+PO-00072,POL-000289,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,200,GRN-000288,Late acceptance documented; appointment causality must be separately established
+PO-00072,POL-000291,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,178,GRN-000289,Late acceptance documented; appointment causality must be separately established
+PO-00072,POL-000292,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,107,GRN-000291,Late acceptance documented; appointment causality must be separately established
+PO-00073,POL-000294,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,98,GRN-000294,Late acceptance documented; appointment causality must be separately established
+PO-00074,POL-000295,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,165,GRN-000296,Late acceptance documented; appointment causality must be separately established
+PO-00074,POL-000297,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,134,GRN-000295,Late acceptance documented; appointment causality must be separately established
+PO-00075,POL-000298,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,127,GRN-000310,Late acceptance documented; appointment causality must be separately established
+PO-00075,POL-000299,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,108,GRN-000308,Late acceptance documented; appointment causality must be separately established
+PO-00075,POL-000300,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,208,GRN-000305,Late acceptance documented; appointment causality must be separately established
+PO-00075,POL-000301,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,101,GRN-000298,Late acceptance documented; appointment causality must be separately established
+PO-00075,POL-000302,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,114,GRN-000307,Late acceptance documented; appointment causality must be separately established
+PO-00078,POL-000312,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,289,GRN-000321,Late acceptance documented; appointment causality must be separately established
+PO-00078,POL-000314,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,151,GRN-000323,Late acceptance documented; appointment causality must be separately established
+PO-00078,POL-000315,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,91,GRN-000319,Late acceptance documented; appointment causality must be separately established
+PO-00078,POL-000316,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,100,GRN-000327,Late acceptance documented; appointment causality must be separately established
+PO-00079,POL-000320,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,119,GRN-000315,Late acceptance documented; appointment causality must be separately established
+PO-00079,POL-000321,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,255,GRN-000312,Late acceptance documented; appointment causality must be separately established
+PO-00080,POL-000326,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,114,GRN-000325,Late acceptance documented; appointment causality must be separately established
+PO-00081,POL-000328,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,60,GRN-000330,Late acceptance documented; appointment causality must be separately established
+PO-00081,POL-000329,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,77,GRN-000329,Late acceptance documented; appointment causality must be separately established
+PO-00082,POL-000331,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,220,GRN-000338,Late acceptance documented; appointment causality must be separately established
+PO-00082,POL-000332,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,149,GRN-000339,Late acceptance documented; appointment causality must be separately established
+PO-00082,POL-000334,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,136,GRN-000335,Late acceptance documented; appointment causality must be separately established
+PO-00083,POL-000336,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,63,GRN-000340,Late acceptance documented; appointment causality must be separately established
+PO-00083,POL-000337,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,83,GRN-000336,Late acceptance documented; appointment causality must be separately established
+PO-00083,POL-000340,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,206,GRN-000333,Late acceptance documented; appointment causality must be separately established
+PO-00084,POL-000341,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,232,GRN-000342,Late acceptance documented; appointment causality must be separately established
+PO-00084,POL-000342,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,169,GRN-000343,Late acceptance documented; appointment causality must be separately established
+PO-00085,POL-000346,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,164,GRN-000345,Late acceptance documented; appointment causality must be separately established
+PO-00085,POL-000347,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,156,GRN-000348,Late acceptance documented; appointment causality must be separately established
+PO-00085,POL-000349,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,230,GRN-000347,Late acceptance documented; appointment causality must be separately established
+PO-00086,POL-000351,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,111,GRN-000354,Late acceptance documented; appointment causality must be separately established
+PO-00086,POL-000352,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,195,GRN-000350,Late acceptance documented; appointment causality must be separately established
+PO-00087,POL-000353,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,113,GRN-000360,Late acceptance documented; appointment causality must be separately established
+PO-00087,POL-000354,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,97,GRN-000358,Late acceptance documented; appointment causality must be separately established
+PO-00087,POL-000355,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,206,GRN-000365,Late acceptance documented; appointment causality must be separately established
+PO-00087,POL-000356,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,90,GRN-000364,Late acceptance documented; appointment causality must be separately established
+PO-00089,POL-000363,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,160,GRN-000359,Late acceptance documented; appointment causality must be separately established
+PO-00090,POL-000367,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,215,GRN-000367,Late acceptance documented; appointment causality must be separately established
+PO-00090,POL-000369,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,125,GRN-000373,Late acceptance documented; appointment causality must be separately established
+PO-00091,POL-000370,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,152,GRN-000374,Late acceptance documented; appointment causality must be separately established
+PO-00091,POL-000371,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,171,GRN-000375,Late acceptance documented; appointment causality must be separately established
+PO-00091,POL-000373,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,245,GRN-000368,Late acceptance documented; appointment causality must be separately established
+PO-00093,POL-000382,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,228,GRN-000384,Late acceptance documented; appointment causality must be separately established
+PO-00093,POL-000383,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,102,GRN-000380,Late acceptance documented; appointment causality must be separately established
+PO-00094,POL-000385,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,167,GRN-000391,Late acceptance documented; appointment causality must be separately established
+PO-00094,POL-000386,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,150,GRN-000392,Late acceptance documented; appointment causality must be separately established
+PO-00095,POL-000388,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,123,GRN-000389,Late acceptance documented; appointment causality must be separately established
+PO-00096,POL-000393,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,65,GRN-000397,Late acceptance documented; appointment causality must be separately established
+PO-00096,POL-000394,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,93,GRN-000390,Late acceptance documented; appointment causality must be separately established
+PO-00097,POL-000398,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,309,GRN-000394,Late acceptance documented; appointment causality must be separately established
+PO-00098,POL-000401,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,163,GRN-000404,Late acceptance documented; appointment causality must be separately established
+PO-00100,POL-000407,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,199,GRN-000418,Late acceptance documented; appointment causality must be separately established
+PO-00100,POL-000408,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,149,GRN-000416,Late acceptance documented; appointment causality must be separately established
+PO-00100,POL-000409,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,185,GRN-000405,Late acceptance documented; appointment causality must be separately established
+PO-00100,POL-000410,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,113,GRN-000407,Late acceptance documented; appointment causality must be separately established
+PO-00101,POL-000412,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,141,GRN-000408,Late acceptance documented; appointment causality must be separately established
+PO-00101,POL-000413,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,149,GRN-000420,Late acceptance documented; appointment causality must be separately established
+PO-00101,POL-000414,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,141,GRN-000409,Late acceptance documented; appointment causality must be separately established
+PO-00101,POL-000415,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,150,GRN-000415,Late acceptance documented; appointment causality must be separately established
+PO-00102,POL-000416,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,176,GRN-000414,Late acceptance documented; appointment causality must be separately established
+PO-00102,POL-000420,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,192,GRN-000417,Late acceptance documented; appointment causality must be separately established
+PO-00103,POL-000422,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,107,GRN-000428,Late acceptance documented; appointment causality must be separately established
+PO-00103,POL-000423,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,248,GRN-000427,Late acceptance documented; appointment causality must be separately established
+PO-00103,POL-000424,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,166,GRN-000425,Late acceptance documented; appointment causality must be separately established
+PO-00103,POL-000425,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,140,GRN-000432,Late acceptance documented; appointment causality must be separately established
+PO-00103,POL-000426,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,129,GRN-000422,Late acceptance documented; appointment causality must be separately established
+PO-00104,POL-000427,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,144,GRN-000421,Late acceptance documented; appointment causality must be separately established
+PO-00105,POL-000431,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,111,GRN-000437,Late acceptance documented; appointment causality must be separately established
+PO-00105,POL-000432,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,159,GRN-000436,Late acceptance documented; appointment causality must be separately established
+PO-00106,POL-000435,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,177,GRN-000430,Late acceptance documented; appointment causality must be separately established
+PO-00107,POL-000440,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,254,GRN-000441,Late acceptance documented; appointment causality must be separately established
+PO-00107,POL-000441,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,182,GRN-000439,Late acceptance documented; appointment causality must be separately established
+PO-00107,POL-000442,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,120,GRN-000440,Late acceptance documented; appointment causality must be separately established
+PO-00108,POL-000443,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,124,GRN-000452,Late acceptance documented; appointment causality must be separately established
+PO-00108,POL-000444,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,136,GRN-000446,Late acceptance documented; appointment causality must be separately established
+PO-00108,POL-000445,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,80,GRN-000447,Late acceptance documented; appointment causality must be separately established
+PO-00109,POL-000446,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,184,GRN-000443,Late acceptance documented; appointment causality must be separately established
+PO-00110,POL-000450,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,103,GRN-000455,Late acceptance documented; appointment causality must be separately established
+PO-00110,POL-000451,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,111,GRN-000454,Late acceptance documented; appointment causality must be separately established
+PO-00112,POL-000456,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,200,GRN-000460,Late acceptance documented; appointment causality must be separately established
+PO-00112,POL-000457,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,160,GRN-000462,Late acceptance documented; appointment causality must be separately established
+PO-00113,POL-000458,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,121,GRN-000458,Late acceptance documented; appointment causality must be separately established
+PO-00113,POL-000460,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,195,GRN-000453,Late acceptance documented; appointment causality must be separately established
+PO-00113,POL-000462,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,159,GRN-000456,Late acceptance documented; appointment causality must be separately established
+PO-00114,POL-000463,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,88,GRN-000464,Late acceptance documented; appointment causality must be separately established
+PO-00114,POL-000464,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,128,GRN-000463,Late acceptance documented; appointment causality must be separately established
+PO-00114,POL-000466,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,144,GRN-000461,Late acceptance documented; appointment causality must be separately established
+PO-00115,POL-000467,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,152,GRN-000474,Late acceptance documented; appointment causality must be separately established
+PO-00115,POL-000471,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,184,GRN-000466,Late acceptance documented; appointment causality must be separately established
+PO-00116,POL-000472,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,182,GRN-000468,Late acceptance documented; appointment causality must be separately established
+PO-00117,POL-000477,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,281,GRN-000477,Late acceptance documented; appointment causality must be separately established
+PO-00118,POL-000481,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,188,GRN-000482,Late acceptance documented; appointment causality must be separately established
+PO-00118,POL-000482,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,218,GRN-000480,Late acceptance documented; appointment causality must be separately established
+PO-00118,POL-000484,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,121,GRN-000481,Late acceptance documented; appointment causality must be separately established
+PO-00119,POL-000486,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,177,GRN-000490,Late acceptance documented; appointment causality must be separately established
+PO-00120,POL-000489,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,165,GRN-000488,Late acceptance documented; appointment causality must be separately established
+PO-00120,POL-000490,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,94,GRN-000487,Late acceptance documented; appointment causality must be separately established
+PO-00120,POL-000491,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,181,GRN-000492,Late acceptance documented; appointment causality must be separately established
+PO-00121,POL-000492,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,171,GRN-000491,Late acceptance documented; appointment causality must be separately established
+PO-00121,POL-000493,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,141,GRN-000486,Late acceptance documented; appointment causality must be separately established
+PO-00122,POL-000494,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,208,GRN-000501,Late acceptance documented; appointment causality must be separately established
+PO-00123,POL-000498,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,101,GRN-000496,Late acceptance documented; appointment causality must be separately established
+PO-00124,POL-000503,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,176,GRN-000504,Late acceptance documented; appointment causality must be separately established
+PO-00125,POL-000506,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,207,GRN-000510,Late acceptance documented; appointment causality must be separately established
+PO-00125,POL-000507,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,293,GRN-000513,Late acceptance documented; appointment causality must be separately established
+PO-00125,POL-000509,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,166,GRN-000505,Late acceptance documented; appointment causality must be separately established
+PO-00126,POL-000511,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,128,GRN-000509,Late acceptance documented; appointment causality must be separately established
+PO-00126,POL-000514,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,220,GRN-000508,Late acceptance documented; appointment causality must be separately established
+PO-00127,POL-000516,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,149,GRN-000515,Late acceptance documented; appointment causality must be separately established
+PO-00127,POL-000518,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,265,GRN-000514,Late acceptance documented; appointment causality must be separately established
+PO-00128,POL-000520,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,169,GRN-000518,Late acceptance documented; appointment causality must be separately established
+PO-00128,POL-000521,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,190,GRN-000522,Late acceptance documented; appointment causality must be separately established
+PO-00129,POL-000524,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,262,GRN-000521,Late acceptance documented; appointment causality must be separately established
+PO-00130,POL-000525,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,121,GRN-000527,Late acceptance documented; appointment causality must be separately established
+PO-00130,POL-000527,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,146,GRN-000524,Late acceptance documented; appointment causality must be separately established
+PO-00131,POL-000528,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,151,GRN-000533,Late acceptance documented; appointment causality must be separately established
+PO-00131,POL-000529,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,97,GRN-000535,Late acceptance documented; appointment causality must be separately established
+PO-00131,POL-000530,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,130,GRN-000534,Late acceptance documented; appointment causality must be separately established
+PO-00131,POL-000531,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,195,GRN-000530,Late acceptance documented; appointment causality must be separately established
+PO-00132,POL-000535,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,98,GRN-000526,Late acceptance documented; appointment causality must be separately established
+PO-00133,POL-000536,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,147,GRN-000543,Late acceptance documented; appointment causality must be separately established
+PO-00133,POL-000537,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,113,GRN-000537,Late acceptance documented; appointment causality must be separately established
+PO-00133,POL-000539,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,175,GRN-000538,Late acceptance documented; appointment causality must be separately established
+PO-00133,POL-000540,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,113,GRN-000541,Late acceptance documented; appointment causality must be separately established
+PO-00134,POL-000543,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,228,GRN-000532,Late acceptance documented; appointment causality must be separately established
+PO-00135,POL-000545,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,143,GRN-000547,Late acceptance documented; appointment causality must be separately established
+PO-00135,POL-000546,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,134,GRN-000544,Late acceptance documented; appointment causality must be separately established
+PO-00135,POL-000547,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,136,GRN-000548,Late acceptance documented; appointment causality must be separately established
+PO-00135,POL-000548,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,268,GRN-000545,Late acceptance documented; appointment causality must be separately established
+PO-00135,POL-000549,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,95,GRN-000546,Late acceptance documented; appointment causality must be separately established
+PO-00136,POL-000551,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,287,GRN-000542,Late acceptance documented; appointment causality must be separately established
+PO-00136,POL-000552,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,246,GRN-000539,Late acceptance documented; appointment causality must be separately established
+PO-00137,POL-000553,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,186,GRN-000558,Late acceptance documented; appointment causality must be separately established
+PO-00138,POL-000555,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,157,GRN-000564,Late acceptance documented; appointment causality must be separately established
+PO-00138,POL-000556,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,223,GRN-000560,Late acceptance documented; appointment causality must be separately established
+PO-00138,POL-000558,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,136,GRN-000552,Late acceptance documented; appointment causality must be separately established
+PO-00138,POL-000560,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,144,GRN-000551,Late acceptance documented; appointment causality must be separately established
+PO-00139,POL-000561,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,164,GRN-000569,Late acceptance documented; appointment causality must be separately established
+PO-00139,POL-000562,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,168,GRN-000575,Late acceptance documented; appointment causality must be separately established
+PO-00139,POL-000564,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,189,GRN-000570,Late acceptance documented; appointment causality must be separately established
+PO-00140,POL-000565,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,126,GRN-000556,Late acceptance documented; appointment causality must be separately established
+PO-00140,POL-000566,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,125,GRN-000561,Late acceptance documented; appointment causality must be separately established
+PO-00141,POL-000569,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,212,GRN-000549,Late acceptance documented; appointment causality must be separately established
+PO-00141,POL-000573,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,280,GRN-000555,Late acceptance documented; appointment causality must be separately established
+PO-00141,POL-000574,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,233,GRN-000563,Late acceptance documented; appointment causality must be separately established
+PO-00142,POL-000576,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,172,GRN-000573,Late acceptance documented; appointment causality must be separately established
+PO-00142,POL-000577,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,264,GRN-000571,Late acceptance documented; appointment causality must be separately established
+PO-00142,POL-000578,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,37,GRN-000566,Late acceptance documented; appointment causality must be separately established
+PO-00143,POL-000581,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,218,GRN-000567,Late acceptance documented; appointment causality must be separately established
+PO-00144,POL-000583,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,103,GRN-000581,Late acceptance documented; appointment causality must be separately established
+PO-00144,POL-000585,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,167,GRN-000579,Late acceptance documented; appointment causality must be separately established
+PO-00145,POL-000587,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,118,GRN-000577,Late acceptance documented; appointment causality must be separately established
+PO-00146,POL-000588,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,330,GRN-000586,Late acceptance documented; appointment causality must be separately established
+PO-00146,POL-000590,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,116,GRN-000583,Late acceptance documented; appointment causality must be separately established
+PO-00147,POL-000591,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,161,GRN-000594,Late acceptance documented; appointment causality must be separately established
+PO-00147,POL-000592,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,20,GRN-000592,Late acceptance documented; appointment causality must be separately established
+PO-00149,POL-000597,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,284,GRN-000597,Late acceptance documented; appointment causality must be separately established
+PO-00150,POL-000600,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,224,GRN-000596,Late acceptance documented; appointment causality must be separately established
+PO-00150,POL-000601,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,213,GRN-000595,Late acceptance documented; appointment causality must be separately established
+PO-00151,POL-000605,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,76,GRN-000603,Late acceptance documented; appointment causality must be separately established
+PO-00151,POL-000606,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,182,GRN-000602,Late acceptance documented; appointment causality must be separately established
+PO-00152,POL-000607,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,175,GRN-000599,Late acceptance documented; appointment causality must be separately established
+PO-00153,POL-000612,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,136,GRN-000606,Late acceptance documented; appointment causality must be separately established
+PO-00153,POL-000613,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,153,GRN-000607,Late acceptance documented; appointment causality must be separately established
+PO-00153,POL-000614,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,243,GRN-000608,Late acceptance documented; appointment causality must be separately established
+PO-00153,POL-000615,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,183,GRN-000605,Late acceptance documented; appointment causality must be separately established
+PO-00154,POL-000616,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,294,GRN-000619,Late acceptance documented; appointment causality must be separately established
+PO-00154,POL-000617,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,196,GRN-000616,Late acceptance documented; appointment causality must be separately established
+PO-00154,POL-000618,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,249,GRN-000610,Late acceptance documented; appointment causality must be separately established
+PO-00154,POL-000619,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,217,GRN-000623,Late acceptance documented; appointment causality must be separately established
+PO-00154,POL-000622,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,423,GRN-000617,Late acceptance documented; appointment causality must be separately established
+PO-00155,POL-000624,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,217,GRN-000625,Late acceptance documented; appointment causality must be separately established
+PO-00155,POL-000625,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,3,GRN-000624,Late acceptance documented; appointment causality must be separately established
+PO-00155,POL-000626,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,115,GRN-000611,Late acceptance documented; appointment causality must be separately established
+PO-00156,POL-000629,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,166,GRN-000609,Late acceptance documented; appointment causality must be separately established
+PO-00156,POL-000630,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,270,GRN-000622,Late acceptance documented; appointment causality must be separately established
+PO-00157,POL-000633,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,179,GRN-000627,Late acceptance documented; appointment causality must be separately established
+PO-00157,POL-000635,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,172,GRN-000626,Late acceptance documented; appointment causality must be separately established
+PO-00158,POL-000638,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,245,GRN-000634,Late acceptance documented; appointment causality must be separately established
+PO-00158,POL-000639,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,307,GRN-000631,Late acceptance documented; appointment causality must be separately established
+PO-00160,POL-000645,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,190,GRN-000646,Late acceptance documented; appointment causality must be separately established
+PO-00160,POL-000646,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,188,GRN-000642,Late acceptance documented; appointment causality must be separately established
+PO-00161,POL-000651,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,158,GRN-000648,Late acceptance documented; appointment causality must be separately established
+PO-00162,POL-000654,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,175,GRN-000639,Late acceptance documented; appointment causality must be separately established
+PO-00163,POL-000658,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,345,GRN-000640,Late acceptance documented; appointment causality must be separately established
+PO-00164,POL-000661,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,242,GRN-000656,Late acceptance documented; appointment causality must be separately established
+PO-00164,POL-000662,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,174,GRN-000658,Late acceptance documented; appointment causality must be separately established
+PO-00164,POL-000663,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,190,GRN-000657,Late acceptance documented; appointment causality must be separately established
+PO-00166,POL-000669,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,178,GRN-000662,Late acceptance documented; appointment causality must be separately established
+PO-00166,POL-000670,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,176,GRN-000661,Late acceptance documented; appointment causality must be separately established
+PO-00166,POL-000671,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,59,GRN-000666,Late acceptance documented; appointment causality must be separately established
+PO-00167,POL-000675,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,218,GRN-000663,Late acceptance documented; appointment causality must be separately established
+PO-00167,POL-000676,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,228,GRN-000660,Late acceptance documented; appointment causality must be separately established
+PO-00168,POL-000679,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,195,GRN-000673,Late acceptance documented; appointment causality must be separately established
+PO-00168,POL-000680,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,203,GRN-000669,Late acceptance documented; appointment causality must be separately established
+PO-00168,POL-000681,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,106,GRN-000674,Late acceptance documented; appointment causality must be separately established
+PO-00169,POL-000682,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,187,GRN-000671,Late acceptance documented; appointment causality must be separately established
+PO-00169,POL-000683,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,177,GRN-000672,Late acceptance documented; appointment causality must be separately established
+PO-00169,POL-000685,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,149,GRN-000676,Late acceptance documented; appointment causality must be separately established
+PO-00169,POL-000686,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,206,GRN-000670,Late acceptance documented; appointment causality must be separately established
+PO-00170,POL-000687,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,177,GRN-000683,Late acceptance documented; appointment causality must be separately established
+PO-00171,POL-000695,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,393,GRN-000681,Late acceptance documented; appointment causality must be separately established
+PO-00172,POL-000696,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,2,GRN-000687,Late acceptance documented; appointment causality must be separately established
+PO-00172,POL-000699,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,205,GRN-000688,Late acceptance documented; appointment causality must be separately established
+PO-00172,POL-000700,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,171,GRN-000689,Late acceptance documented; appointment causality must be separately established
+PO-00173,POL-000704,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,355,GRN-000693,Late acceptance documented; appointment causality must be separately established
+PO-00174,POL-000705,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,223,GRN-000701,Late acceptance documented; appointment causality must be separately established
+PO-00174,POL-000706,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,168,GRN-000699,Late acceptance documented; appointment causality must be separately established
+PO-00174,POL-000707,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,258,GRN-000691,Late acceptance documented; appointment causality must be separately established
+PO-00174,POL-000708,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,228,GRN-000690,Late acceptance documented; appointment causality must be separately established
+PO-00174,POL-000709,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,63,GRN-000702,Late acceptance documented; appointment causality must be separately established
+PO-00175,POL-000710,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,231,GRN-000698,Late acceptance documented; appointment causality must be separately established
+PO-00175,POL-000711,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,156,GRN-000695,Late acceptance documented; appointment causality must be separately established
+PO-00175,POL-000714,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,245,GRN-000696,Late acceptance documented; appointment causality must be separately established
+PO-00176,POL-000715,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,154,GRN-000705,Late acceptance documented; appointment causality must be separately established
+PO-00176,POL-000716,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,371,GRN-000707,Late acceptance documented; appointment causality must be separately established
+PO-00176,POL-000718,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,220,GRN-000709,Late acceptance documented; appointment causality must be separately established
+PO-00176,POL-000719,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,274,GRN-000704,Late acceptance documented; appointment causality must be separately established
+PO-00177,POL-000722,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,79,GRN-000717,Late acceptance documented; appointment causality must be separately established
+PO-00177,POL-000723,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,244,GRN-000713,Late acceptance documented; appointment causality must be separately established
+PO-00177,POL-000724,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,98,GRN-000711,Late acceptance documented; appointment causality must be separately established
+PO-00178,POL-000726,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,160,GRN-000712,Late acceptance documented; appointment causality must be separately established
+PO-00178,POL-000727,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,121,GRN-000716,Late acceptance documented; appointment causality must be separately established
+PO-00178,POL-000728,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,272,GRN-000714,Late acceptance documented; appointment causality must be separately established
+PO-00179,POL-000729,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,89,GRN-000718,Late acceptance documented; appointment causality must be separately established
+PO-00179,POL-000730,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,168,GRN-000721,Late acceptance documented; appointment causality must be separately established
+PO-00180,POL-000731,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,153,GRN-000723,Late acceptance documented; appointment causality must be separately established
+PO-00180,POL-000733,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,200,GRN-000720,Late acceptance documented; appointment causality must be separately established
+PO-00181,POL-000735,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,140,GRN-000724,Late acceptance documented; appointment causality must be separately established
+PO-00181,POL-000736,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,255,GRN-000728,Late acceptance documented; appointment causality must be separately established
+PO-00181,POL-000738,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,231,GRN-000719,Late acceptance documented; appointment causality must be separately established
+PO-00182,POL-000741,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,54,GRN-000734,Late acceptance documented; appointment causality must be separately established
+PO-00182,POL-000742,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,176,GRN-000731,Late acceptance documented; appointment causality must be separately established
+PO-00182,POL-000743,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,158,GRN-000733,Late acceptance documented; appointment causality must be separately established
+PO-00182,POL-000744,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,156,GRN-000732,Late acceptance documented; appointment causality must be separately established
+PO-00183,POL-000745,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,108,GRN-000742,Late acceptance documented; appointment causality must be separately established
+PO-00183,POL-000747,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,235,GRN-000739,Late acceptance documented; appointment causality must be separately established
+PO-00183,POL-000749,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,150,GRN-000736,Late acceptance documented; appointment causality must be separately established
+PO-00184,POL-000752,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,211,GRN-000735,Late acceptance documented; appointment causality must be separately established
+PO-00184,POL-000755,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,246,GRN-000743,Late acceptance documented; appointment causality must be separately established
+PO-00185,POL-000757,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,173,GRN-000747,Late acceptance documented; appointment causality must be separately established
+PO-00186,POL-000763,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,268,GRN-000756,Late acceptance documented; appointment causality must be separately established
+PO-00187,POL-000768,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,127,GRN-000751,Late acceptance documented; appointment causality must be separately established
+PO-00188,POL-000770,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,169,GRN-000750,Late acceptance documented; appointment causality must be separately established
+PO-00189,POL-000776,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,203,GRN-000759,Late acceptance documented; appointment causality must be separately established
+PO-00189,POL-000777,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,158,GRN-000758,Late acceptance documented; appointment causality must be separately established
+PO-00189,POL-000779,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,210,GRN-000757,Late acceptance documented; appointment causality must be separately established
+PO-00190,POL-000780,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,212,GRN-000768,Late acceptance documented; appointment causality must be separately established
+PO-00190,POL-000781,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,163,GRN-000767,Late acceptance documented; appointment causality must be separately established
+PO-00191,POL-000784,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,168,GRN-000762,Late acceptance documented; appointment causality must be separately established
+PO-00191,POL-000786,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,145,GRN-000766,Late acceptance documented; appointment causality must be separately established
+PO-00192,POL-000789,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,181,GRN-000771,Late acceptance documented; appointment causality must be separately established
+PO-00192,POL-000790,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,177,GRN-000769,Late acceptance documented; appointment causality must be separately established
+PO-00193,POL-000793,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,281,GRN-000770,Late acceptance documented; appointment causality must be separately established
+PO-00193,POL-000794,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,221,GRN-000774,Late acceptance documented; appointment causality must be separately established
+PO-00194,POL-000796,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,200,GRN-000776,Late acceptance documented; appointment causality must be separately established
+PO-00194,POL-000797,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,110,GRN-000777,Late acceptance documented; appointment causality must be separately established
+PO-00195,POL-000798,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,132,GRN-000784,Late acceptance documented; appointment causality must be separately established
+PO-00195,POL-000799,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,135,GRN-000789,Late acceptance documented; appointment causality must be separately established
+PO-00195,POL-000801,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,2,GRN-000780,Late acceptance documented; appointment causality must be separately established
+PO-00196,POL-000802,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,141,GRN-000788,Late acceptance documented; appointment causality must be separately established
+PO-00196,POL-000804,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,191,GRN-000786,Late acceptance documented; appointment causality must be separately established
+PO-00196,POL-000805,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,86,GRN-000778,Late acceptance documented; appointment causality must be separately established
+PO-00196,POL-000806,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,241,GRN-000785,Late acceptance documented; appointment causality must be separately established
+PO-00197,POL-000807,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,195,GRN-000779,Late acceptance documented; appointment causality must be separately established
+PO-00197,POL-000808,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,170,GRN-000783,Late acceptance documented; appointment causality must be separately established
+PO-00197,POL-000809,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,102,GRN-000782,Late acceptance documented; appointment causality must be separately established
+PO-00197,POL-000810,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,115,GRN-000787,Late acceptance documented; appointment causality must be separately established
+PO-00199,POL-000818,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,87,GRN-000791,Late acceptance documented; appointment causality must be separately established
+PO-00199,POL-000819,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,20,GRN-000792,Late acceptance documented; appointment causality must be separately established
+PO-00200,POL-000821,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,170,GRN-000800,Late acceptance documented; appointment causality must be separately established
+PO-00200,POL-000822,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,240,GRN-000805,Late acceptance documented; appointment causality must be separately established
+PO-00200,POL-000823,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,160,GRN-000801,Late acceptance documented; appointment causality must be separately established
+PO-00200,POL-000824,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,281,GRN-000803,Late acceptance documented; appointment causality must be separately established
+PO-00201,POL-000827,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,281,GRN-000798,Late acceptance documented; appointment causality must be separately established
+PO-00202,POL-000830,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,94,GRN-000804,Late acceptance documented; appointment causality must be separately established
+PO-00203,POL-000833,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,164,GRN-000807,Late acceptance documented; appointment causality must be separately established
+PO-00204,POL-000834,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,262,GRN-000821,Late acceptance documented; appointment causality must be separately established
+PO-00204,POL-000835,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,162,GRN-000816,Late acceptance documented; appointment causality must be separately established
+PO-00205,POL-000837,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,275,GRN-000813,Late acceptance documented; appointment causality must be separately established
+PO-00205,POL-000841,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,271,GRN-000809,Late acceptance documented; appointment causality must be separately established
+PO-00205,POL-000842,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,243,GRN-000820,Late acceptance documented; appointment causality must be separately established
+PO-00206,POL-000844,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,218,GRN-000810,Late acceptance documented; appointment causality must be separately established
+PO-00207,POL-000846,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,189,GRN-000808,Late acceptance documented; appointment causality must be separately established
+PO-00208,POL-000849,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,207,GRN-000822,Late acceptance documented; appointment causality must be separately established
+PO-00208,POL-000851,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,229,GRN-000825,Late acceptance documented; appointment causality must be separately established
+PO-00209,POL-000852,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,100,GRN-000838,Late acceptance documented; appointment causality must be separately established
+PO-00209,POL-000853,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,225,GRN-000837,Late acceptance documented; appointment causality must be separately established
+PO-00209,POL-000854,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,246,GRN-000833,Late acceptance documented; appointment causality must be separately established
+PO-00210,POL-000855,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,149,GRN-000826,Late acceptance documented; appointment causality must be separately established
+PO-00210,POL-000856,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,163,GRN-000827,Late acceptance documented; appointment causality must be separately established
+PO-00211,POL-000858,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,291,GRN-000835,Late acceptance documented; appointment causality must be separately established
+PO-00212,POL-000862,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,117,GRN-000839,Late acceptance documented; appointment causality must be separately established
+PO-00214,POL-000868,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,167,GRN-000846,Late acceptance documented; appointment causality must be separately established
+PO-00216,POL-000873,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,270,GRN-000854,Late acceptance documented; appointment causality must be separately established
+PO-00216,POL-000875,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,216,GRN-000853,Late acceptance documented; appointment causality must be separately established
+PO-00217,POL-000879,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,170,GRN-000851,Late acceptance documented; appointment causality must be separately established
+PO-00218,POL-000881,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,150,GRN-000871,Late acceptance documented; appointment causality must be separately established
+PO-00218,POL-000882,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,206,GRN-000865,Late acceptance documented; appointment causality must be separately established
+PO-00218,POL-000883,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,206,GRN-000855,Late acceptance documented; appointment causality must be separately established
+PO-00219,POL-000887,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,199,GRN-000861,Late acceptance documented; appointment causality must be separately established
+PO-00220,POL-000894,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,99,GRN-000875,Late acceptance documented; appointment causality must be separately established
+PO-00220,POL-000895,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,191,GRN-000860,Late acceptance documented; appointment causality must be separately established
+PO-00222,POL-000902,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,1,GRN-000885,Late acceptance documented; appointment causality must be separately established
+PO-00222,POL-000903,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,201,GRN-000883,Late acceptance documented; appointment causality must be separately established
+PO-00222,POL-000904,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,91,GRN-000889,Late acceptance documented; appointment causality must be separately established
+PO-00222,POL-000905,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,270,GRN-000886,Late acceptance documented; appointment causality must be separately established
+PO-00222,POL-000906,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,164,GRN-000888,Late acceptance documented; appointment causality must be separately established
+PO-00223,POL-000912,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,180,GRN-000881,Late acceptance documented; appointment causality must be separately established
+PO-00224,POL-000914,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,124,GRN-000898,Late acceptance documented; appointment causality must be separately established
+PO-00224,POL-000915,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,109,GRN-000893,Late acceptance documented; appointment causality must be separately established
+PO-00224,POL-000916,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,157,GRN-000897,Late acceptance documented; appointment causality must be separately established
+PO-00224,POL-000917,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,235,GRN-000891,Late acceptance documented; appointment causality must be separately established
+PO-00226,POL-000922,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,61,GRN-000896,Late acceptance documented; appointment causality must be separately established
+PO-00226,POL-000923,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,302,GRN-000894,Late acceptance documented; appointment causality must be separately established
+PO-00226,POL-000924,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,166,GRN-000895,Late acceptance documented; appointment causality must be separately established
+PO-00227,POL-000925,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,136,GRN-000902,Late acceptance documented; appointment causality must be separately established
+PO-00227,POL-000926,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,260,GRN-000899,Late acceptance documented; appointment causality must be separately established
+PO-00229,POL-000933,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,292,GRN-000908,Late acceptance documented; appointment causality must be separately established
+PO-00230,POL-000935,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,211,GRN-000910,Late acceptance documented; appointment causality must be separately established
+PO-00230,POL-000938,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,169,GRN-000913,Late acceptance documented; appointment causality must be separately established
+PO-00230,POL-000939,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,134,GRN-000911,Late acceptance documented; appointment causality must be separately established
+PO-00231,POL-000940,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,52,GRN-000914,Late acceptance documented; appointment causality must be separately established
+PO-00231,POL-000942,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,255,GRN-000920,Late acceptance documented; appointment causality must be separately established
+PO-00232,POL-000945,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,228,GRN-000929,Late acceptance documented; appointment causality must be separately established
+PO-00232,POL-000946,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,56,GRN-000930,Late acceptance documented; appointment causality must be separately established
+PO-00234,POL-000952,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,155,GRN-000933,Late acceptance documented; appointment causality must be separately established
+PO-00234,POL-000954,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,248,GRN-000934,Late acceptance documented; appointment causality must be separately established
+PO-00236,POL-000963,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,96,GRN-000935,Late acceptance documented; appointment causality must be separately established
+PO-00237,POL-000964,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,161,GRN-000942,Late acceptance documented; appointment causality must be separately established
+PO-00237,POL-000965,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,79,GRN-000938,Late acceptance documented; appointment causality must be separately established
+PO-00237,POL-000966,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,127,GRN-000940,Late acceptance documented; appointment causality must be separately established
+PO-00238,POL-000968,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,197,GRN-000943,Late acceptance documented; appointment causality must be separately established
+PO-00238,POL-000969,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,214,GRN-000941,Late acceptance documented; appointment causality must be separately established
+PO-00238,POL-000970,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,176,GRN-000939,Late acceptance documented; appointment causality must be separately established
+PO-00239,POL-000971,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,243,GRN-000950,Late acceptance documented; appointment causality must be separately established
+PO-00239,POL-000972,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,206,GRN-000944,Late acceptance documented; appointment causality must be separately established
+PO-00239,POL-000973,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,377,GRN-000951,Late acceptance documented; appointment causality must be separately established
+PO-00239,POL-000975,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,159,GRN-000945,Late acceptance documented; appointment causality must be separately established
+PO-00240,POL-000976,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,181,GRN-000948,Late acceptance documented; appointment causality must be separately established
+PO-00240,POL-000977,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,193,GRN-000952,Late acceptance documented; appointment causality must be separately established
+PO-00240,POL-000980,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,171,GRN-000949,Late acceptance documented; appointment causality must be separately established
+PO-00241,POL-000982,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,188,GRN-000953,Late acceptance documented; appointment causality must be separately established
+PO-00241,POL-000983,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,188,GRN-000954,Late acceptance documented; appointment causality must be separately established
+PO-00242,POL-000984,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,215,GRN-000958,Late acceptance documented; appointment causality must be separately established
+PO-00242,POL-000985,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,66,GRN-000959,Late acceptance documented; appointment causality must be separately established
+PO-00242,POL-000987,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,182,GRN-000957,Late acceptance documented; appointment causality must be separately established
+PO-00244,POL-000991,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,227,GRN-000969,Late acceptance documented; appointment causality must be separately established
+PO-00244,POL-000992,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,268,GRN-000974,Late acceptance documented; appointment causality must be separately established
+PO-00245,POL-000995,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,132,GRN-000965,Late acceptance documented; appointment causality must be separately established
+PO-00245,POL-000996,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,143,GRN-000966,Late acceptance documented; appointment causality must be separately established
+PO-00246,POL-000999,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,227,GRN-000972,Late acceptance documented; appointment causality must be separately established
+PO-00246,POL-001000,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,213,GRN-000975,Late acceptance documented; appointment causality must be separately established
+PO-00246,POL-001002,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,226,GRN-000976,Late acceptance documented; appointment causality must be separately established
+PO-00246,POL-001003,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,300,GRN-000971,Late acceptance documented; appointment causality must be separately established
+PO-00247,POL-001005,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,304,GRN-000977,Late acceptance documented; appointment causality must be separately established
+PO-00247,POL-001006,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,242,GRN-000980,Late acceptance documented; appointment causality must be separately established
+PO-00247,POL-001007,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,102,GRN-000979,Late acceptance documented; appointment causality must be separately established
+PO-00248,POL-001008,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,130,GRN-000993,Late acceptance documented; appointment causality must be separately established
+PO-00248,POL-001009,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,78,GRN-000990,Late acceptance documented; appointment causality must be separately established
+PO-00248,POL-001010,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,218,GRN-000992,Late acceptance documented; appointment causality must be separately established
+PO-00248,POL-001011,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,185,GRN-000986,Late acceptance documented; appointment causality must be separately established
+PO-00249,POL-001017,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,281,GRN-000984,Late acceptance documented; appointment causality must be separately established
+PO-00250,POL-001018,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,90,GRN-000994,Late acceptance documented; appointment causality must be separately established
+PO-00250,POL-001019,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,182,GRN-000996,Late acceptance documented; appointment causality must be separately established
+PO-00250,POL-001020,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,253,GRN-000997,Late acceptance documented; appointment causality must be separately established
+PO-00251,POL-001023,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,181,GRN-000989,Late acceptance documented; appointment causality must be separately established
+PO-00252,POL-001026,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,126,GRN-000998,Late acceptance documented; appointment causality must be separately established
+PO-00252,POL-001027,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,197,GRN-001005,Late acceptance documented; appointment causality must be separately established
+PO-00253,POL-001031,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,171,GRN-001006,Late acceptance documented; appointment causality must be separately established
+PO-00254,POL-001034,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,292,GRN-001013,Late acceptance documented; appointment causality must be separately established
+PO-00254,POL-001035,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,194,GRN-001008,Late acceptance documented; appointment causality must be separately established
+PO-00256,POL-001040,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,288,GRN-001018,Late acceptance documented; appointment causality must be separately established
+PO-00257,POL-001043,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,199,GRN-001019,Late acceptance documented; appointment causality must be separately established
+PO-00259,POL-001050,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,136,GRN-001020,Late acceptance documented; appointment causality must be separately established
+PO-00259,POL-001051,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,274,GRN-001017,Late acceptance documented; appointment causality must be separately established
+PO-00260,POL-001054,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,137,GRN-001032,Late acceptance documented; appointment causality must be separately established
+PO-00260,POL-001056,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,163,GRN-001030,Late acceptance documented; appointment causality must be separately established
+PO-00260,POL-001057,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,269,GRN-001033,Late acceptance documented; appointment causality must be separately established
+PO-00260,POL-001058,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,183,GRN-001031,Late acceptance documented; appointment causality must be separately established
+PO-00261,POL-001061,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,160,GRN-001024,Late acceptance documented; appointment causality must be separately established
+PO-00261,POL-001064,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,327,GRN-001028,Late acceptance documented; appointment causality must be separately established
+PO-00262,POL-001065,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,255,GRN-001044,Late acceptance documented; appointment causality must be separately established
+PO-00262,POL-001066,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,190,GRN-001047,Late acceptance documented; appointment causality must be separately established
+PO-00263,POL-001069,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,312,GRN-001046,Late acceptance documented; appointment causality must be separately established
+PO-00264,POL-001074,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,270,GRN-001056,Late acceptance documented; appointment causality must be separately established
+PO-00264,POL-001075,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,178,GRN-001052,Late acceptance documented; appointment causality must be separately established
+PO-00264,POL-001076,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,98,GRN-001058,Late acceptance documented; appointment causality must be separately established
+PO-00264,POL-001077,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,162,GRN-001050,Late acceptance documented; appointment causality must be separately established
+PO-00266,POL-001083,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,193,GRN-001068,Late acceptance documented; appointment causality must be separately established
+PO-00266,POL-001084,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,199,GRN-001065,Late acceptance documented; appointment causality must be separately established
+PO-00266,POL-001085,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,149,GRN-001072,Late acceptance documented; appointment causality must be separately established
+PO-00267,POL-001088,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,192,GRN-001066,Late acceptance documented; appointment causality must be separately established
+PO-00267,POL-001089,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,137,GRN-001061,Late acceptance documented; appointment causality must be separately established
+PO-00269,POL-001096,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,134,GRN-001074,Late acceptance documented; appointment causality must be separately established
+PO-00269,POL-001097,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,154,GRN-001073,Late acceptance documented; appointment causality must be separately established
+PO-00270,POL-001098,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,290,GRN-001063,Late acceptance documented; appointment causality must be separately established
+PO-00271,POL-001105,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,180,GRN-001081,Late acceptance documented; appointment causality must be separately established
+PO-00271,POL-001106,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,189,GRN-001075,Late acceptance documented; appointment causality must be separately established
+PO-00272,POL-001110,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,231,GRN-001076,Late acceptance documented; appointment causality must be separately established
+PO-00272,POL-001112,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,324,GRN-001078,Late acceptance documented; appointment causality must be separately established
+PO-00273,POL-001113,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,218,GRN-001083,Late acceptance documented; appointment causality must be separately established
+PO-00274,POL-001115,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,186,GRN-001091,Late acceptance documented; appointment causality must be separately established
+PO-00275,POL-001118,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,131,GRN-001086,Late acceptance documented; appointment causality must be separately established
+PO-00275,POL-001120,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,149,GRN-001087,Late acceptance documented; appointment causality must be separately established
+PO-00276,POL-001121,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,135,GRN-001084,Late acceptance documented; appointment causality must be separately established
+PO-00278,POL-001127,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,171,GRN-001097,Late acceptance documented; appointment causality must be separately established
+PO-00278,POL-001128,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,257,GRN-001099,Late acceptance documented; appointment causality must be separately established
+PO-00278,POL-001129,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,179,GRN-001101,Late acceptance documented; appointment causality must be separately established
+PO-00278,POL-001130,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,164,GRN-001098,Late acceptance documented; appointment causality must be separately established
+PO-00278,POL-001131,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,165,GRN-001107,Late acceptance documented; appointment causality must be separately established
+PO-00279,POL-001133,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,115,GRN-001102,Late acceptance documented; appointment causality must be separately established
+PO-00279,POL-001134,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,192,GRN-001103,Late acceptance documented; appointment causality must be separately established
+PO-00279,POL-001135,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,176,GRN-001108,Late acceptance documented; appointment causality must be separately established
+PO-00281,POL-001139,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,313,GRN-001113,Late acceptance documented; appointment causality must be separately established
+PO-00281,POL-001140,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,74,GRN-001119,Late acceptance documented; appointment causality must be separately established
+PO-00282,POL-001145,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,278,GRN-001100,Late acceptance documented; appointment causality must be separately established
+PO-00283,POL-001146,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,140,GRN-001124,Late acceptance documented; appointment causality must be separately established
+PO-00283,POL-001147,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,319,GRN-001125,Late acceptance documented; appointment causality must be separately established
+PO-00283,POL-001149,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,184,GRN-001122,Late acceptance documented; appointment causality must be separately established
+PO-00284,POL-001152,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,277,GRN-001115,Late acceptance documented; appointment causality must be separately established
+PO-00285,POL-001158,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,163,GRN-001123,Late acceptance documented; appointment causality must be separately established
+PO-00286,POL-001161,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,255,GRN-001136,Late acceptance documented; appointment causality must be separately established
+PO-00287,POL-001162,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,195,GRN-001134,Late acceptance documented; appointment causality must be separately established
+PO-00287,POL-001163,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,312,GRN-001129,Late acceptance documented; appointment causality must be separately established
+PO-00288,POL-001166,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,200,GRN-001137,Late acceptance documented; appointment causality must be separately established
+PO-00289,POL-001171,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,223,GRN-001147,Late acceptance documented; appointment causality must be separately established
+PO-00289,POL-001172,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,205,GRN-001149,Late acceptance documented; appointment causality must be separately established
+PO-00289,POL-001173,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,168,GRN-001145,Late acceptance documented; appointment causality must be separately established
+PO-00289,POL-001174,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,181,GRN-001148,Late acceptance documented; appointment causality must be separately established
+PO-00290,POL-001176,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,359,GRN-001141,Late acceptance documented; appointment causality must be separately established
+PO-00291,POL-001181,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,332,GRN-001152,Late acceptance documented; appointment causality must be separately established
+PO-00291,POL-001182,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,224,GRN-001151,Late acceptance documented; appointment causality must be separately established
+PO-00292,POL-001183,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,463,GRN-001157,Late acceptance documented; appointment causality must be separately established
+PO-00292,POL-001185,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,276,GRN-001153,Late acceptance documented; appointment causality must be separately established
+PO-00292,POL-001186,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,276,GRN-001154,Late acceptance documented; appointment causality must be separately established
+PO-00292,POL-001187,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,304,GRN-001155,Late acceptance documented; appointment causality must be separately established
+PO-00292,POL-001188,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,268,GRN-001150,Late acceptance documented; appointment causality must be separately established
+PO-00293,POL-001189,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,321,GRN-001162,Late acceptance documented; appointment causality must be separately established
+PO-00293,POL-001190,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,172,GRN-001161,Late acceptance documented; appointment causality must be separately established
+PO-00293,POL-001191,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,196,GRN-001160,Late acceptance documented; appointment causality must be separately established
+PO-00294,POL-001194,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,414,GRN-001170,Late acceptance documented; appointment causality must be separately established
+PO-00294,POL-001196,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,216,GRN-001169,Late acceptance documented; appointment causality must be separately established
+PO-00295,POL-001201,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,436,GRN-001166,Late acceptance documented; appointment causality must be separately established
+PO-00296,POL-001203,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,174,GRN-001171,Late acceptance documented; appointment causality must be separately established
+PO-00296,POL-001204,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,236,GRN-001179,Late acceptance documented; appointment causality must be separately established
+PO-00296,POL-001205,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,227,GRN-001180,Late acceptance documented; appointment causality must be separately established
+PO-00297,POL-001211,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,255,GRN-001177,Late acceptance documented; appointment causality must be separately established
+PO-00298,POL-001213,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,224,GRN-001174,Late acceptance documented; appointment causality must be separately established
+PO-00298,POL-001214,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,207,GRN-001182,Late acceptance documented; appointment causality must be separately established
+PO-00299,POL-001216,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,224,GRN-001187,Late acceptance documented; appointment causality must be separately established
+PO-00299,POL-001217,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,385,GRN-001184,Late acceptance documented; appointment causality must be separately established
+PO-00300,POL-001223,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,209,GRN-001203,Late acceptance documented; appointment causality must be separately established
+PO-00300,POL-001224,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,277,GRN-001201,Late acceptance documented; appointment causality must be separately established
+PO-00300,POL-001226,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,286,GRN-001204,Late acceptance documented; appointment causality must be separately established
+PO-00301,POL-001233,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,210,GRN-001191,Late acceptance documented; appointment causality must be separately established
+PO-00302,POL-001234,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,292,GRN-001199,Late acceptance documented; appointment causality must be separately established
+PO-00304,POL-001239,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,182,GRN-001223,Late acceptance documented; appointment causality must be separately established
+PO-00304,POL-001241,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,186,GRN-001219,Late acceptance documented; appointment causality must be separately established
+PO-00304,POL-001242,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,410,GRN-001212,Late acceptance documented; appointment causality must be separately established
+PO-00304,POL-001243,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,266,GRN-001215,Late acceptance documented; appointment causality must be separately established
+PO-00307,POL-001250,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,197,GRN-001230,Late acceptance documented; appointment causality must be separately established
+PO-00307,POL-001251,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,229,GRN-001225,Late acceptance documented; appointment causality must be separately established
+PO-00307,POL-001252,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,186,GRN-001232,Late acceptance documented; appointment causality must be separately established
+PO-00308,POL-001255,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,116,GRN-001217,Late acceptance documented; appointment causality must be separately established
+PO-00308,POL-001258,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,189,GRN-001220,Late acceptance documented; appointment causality must be separately established
+PO-00309,POL-001262,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,157,GRN-001237,Late acceptance documented; appointment causality must be separately established
+PO-00309,POL-001263,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,178,GRN-001234,Late acceptance documented; appointment causality must be separately established
+PO-00309,POL-001264,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,261,GRN-001236,Late acceptance documented; appointment causality must be separately established
+PO-00309,POL-001265,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,164,GRN-001238,Late acceptance documented; appointment causality must be separately established
+PO-00310,POL-001266,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,302,GRN-001229,Late acceptance documented; appointment causality must be separately established
+PO-00310,POL-001267,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,63,GRN-001231,Late acceptance documented; appointment causality must be separately established
+PO-00312,POL-001273,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,259,GRN-001235,Late acceptance documented; appointment causality must be separately established
+PO-00312,POL-001274,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,239,GRN-001239,Late acceptance documented; appointment causality must be separately established
+PO-00313,POL-001275,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,304,GRN-001241,Late acceptance documented; appointment causality must be separately established
+PO-00313,POL-001277,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,195,GRN-001243,Late acceptance documented; appointment causality must be separately established
+PO-00314,POL-001279,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,232,GRN-001246,Late acceptance documented; appointment causality must be separately established
+PO-00314,POL-001280,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,85,GRN-001247,Late acceptance documented; appointment causality must be separately established
+PO-00314,POL-001281,Blinkit,ACCEPTANCE_AFTER_PROMISED_DATE,251,GRN-001248,Late acceptance documented; appointment causality must be separately established
+PO-00315,POL-001282,Offline Retail,ACCEPTANCE_AFTER_PROMISED_DATE,251,GRN-001242,Late acceptance documented; appointment causality must be separately established
+PO-00001,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00002,Appointment service exception; do not automatically count as lost accepted units
+PO-00003,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00006,Appointment service exception; do not automatically count as lost accepted units
+PO-00003,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00008,Appointment service exception; do not automatically count as lost accepted units
+PO-00004,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00012,Appointment service exception; do not automatically count as lost accepted units
+PO-00005,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00014,Appointment service exception; do not automatically count as lost accepted units
+PO-00005,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00015,Appointment service exception; do not automatically count as lost accepted units
+PO-00006,,Blinkit,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00018,Appointment service exception; do not automatically count as lost accepted units
+PO-00007,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00019,Appointment service exception; do not automatically count as lost accepted units
+PO-00008,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00023,Appointment service exception; do not automatically count as lost accepted units
+PO-00009,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00025,Appointment service exception; do not automatically count as lost accepted units
+PO-00011,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00030,Appointment service exception; do not automatically count as lost accepted units
+PO-00012,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00032,Appointment service exception; do not automatically count as lost accepted units
+PO-00013,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00034,Appointment service exception; do not automatically count as lost accepted units
+PO-00013,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00035,Appointment service exception; do not automatically count as lost accepted units
+PO-00014,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00039,Appointment service exception; do not automatically count as lost accepted units
+PO-00016,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00042,Appointment service exception; do not automatically count as lost accepted units
+PO-00016,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00043,Appointment service exception; do not automatically count as lost accepted units
+PO-00017,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00045,Appointment service exception; do not automatically count as lost accepted units
+PO-00017,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00046,Appointment service exception; do not automatically count as lost accepted units
+PO-00019,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00051,Appointment service exception; do not automatically count as lost accepted units
+PO-00020,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00053,Appointment service exception; do not automatically count as lost accepted units
+PO-00021,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00057,Appointment service exception; do not automatically count as lost accepted units
+PO-00022,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00059,Appointment service exception; do not automatically count as lost accepted units
+PO-00022,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00060,Appointment service exception; do not automatically count as lost accepted units
+PO-00023,,Blinkit,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00063,Appointment service exception; do not automatically count as lost accepted units
+PO-00024,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00066,Appointment service exception; do not automatically count as lost accepted units
+PO-00026,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00071,Appointment service exception; do not automatically count as lost accepted units
+PO-00028,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00075,Appointment service exception; do not automatically count as lost accepted units
+PO-00029,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00077,Appointment service exception; do not automatically count as lost accepted units
+PO-00029,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00079,Appointment service exception; do not automatically count as lost accepted units
+PO-00031,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00083,Appointment service exception; do not automatically count as lost accepted units
+PO-00032,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00084,Appointment service exception; do not automatically count as lost accepted units
+PO-00032,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00085,Appointment service exception; do not automatically count as lost accepted units
+PO-00033,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00088,Appointment service exception; do not automatically count as lost accepted units
+PO-00034,,Blinkit,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00089,Appointment service exception; do not automatically count as lost accepted units
+PO-00035,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00090,Appointment service exception; do not automatically count as lost accepted units
+PO-00041,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00101,Appointment service exception; do not automatically count as lost accepted units
+PO-00041,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00102,Appointment service exception; do not automatically count as lost accepted units
+PO-00042,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00104,Appointment service exception; do not automatically count as lost accepted units
+PO-00043,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00106,Appointment service exception; do not automatically count as lost accepted units
+PO-00046,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00113,Appointment service exception; do not automatically count as lost accepted units
+PO-00046,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00115,Appointment service exception; do not automatically count as lost accepted units
+PO-00047,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00118,Appointment service exception; do not automatically count as lost accepted units
+PO-00048,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00120,Appointment service exception; do not automatically count as lost accepted units
+PO-00049,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00122,Appointment service exception; do not automatically count as lost accepted units
+PO-00052,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00127,Appointment service exception; do not automatically count as lost accepted units
+PO-00054,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00132,Appointment service exception; do not automatically count as lost accepted units
+PO-00054,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00133,Appointment service exception; do not automatically count as lost accepted units
+PO-00055,,Offline Retail,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00134,Appointment service exception; do not automatically count as lost accepted units
+PO-00056,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00137,Appointment service exception; do not automatically count as lost accepted units
+PO-00059,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00143,Appointment service exception; do not automatically count as lost accepted units
+PO-00061,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00148,Appointment service exception; do not automatically count as lost accepted units
+PO-00064,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00154,Appointment service exception; do not automatically count as lost accepted units
+PO-00065,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00157,Appointment service exception; do not automatically count as lost accepted units
+PO-00066,,Blinkit,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00160,Appointment service exception; do not automatically count as lost accepted units
+PO-00067,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00161,Appointment service exception; do not automatically count as lost accepted units
+PO-00068,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00165,Appointment service exception; do not automatically count as lost accepted units
+PO-00068,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00166,Appointment service exception; do not automatically count as lost accepted units
+PO-00071,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00172,Appointment service exception; do not automatically count as lost accepted units
+PO-00072,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00176,Appointment service exception; do not automatically count as lost accepted units
+PO-00073,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00178,Appointment service exception; do not automatically count as lost accepted units
+PO-00074,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00180,Appointment service exception; do not automatically count as lost accepted units
+PO-00075,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00182,Appointment service exception; do not automatically count as lost accepted units
+PO-00076,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00184,Appointment service exception; do not automatically count as lost accepted units
+PO-00078,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00189,Appointment service exception; do not automatically count as lost accepted units
+PO-00078,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00190,Appointment service exception; do not automatically count as lost accepted units
+PO-00081,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00198,Appointment service exception; do not automatically count as lost accepted units
+PO-00081,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00199,Appointment service exception; do not automatically count as lost accepted units
+PO-00082,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00201,Appointment service exception; do not automatically count as lost accepted units
+PO-00082,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00202,Appointment service exception; do not automatically count as lost accepted units
+PO-00083,,Blinkit,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00205,Appointment service exception; do not automatically count as lost accepted units
+PO-00084,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00208,Appointment service exception; do not automatically count as lost accepted units
+PO-00085,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00210,Appointment service exception; do not automatically count as lost accepted units
+PO-00085,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00211,Appointment service exception; do not automatically count as lost accepted units
+PO-00086,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00213,Appointment service exception; do not automatically count as lost accepted units
+PO-00087,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00215,Appointment service exception; do not automatically count as lost accepted units
+PO-00087,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00216,Appointment service exception; do not automatically count as lost accepted units
+PO-00088,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00219,Appointment service exception; do not automatically count as lost accepted units
+PO-00090,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00224,Appointment service exception; do not automatically count as lost accepted units
+PO-00091,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00225,Appointment service exception; do not automatically count as lost accepted units
+PO-00091,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00226,Appointment service exception; do not automatically count as lost accepted units
+PO-00094,,Blinkit,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00231,Appointment service exception; do not automatically count as lost accepted units
+PO-00094,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00232,Appointment service exception; do not automatically count as lost accepted units
+PO-00094,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00233,Appointment service exception; do not automatically count as lost accepted units
+PO-00099,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00243,Appointment service exception; do not automatically count as lost accepted units
+PO-00100,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00246,Appointment service exception; do not automatically count as lost accepted units
+PO-00100,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00247,Appointment service exception; do not automatically count as lost accepted units
+PO-00101,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00250,Appointment service exception; do not automatically count as lost accepted units
+PO-00103,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00254,Appointment service exception; do not automatically count as lost accepted units
+PO-00103,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00255,Appointment service exception; do not automatically count as lost accepted units
+PO-00104,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00258,Appointment service exception; do not automatically count as lost accepted units
+PO-00105,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00259,Appointment service exception; do not automatically count as lost accepted units
+PO-00105,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00260,Appointment service exception; do not automatically count as lost accepted units
+PO-00107,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00265,Appointment service exception; do not automatically count as lost accepted units
+PO-00107,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00266,Appointment service exception; do not automatically count as lost accepted units
+PO-00108,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00268,Appointment service exception; do not automatically count as lost accepted units
+PO-00108,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00269,Appointment service exception; do not automatically count as lost accepted units
+PO-00110,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00272,Appointment service exception; do not automatically count as lost accepted units
+PO-00110,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00273,Appointment service exception; do not automatically count as lost accepted units
+PO-00111,,Offline Retail,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00276,Appointment service exception; do not automatically count as lost accepted units
+PO-00112,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00277,Appointment service exception; do not automatically count as lost accepted units
+PO-00113,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00279,Appointment service exception; do not automatically count as lost accepted units
+PO-00115,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00285,Appointment service exception; do not automatically count as lost accepted units
+PO-00117,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00290,Appointment service exception; do not automatically count as lost accepted units
+PO-00118,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00292,Appointment service exception; do not automatically count as lost accepted units
+PO-00118,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00293,Appointment service exception; do not automatically count as lost accepted units
+PO-00119,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00295,Appointment service exception; do not automatically count as lost accepted units
+PO-00120,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00296,Appointment service exception; do not automatically count as lost accepted units
+PO-00120,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00297,Appointment service exception; do not automatically count as lost accepted units
+PO-00121,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00299,Appointment service exception; do not automatically count as lost accepted units
+PO-00122,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00301,Appointment service exception; do not automatically count as lost accepted units
+PO-00123,,Offline Retail,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00302,Appointment service exception; do not automatically count as lost accepted units
+PO-00123,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00303,Appointment service exception; do not automatically count as lost accepted units
+PO-00124,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00307,Appointment service exception; do not automatically count as lost accepted units
+PO-00125,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00310,Appointment service exception; do not automatically count as lost accepted units
+PO-00126,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00313,Appointment service exception; do not automatically count as lost accepted units
+PO-00127,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00314,Appointment service exception; do not automatically count as lost accepted units
+PO-00127,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00316,Appointment service exception; do not automatically count as lost accepted units
+PO-00128,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00317,Appointment service exception; do not automatically count as lost accepted units
+PO-00129,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00320,Appointment service exception; do not automatically count as lost accepted units
+PO-00130,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00322,Appointment service exception; do not automatically count as lost accepted units
+PO-00131,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00324,Appointment service exception; do not automatically count as lost accepted units
+PO-00131,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00325,Appointment service exception; do not automatically count as lost accepted units
+PO-00132,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00326,Appointment service exception; do not automatically count as lost accepted units
+PO-00133,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00329,Appointment service exception; do not automatically count as lost accepted units
+PO-00135,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00333,Appointment service exception; do not automatically count as lost accepted units
+PO-00135,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00334,Appointment service exception; do not automatically count as lost accepted units
+PO-00135,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00335,Appointment service exception; do not automatically count as lost accepted units
+PO-00138,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00341,Appointment service exception; do not automatically count as lost accepted units
+PO-00139,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00343,Appointment service exception; do not automatically count as lost accepted units
+PO-00140,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00345,Appointment service exception; do not automatically count as lost accepted units
+PO-00141,,Offline Retail,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00347,Appointment service exception; do not automatically count as lost accepted units
+PO-00142,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00350,Appointment service exception; do not automatically count as lost accepted units
+PO-00142,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00351,Appointment service exception; do not automatically count as lost accepted units
+PO-00142,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00352,Appointment service exception; do not automatically count as lost accepted units
+PO-00146,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00359,Appointment service exception; do not automatically count as lost accepted units
+PO-00148,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00361,Appointment service exception; do not automatically count as lost accepted units
+PO-00151,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00367,Appointment service exception; do not automatically count as lost accepted units
+PO-00151,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00368,Appointment service exception; do not automatically count as lost accepted units
+PO-00154,,Offline Retail,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00373,Appointment service exception; do not automatically count as lost accepted units
+PO-00154,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00374,Appointment service exception; do not automatically count as lost accepted units
+PO-00154,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00375,Appointment service exception; do not automatically count as lost accepted units
+PO-00154,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00376,Appointment service exception; do not automatically count as lost accepted units
+PO-00155,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00379,Appointment service exception; do not automatically count as lost accepted units
+PO-00157,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00384,Appointment service exception; do not automatically count as lost accepted units
+PO-00158,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00385,Appointment service exception; do not automatically count as lost accepted units
+PO-00158,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00387,Appointment service exception; do not automatically count as lost accepted units
+PO-00163,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00397,Appointment service exception; do not automatically count as lost accepted units
+PO-00164,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00399,Appointment service exception; do not automatically count as lost accepted units
+PO-00166,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00404,Appointment service exception; do not automatically count as lost accepted units
+PO-00167,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00407,Appointment service exception; do not automatically count as lost accepted units
+PO-00168,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00409,Appointment service exception; do not automatically count as lost accepted units
+PO-00168,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00410,Appointment service exception; do not automatically count as lost accepted units
+PO-00169,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00413,Appointment service exception; do not automatically count as lost accepted units
+PO-00170,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00415,Appointment service exception; do not automatically count as lost accepted units
+PO-00171,,Offline Retail,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00418,Appointment service exception; do not automatically count as lost accepted units
+PO-00172,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00420,Appointment service exception; do not automatically count as lost accepted units
+PO-00173,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00421,Appointment service exception; do not automatically count as lost accepted units
+PO-00174,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00425,Appointment service exception; do not automatically count as lost accepted units
+PO-00174,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00426,Appointment service exception; do not automatically count as lost accepted units
+PO-00175,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00429,Appointment service exception; do not automatically count as lost accepted units
+PO-00176,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00432,Appointment service exception; do not automatically count as lost accepted units
+PO-00176,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00433,Appointment service exception; do not automatically count as lost accepted units
+PO-00177,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00434,Appointment service exception; do not automatically count as lost accepted units
+PO-00177,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00435,Appointment service exception; do not automatically count as lost accepted units
+PO-00178,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00438,Appointment service exception; do not automatically count as lost accepted units
+PO-00179,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00439,Appointment service exception; do not automatically count as lost accepted units
+PO-00179,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00440,Appointment service exception; do not automatically count as lost accepted units
+PO-00180,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00443,Appointment service exception; do not automatically count as lost accepted units
+PO-00180,,Offline Retail,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00444,Appointment service exception; do not automatically count as lost accepted units
+PO-00181,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00445,Appointment service exception; do not automatically count as lost accepted units
+PO-00182,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00449,Appointment service exception; do not automatically count as lost accepted units
+PO-00183,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00451,Appointment service exception; do not automatically count as lost accepted units
+PO-00186,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00456,Appointment service exception; do not automatically count as lost accepted units
+PO-00186,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00458,Appointment service exception; do not automatically count as lost accepted units
+PO-00187,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00460,Appointment service exception; do not automatically count as lost accepted units
+PO-00189,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00465,Appointment service exception; do not automatically count as lost accepted units
+PO-00189,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00466,Appointment service exception; do not automatically count as lost accepted units
+PO-00191,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00468,Appointment service exception; do not automatically count as lost accepted units
+PO-00192,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00472,Appointment service exception; do not automatically count as lost accepted units
+PO-00192,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00473,Appointment service exception; do not automatically count as lost accepted units
+PO-00194,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00478,Appointment service exception; do not automatically count as lost accepted units
+PO-00195,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00480,Appointment service exception; do not automatically count as lost accepted units
+PO-00196,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00482,Appointment service exception; do not automatically count as lost accepted units
+PO-00197,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00484,Appointment service exception; do not automatically count as lost accepted units
+PO-00199,,Blinkit,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00489,Appointment service exception; do not automatically count as lost accepted units
+PO-00199,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00490,Appointment service exception; do not automatically count as lost accepted units
+PO-00200,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00492,Appointment service exception; do not automatically count as lost accepted units
+PO-00203,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00497,Appointment service exception; do not automatically count as lost accepted units
+PO-00204,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00498,Appointment service exception; do not automatically count as lost accepted units
+PO-00205,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00501,Appointment service exception; do not automatically count as lost accepted units
+PO-00206,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00503,Appointment service exception; do not automatically count as lost accepted units
+PO-00209,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00509,Appointment service exception; do not automatically count as lost accepted units
+PO-00209,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00510,Appointment service exception; do not automatically count as lost accepted units
+PO-00210,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00512,Appointment service exception; do not automatically count as lost accepted units
+PO-00211,,Offline Retail,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00515,Appointment service exception; do not automatically count as lost accepted units
+PO-00212,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00516,Appointment service exception; do not automatically count as lost accepted units
+PO-00214,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00521,Appointment service exception; do not automatically count as lost accepted units
+PO-00216,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00525,Appointment service exception; do not automatically count as lost accepted units
+PO-00217,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00527,Appointment service exception; do not automatically count as lost accepted units
+PO-00218,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00531,Appointment service exception; do not automatically count as lost accepted units
+PO-00219,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00534,Appointment service exception; do not automatically count as lost accepted units
+PO-00220,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00537,Appointment service exception; do not automatically count as lost accepted units
+PO-00221,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00539,Appointment service exception; do not automatically count as lost accepted units
+PO-00222,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00542,Appointment service exception; do not automatically count as lost accepted units
+PO-00224,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00547,Appointment service exception; do not automatically count as lost accepted units
+PO-00224,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00548,Appointment service exception; do not automatically count as lost accepted units
+PO-00226,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00552,Appointment service exception; do not automatically count as lost accepted units
+PO-00227,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00555,Appointment service exception; do not automatically count as lost accepted units
+PO-00229,,Offline Retail,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00560,Appointment service exception; do not automatically count as lost accepted units
+PO-00230,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00563,Appointment service exception; do not automatically count as lost accepted units
+PO-00230,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00564,Appointment service exception; do not automatically count as lost accepted units
+PO-00231,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00567,Appointment service exception; do not automatically count as lost accepted units
+PO-00232,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00569,Appointment service exception; do not automatically count as lost accepted units
+PO-00234,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00574,Appointment service exception; do not automatically count as lost accepted units
+PO-00234,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00575,Appointment service exception; do not automatically count as lost accepted units
+PO-00236,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00580,Appointment service exception; do not automatically count as lost accepted units
+PO-00237,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00582,Appointment service exception; do not automatically count as lost accepted units
+PO-00237,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00583,Appointment service exception; do not automatically count as lost accepted units
+PO-00238,,Offline Retail,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00586,Appointment service exception; do not automatically count as lost accepted units
+PO-00239,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00587,Appointment service exception; do not automatically count as lost accepted units
+PO-00240,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00590,Appointment service exception; do not automatically count as lost accepted units
+PO-00241,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00593,Appointment service exception; do not automatically count as lost accepted units
+PO-00244,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00598,Appointment service exception; do not automatically count as lost accepted units
+PO-00244,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00599,Appointment service exception; do not automatically count as lost accepted units
+PO-00245,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00602,Appointment service exception; do not automatically count as lost accepted units
+PO-00246,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00605,Appointment service exception; do not automatically count as lost accepted units
+PO-00247,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00607,Appointment service exception; do not automatically count as lost accepted units
+PO-00248,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00609,Appointment service exception; do not automatically count as lost accepted units
+PO-00248,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00610,Appointment service exception; do not automatically count as lost accepted units
+PO-00250,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00616,Appointment service exception; do not automatically count as lost accepted units
+PO-00252,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00619,Appointment service exception; do not automatically count as lost accepted units
+PO-00253,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00622,Appointment service exception; do not automatically count as lost accepted units
+PO-00254,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00624,Appointment service exception; do not automatically count as lost accepted units
+PO-00256,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00628,Appointment service exception; do not automatically count as lost accepted units
+PO-00258,,Offline Retail,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00631,Appointment service exception; do not automatically count as lost accepted units
+PO-00259,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00634,Appointment service exception; do not automatically count as lost accepted units
+PO-00260,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00636,Appointment service exception; do not automatically count as lost accepted units
+PO-00260,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00637,Appointment service exception; do not automatically count as lost accepted units
+PO-00262,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00641,Appointment service exception; do not automatically count as lost accepted units
+PO-00264,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00645,Appointment service exception; do not automatically count as lost accepted units
+PO-00264,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00646,Appointment service exception; do not automatically count as lost accepted units
+PO-00266,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00651,Appointment service exception; do not automatically count as lost accepted units
+PO-00266,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00652,Appointment service exception; do not automatically count as lost accepted units
+PO-00267,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00653,Appointment service exception; do not automatically count as lost accepted units
+PO-00269,,Blinkit,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00657,Appointment service exception; do not automatically count as lost accepted units
+PO-00269,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00658,Appointment service exception; do not automatically count as lost accepted units
+PO-00271,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00662,Appointment service exception; do not automatically count as lost accepted units
+PO-00271,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00663,Appointment service exception; do not automatically count as lost accepted units
+PO-00272,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00666,Appointment service exception; do not automatically count as lost accepted units
+PO-00273,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00668,Appointment service exception; do not automatically count as lost accepted units
+PO-00274,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00669,Appointment service exception; do not automatically count as lost accepted units
+PO-00274,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00670,Appointment service exception; do not automatically count as lost accepted units
+PO-00278,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00677,Appointment service exception; do not automatically count as lost accepted units
+PO-00278,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00678,Appointment service exception; do not automatically count as lost accepted units
+PO-00279,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00680,Appointment service exception; do not automatically count as lost accepted units
+PO-00279,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00681,Appointment service exception; do not automatically count as lost accepted units
+PO-00281,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00684,Appointment service exception; do not automatically count as lost accepted units
+PO-00283,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00688,Appointment service exception; do not automatically count as lost accepted units
+PO-00289,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00700,Appointment service exception; do not automatically count as lost accepted units
+PO-00289,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00701,Appointment service exception; do not automatically count as lost accepted units
+PO-00290,,Offline Retail,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00702,Appointment service exception; do not automatically count as lost accepted units
+PO-00291,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00705,Appointment service exception; do not automatically count as lost accepted units
+PO-00292,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00708,Appointment service exception; do not automatically count as lost accepted units
+PO-00293,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00710,Appointment service exception; do not automatically count as lost accepted units
+PO-00293,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00711,Appointment service exception; do not automatically count as lost accepted units
+PO-00294,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00713,Appointment service exception; do not automatically count as lost accepted units
+PO-00295,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00716,Appointment service exception; do not automatically count as lost accepted units
+PO-00296,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00718,Appointment service exception; do not automatically count as lost accepted units
+PO-00296,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00719,Appointment service exception; do not automatically count as lost accepted units
+PO-00297,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00722,Appointment service exception; do not automatically count as lost accepted units
+PO-00298,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00724,Appointment service exception; do not automatically count as lost accepted units
+PO-00299,,Offline Retail,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00727,Appointment service exception; do not automatically count as lost accepted units
+PO-00300,,Blinkit,APPOINTMENT_NO_ADVANCE_BOOKING_ACCEPTED,,APT-00728,Appointment service exception; do not automatically count as lost accepted units
+PO-00300,,Blinkit,APPOINTMENT_SLOT_RESCHEDULED,,APT-00729,Appointment service exception; do not automatically count as lost accepted units
+PO-00302,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00734,Appointment service exception; do not automatically count as lost accepted units
+PO-00304,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00737,Appointment service exception; do not automatically count as lost accepted units
+PO-00306,,Offline Retail,APPOINTMENT_SLOT_RESCHEDULED,,APT-00740,Appointment service exception; do not automatically count as lost accepted units
+PO-00307,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00745,Appointment service exception; do not automatically count as lost accepted units
+PO-00307,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00746,Appointment service exception; do not automatically count as lost accepted units
+PO-00309,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00752,Appointment service exception; do not automatically count as lost accepted units
+PO-00312,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00757,Appointment service exception; do not automatically count as lost accepted units
+PO-00314,,Blinkit,APPOINTMENT_ARRIVED_LATE_OR_OUTSIDE_SLOT,,APT-00761,Appointment service exception; do not automatically count as lost accepted units

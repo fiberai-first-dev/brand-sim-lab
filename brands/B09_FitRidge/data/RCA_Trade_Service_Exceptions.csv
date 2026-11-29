@@ -1,0 +1,19 @@
+po_id,channel,exception_type,affects_accepted_qty,month
+B09-PO-0001,big-box retail,late_vs_promise,N,2026-04-01
+B09-PO-0002,big-box retail,late_vs_promise,N,2026-04-01
+B09-PO-0003,big-box retail,late_vs_promise,N,2026-04-01
+B09-PO-0004,big-box retail,appointment_miss,N,2026-05-01
+B09-PO-0005,big-box retail,late_vs_promise,N,2026-05-01
+B09-PO-0006,big-box retail,late_vs_promise,N,2026-05-01
+B09-PO-0007,big-box retail,appointment_miss,N,2026-06-01
+B09-PO-0008,big-box retail,appointment_miss,N,2026-06-01
+B09-PO-0009,big-box retail,late_vs_promise,N,2026-06-01
+B09-PO-0010,big-box retail,appointment_miss,N,2026-07-01
+B09-PO-0011,big-box retail,late_vs_promise,N,2026-07-01
+B09-PO-0012,big-box retail,late_vs_promise,N,2026-07-01
+B09-PO-0013,big-box retail,late_vs_promise,N,2026-08-01
+B09-PO-0014,big-box retail,appointment_miss,N,2026-08-01
+B09-PO-0015,big-box retail,late_vs_promise,N,2026-08-01
+B09-PO-0016,big-box retail,appointment_miss,N,2026-09-01
+B09-PO-0017,big-box retail,late_vs_promise,N,2026-09-01
+B09-PO-0018,big-box retail,late_vs_promise,N,2026-09-01

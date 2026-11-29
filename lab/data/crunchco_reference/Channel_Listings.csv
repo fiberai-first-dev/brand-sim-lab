@@ -1,0 +1,109 @@
+channel,sellable_sku,external_listing_id,start_date,end_date,is_active,selling_uom
+Shopify,MAK-01-S1,SHO-MAK-01-S1,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,MAK-01-S1,AMA-MAK-01-S1,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,MAK-01-S1,FLI-MAK-01-S1,2026-04-01,2026-09-30,True,sellable_pack
+Blinkit,MAK-01-S1,BLI-MAK-01-S1,2026-04-01,2026-09-30,True,individual_unit
+Offline Retail,MAK-01-S1,OFF-MAK-01-S1,2026-04-01,2026-09-30,True,individual_unit
+Shopify,MAK-01-P4,SHO-MAK-01-P4,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,MAK-01-P4,AMA-MAK-01-P4,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,MAK-01-P10,SHO-MAK-01-P10,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,MAK-01-P10,FLI-MAK-01-P10,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,MAK-02-S1,SHO-MAK-02-S1,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,MAK-02-S1,AMA-MAK-02-S1,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,MAK-02-S1,FLI-MAK-02-S1,2026-04-01,2026-09-30,True,sellable_pack
+Blinkit,MAK-02-S1,BLI-MAK-02-S1,2026-04-01,2026-09-30,True,individual_unit
+Offline Retail,MAK-02-S1,OFF-MAK-02-S1,2026-04-01,2026-09-30,True,individual_unit
+Shopify,MAK-02-P4,SHO-MAK-02-P4,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,MAK-02-P4,AMA-MAK-02-P4,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,MAK-02-P10,SHO-MAK-02-P10,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,MAK-02-P10,FLI-MAK-02-P10,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,MAK-03-S1,SHO-MAK-03-S1,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,MAK-03-S1,AMA-MAK-03-S1,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,MAK-03-S1,FLI-MAK-03-S1,2026-04-01,2026-09-30,True,sellable_pack
+Blinkit,MAK-03-S1,BLI-MAK-03-S1,2026-04-01,2026-09-30,True,individual_unit
+Offline Retail,MAK-03-S1,OFF-MAK-03-S1,2026-04-01,2026-09-30,True,individual_unit
+Shopify,MAK-03-P4,SHO-MAK-03-P4,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,MAK-03-P4,AMA-MAK-03-P4,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,MAK-03-P10,SHO-MAK-03-P10,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,MAK-03-P10,FLI-MAK-03-P10,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,CHP-01-S1,SHO-CHP-01-S1,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,CHP-01-S1,AMA-CHP-01-S1,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,CHP-01-S1,FLI-CHP-01-S1,2026-04-01,2026-09-30,True,sellable_pack
+Blinkit,CHP-01-S1,BLI-CHP-01-S1,2026-04-01,2026-09-30,True,individual_unit
+Offline Retail,CHP-01-S1,OFF-CHP-01-S1,2026-04-01,2026-09-30,True,individual_unit
+Shopify,CHP-01-P4,SHO-CHP-01-P4,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,CHP-01-P4,AMA-CHP-01-P4,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,CHP-01-P10,SHO-CHP-01-P10,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,CHP-01-P10,FLI-CHP-01-P10,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,CHP-02-S1,SHO-CHP-02-S1,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,CHP-02-S1,AMA-CHP-02-S1,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,CHP-02-S1,FLI-CHP-02-S1,2026-04-01,2026-09-30,True,sellable_pack
+Blinkit,CHP-02-S1,BLI-CHP-02-S1,2026-04-01,2026-09-30,True,individual_unit
+Offline Retail,CHP-02-S1,OFF-CHP-02-S1,2026-04-01,2026-09-30,True,individual_unit
+Shopify,CHP-02-P4,SHO-CHP-02-P4,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,CHP-02-P4,AMA-CHP-02-P4,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,CHP-02-P10,SHO-CHP-02-P10,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,CHP-02-P10,FLI-CHP-02-P10,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,CHP-03-S1,SHO-CHP-03-S1,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,CHP-03-S1,AMA-CHP-03-S1,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,CHP-03-S1,FLI-CHP-03-S1,2026-04-01,2026-09-30,True,sellable_pack
+Blinkit,CHP-03-S1,BLI-CHP-03-S1,2026-04-01,2026-09-30,True,individual_unit
+Offline Retail,CHP-03-S1,OFF-CHP-03-S1,2026-04-01,2026-09-30,True,individual_unit
+Shopify,CHP-03-P4,SHO-CHP-03-P4,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,CHP-03-P4,AMA-CHP-03-P4,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,CHP-03-P10,SHO-CHP-03-P10,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,CHP-03-P10,FLI-CHP-03-P10,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,BAR-01-S1,SHO-BAR-01-S1,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,BAR-01-S1,AMA-BAR-01-S1,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,BAR-01-S1,FLI-BAR-01-S1,2026-04-01,2026-09-30,True,sellable_pack
+Blinkit,BAR-01-S1,BLI-BAR-01-S1,2026-04-01,2026-09-30,True,individual_unit
+Offline Retail,BAR-01-S1,OFF-BAR-01-S1,2026-04-01,2026-09-30,True,individual_unit
+Shopify,BAR-01-P4,SHO-BAR-01-P4,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,BAR-01-P4,AMA-BAR-01-P4,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,BAR-01-P10,SHO-BAR-01-P10,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,BAR-01-P10,FLI-BAR-01-P10,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,BAR-02-S1,SHO-BAR-02-S1,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,BAR-02-S1,AMA-BAR-02-S1,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,BAR-02-S1,FLI-BAR-02-S1,2026-04-01,2026-09-30,True,sellable_pack
+Blinkit,BAR-02-S1,BLI-BAR-02-S1,2026-04-01,2026-09-30,True,individual_unit
+Offline Retail,BAR-02-S1,OFF-BAR-02-S1,2026-04-01,2026-09-30,True,individual_unit
+Shopify,BAR-02-P4,SHO-BAR-02-P4,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,BAR-02-P4,AMA-BAR-02-P4,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,BAR-02-P10,SHO-BAR-02-P10,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,BAR-02-P10,FLI-BAR-02-P10,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,BAR-03-S1,SHO-BAR-03-S1,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,BAR-03-S1,AMA-BAR-03-S1,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,BAR-03-S1,FLI-BAR-03-S1,2026-04-01,2026-09-30,True,sellable_pack
+Blinkit,BAR-03-S1,BLI-BAR-03-S1,2026-04-01,2026-09-30,True,individual_unit
+Offline Retail,BAR-03-S1,OFF-BAR-03-S1,2026-04-01,2026-09-30,True,individual_unit
+Shopify,BAR-03-P4,SHO-BAR-03-P4,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,BAR-03-P4,AMA-BAR-03-P4,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,BAR-03-P10,SHO-BAR-03-P10,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,BAR-03-P10,FLI-BAR-03-P10,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,TRL-01-S1,SHO-TRL-01-S1,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,TRL-01-S1,AMA-TRL-01-S1,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,TRL-01-S1,FLI-TRL-01-S1,2026-04-01,2026-09-30,True,sellable_pack
+Blinkit,TRL-01-S1,BLI-TRL-01-S1,2026-04-01,2026-09-30,True,individual_unit
+Offline Retail,TRL-01-S1,OFF-TRL-01-S1,2026-04-01,2026-09-30,True,individual_unit
+Shopify,TRL-01-P4,SHO-TRL-01-P4,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,TRL-01-P4,AMA-TRL-01-P4,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,TRL-01-P10,SHO-TRL-01-P10,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,TRL-01-P10,FLI-TRL-01-P10,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,TRL-02-S1,SHO-TRL-02-S1,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,TRL-02-S1,AMA-TRL-02-S1,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,TRL-02-S1,FLI-TRL-02-S1,2026-04-01,2026-09-30,True,sellable_pack
+Blinkit,TRL-02-S1,BLI-TRL-02-S1,2026-04-01,2026-09-30,True,individual_unit
+Offline Retail,TRL-02-S1,OFF-TRL-02-S1,2026-04-01,2026-09-30,True,individual_unit
+Shopify,TRL-02-P4,SHO-TRL-02-P4,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,TRL-02-P4,AMA-TRL-02-P4,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,TRL-02-P10,SHO-TRL-02-P10,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,TRL-02-P10,FLI-TRL-02-P10,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,TRL-03-S1,SHO-TRL-03-S1,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,TRL-03-S1,AMA-TRL-03-S1,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,TRL-03-S1,FLI-TRL-03-S1,2026-04-01,2026-09-30,True,sellable_pack
+Blinkit,TRL-03-S1,BLI-TRL-03-S1,2026-04-01,2026-09-30,True,individual_unit
+Offline Retail,TRL-03-S1,OFF-TRL-03-S1,2026-04-01,2026-09-30,True,individual_unit
+Shopify,TRL-03-P4,SHO-TRL-03-P4,2026-04-01,2026-09-30,True,sellable_pack
+Amazon,TRL-03-P4,AMA-TRL-03-P4,2026-04-01,2026-09-30,True,sellable_pack
+Shopify,TRL-03-P10,SHO-TRL-03-P10,2026-04-01,2026-09-30,True,sellable_pack
+Flipkart,TRL-03-P10,FLI-TRL-03-P10,2026-04-01,2026-09-30,True,sellable_pack

@@ -1,0 +1,205 @@
+{
+  "brand_id": "B12",
+  "brand_name": "CircuitBloom",
+  "region": "USA",
+  "country": "United States",
+  "industry": "Consumer electronics",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "commercial_validation",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Amazon",
+    "Best Buy"
+  ],
+  "arr_band_label": "$0.5–3M ARR",
+  "data_path": "brands/B12_CircuitBloom/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": false,
+    "final_score": 3,
+    "final_ui_score": 3,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "commercial_validation",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 2,
+        "what_works": [
+          "Separation of accepted fill rate vs on-time (diagnostic clarity)",
+          "Recommendation card structure (owner, urgency, impact, measurement)",
+          "Highlighting data gaps on cards and non-causal outcomes banner (transparent)",
+          "Tab order is logical and Monthly KPIs landing tab"
+        ],
+        "gaps": [
+          "Recommendation cards with low confidence (0.3) and 'unknown' causes are not actionable — need clearer cause signals or triage guidance",
+          "No channel filter — users can’t focus recommendations by Shopify/Amazon/etc.",
+          "No confidence filter — can’t suppress low-confidence suggestions during review",
+          "No SKU search — slows investigator workflow when units_at_risk are shown",
+          "Cards are visually verbose (no compact/priority breakdown) and lack exported CSV capability for cross-team handoff",
+          "No expandable rationale or clearer 'lift' estimate presentation to make impact/effort tradeoffs obvious"
+        ],
+        "must_have_next": [
+          "Add channel filter on Causes and Recommendations tabs (Shopify/Amazon)",
+          "Add confidence-level filter or thresholding for Recommendations (ability to hide <X confidence)",
+          "Add SKU search (global or per-tab) for quick lookup of flagged SKUs",
+          "Provide compact card view with priority/impact breakdown (impact range, units_at_risk, urgency) and expandable rationale for reviewers",
+          "Enable export of current Recommendations view to CSV (including data gaps and measurement fields)",
+          "Improve card wording for low-confidence findings: surface suggested data fields to collect and a clear next-step checklist (diagnose vs action) rather than only 'unknown'"
+        ],
+        "sentiment_summary": "Neutral-positive. Reviewer sees real potential in the diagnosis and card format but will not pilot yet. Primary blockers are low-confidence/unknown findings and missing UI filters/search/export that prevent efficient triage and handoff.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "101efd3f4b8f8de7f0f4"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "commercial_validation",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 3,
+        "what_works": [
+          "Clear separation of accepted fill rate vs on-time unit fill in diagnosis",
+          "Lean Action Engine scope is appropriate for a read-only POC (M1–M5)",
+          "Added channel and confidence filters and SKU search (addresses key workflow needs)",
+          "Compact tables, priority breakdown, expandable rationale, and CSV export improve investigation and handoff"
+        ],
+        "gaps": [
+          "Recommendation cards frequently show low-confidence (0.3) 'unknown' causes that are not actionable or triaged",
+          "Cards are still visually verbose — priority/impact not rapidly scannable (need clearer, compact 'lift' and effort metrics)",
+          "No UI affordance to suppress or de-prioritize low-confidence recommendations in the Recommendations tab (only Causes tab got filters)",
+          "No triage bucket or workflow hint for 'insufficient evidence' recommendations (where to route them, how to escalate or collect missing fields)",
+          "Owner assignment UX is minimal (needs_review badge present, but no quick assign or owner context to close the loop)",
+          "Profile JSON remains uncollapsed, adding cognitive load on the Profile tab"
+        ],
+        "must_have_next": [
+          "Add a confidence filter and channel filter directly on the Recommendations tab (not just Causes) so reviewers can hide low-confidence cards during triage",
+          "Introduce a compact, at-a-glance impact summary on each card: single-line 'expected lift range' + estimated effort band (low/med/high) and a one-click CSV/clipboard row export",
+          "Provide explicit triage action for 'insufficient evidence' cards: a collapsible checklist of missing fields with one-click 'request data' (linkable export) and a way to move the card into an 'evidence required' queue",
+          "Enable quick owner assignment from the card (dropdown to set person) and a clearer 'needs_review' state transition so teams can claim/work items",
+          "De-duplicate and reduce verbose rationale by surfacing the top 1–2 evidence lines with a 'read more' expand (keep default compact)",
+          "Collapse Profile JSON on load to reduce noise"
+        ],
+        "sentiment_summary": "Brand likes the diagnostic focus and several UI improvements (filters, SKU search, compact tables, export), but low-confidence 'unknown' recommendations and verbose cards undermine actionability. Would consider piloting after UI clarifications and triage/workflow tweaks.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control"
+        ],
+        "recommendation_ids": [
+          "101efd3f4b8f8de7f0f4"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "US DTC operator — metrics-first, blunt, time-boxed pilots",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 1,
+    "family": "master-data validation"
+  },
+  "ui_config_path": "brands/B12_CircuitBloom/ui_config.json"
+}

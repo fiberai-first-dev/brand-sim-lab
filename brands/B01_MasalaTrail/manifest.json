@@ -1,0 +1,216 @@
+{
+  "brand_id": "B01",
+  "brand_name": "MasalaTrail",
+  "region": "India",
+  "country": "India",
+  "industry": "Snacking",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "consumer_order_rca",
+    "expiry_replenishment",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Blinkit",
+    "Zepto"
+  ],
+  "arr_band_label": "₹2–10 Cr ARR",
+  "data_path": "brands/B01_MasalaTrail/data",
+  "discovery_features": [
+    "Automated reorder alerts",
+    "Expiry-aware replenishment",
+    "Supplier lead-time monitoring"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 4,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "expiry_replenishment",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 4,
+        "ui_score": 2,
+        "what_works": [
+          "Diagnosis separates accepted fill rate from on-time unit fill (clear KPI distinction).",
+          "Recommendation cards are explanation-rich (why-we-believe, confidence, evidence).",
+          "Interventions are concrete and human-executable (check-first checklist, who-can-act).",
+          "Highlighting of data gaps and non-causal outcomes banner are useful transparency features."
+        ],
+        "gaps": [
+          "Navigation: Recommendations tab is too deep in the tab order — users want actions up-front.",
+          "Filtering / search: No SKU search or channel/confidence filters makes it hard to focus on specific SKUs/channels.",
+          "Recommendation duplication: Multiple cards for the same SKU (B01-SKU-150) feel redundant and cause confusion.",
+          "Compactness & readability: Large tables and lack of compact tables or expandable rationale increase scrolling and cognitive load.",
+          "Export & tracking: No export (CSV) for recommendations impedes record-keeping and follow-up.",
+          "Card clarity: Priority component breakdown on cards and expandable rationale are missing (harder to triage at-a-glance).",
+          "Owner assignment UX: 'Needs_review' badge present, but no quick way to assign or acknowledge within the UI (expectation mismatch with owner workflow)."
+        ],
+        "must_have_next": [
+          "Reorder tab order so 'Recommendations' appears earlier (e.g., immediately after Monthly KPIs) to surface actions first.",
+          "Add SKU search and a channel filter on Causes/Recommendations screens (allow narrowing to specific SKUs and Blinkit/Zepto/etc.).",
+          "Introduce a compact table toggle / denser row layout to reduce scrolling in PO-line and Causes tables.",
+          "Add an export-to-CSV button on the Recommendations tab to enable offline tracking/audits.",
+          "Dedupe/regroup recommendations by SKU+channel: collapse multiple cards about the same SKU into a single summarised card with distinct root causes listed.",
+          "Enable expandable rationale on cards and a small priority-component breakdown so users can triage faster without leaving the card.",
+          "Add a clear 'assign' affordance or next-step link (even if it only opens guidance) so 'needs_review' owners can take explicit ownership in the UI."
+        ],
+        "sentiment_summary": "Brand sees tangible value in the diagnosis and actionable recommendations but flags important UI shortcomings (navigation, SKU search, compactness, export, and duplicated cards). They are open to piloting after these presentation fixes; not ready to adopt this exact build yet.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "e3ade141495d0f3b14b2",
+          "de928ec1a4213ff97605",
+          "2cadb4fb183781692ab9"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "expiry_replenishment",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 4,
+        "ui_score": 4,
+        "what_works": [
+          "Diagnosis separates accepted fill rate from on-time unit fill (useful operational signal).",
+          "Recommendation cards are explanation-rich (cause, evidence, confidence, concrete intervention, checks).",
+          "Priority component breakdown and expandable rationale on cards help triage.",
+          "New filters (channel, confidence) and SKU search improve focus on evidence streams.",
+          "Compact tables reduce scrolling; export recommendations CSV and outcomes non-causal banner are helpful for record-keeping and clarity."
+        ],
+        "gaps": [
+          "Recommendation duplication for the same SKU (e.g., two cards for B01-SKU-150) creates noise and confusion for ops.",
+          "Owner assignment/workflow mismatch — 'needs_review' badge exists but no quick in-UI assign/acknowledge or lightweight ownership state to act on.",
+          "Landing/tab order still not action-first enough for fast ops — Recommendations should be immediately front-and-center.",
+          "Unclear operational handoff: cards recommend checks but users need clearer, fast guidance on what can be executed immediately (given no ERP writebacks) and which steps require external systems.",
+          "Outcome measurement is baseline-only and non-causal banner is good, but follow-up status/next-check reminders are not visible in the UI (hard to track follow-up from the export/log)."
+        ],
+        "must_have_next": [
+          "Make Recommendations the clear landing view (top-left) and surface only high-priority cards by default to reduce cognitive load.",
+          "De-duplicate and/or group cards by SKU+channel (collapse duplicate causes into a single actionable card with multiple cause bullets and combined impact).",
+          "Add a lightweight in-UI owner assignment/acknowledge control (local append-only assignment + 'acknowledged' flag) and include that field in the exported CSV. This preserves read-only backend constraints while enabling workflow.",
+          "Add a visible 'Actionability guide' panel on each card: one-line statement about what can be done immediately in-app vs. what needs ERP/3P action and suggested next steps (e.g., 'Check inventory_by_location → if free stock available, start redistribution; if not, raise PO in ERP').",
+          "Expose follow-up status columns in Recommendations and include 'useful/not_useful' feedback prominently (and in export) so teams can track which plays worked across pilot."
+        ],
+        "sentiment_summary": "Positive but cautious — brand would pilot this iteration provided UI flow and card clarity are tightened. Diagnosis and card content are solid; main barriers are duplicate cards, owner-assignment/acknowledgement UX, and clearer, at-a-glance actionability guidance given the read-only constraint.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "e3ade141495d0f3b14b2",
+          "de928ec1a4213ff97605",
+          "2cadb4fb183781692ab9"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Indian growth-stage D2C / FMCG operator — pragmatic, price-sensitive, WhatsApp-speed decisions",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "stock availability"
+  },
+  "ui_config_path": "brands/B01_MasalaTrail/ui_config.json"
+}

@@ -1,0 +1,386 @@
+{
+  "brand_id": "B10",
+  "brand_name": "HomeSprig",
+  "config": {
+    "brand_id": "B10",
+    "brand_name": "HomeSprig",
+    "currency": "USD",
+    "timezone": "unknown",
+    "channels": [
+      "Shopify",
+      "Amazon",
+      "big-box_retail"
+    ],
+    "roles": {
+      "operations_lead": {
+        "label": "Operations Lead",
+        "person": null,
+        "status": "proposed"
+      },
+      "procurement_lead": {
+        "label": "Ops / Procurement (combined)",
+        "person": null,
+        "status": "proposed"
+      },
+      "warehouse_lead": {
+        "label": "Ops / Warehouse (combined)",
+        "person": null,
+        "status": "proposed"
+      },
+      "logistics_lead": {
+        "label": "Logistics Lead",
+        "person": null,
+        "status": "proposed"
+      },
+      "systems_lead": {
+        "label": "Systems / Catalogue Lead",
+        "person": null,
+        "status": "proposed"
+      }
+    },
+    "default_owner_role": "operations_lead",
+    "constraints": [
+      "read_only_erp_wms",
+      "primary_pain:supplier lead-time variability",
+      "constraint:bulky inventory"
+    ],
+    "family": "supplier delays"
+  },
+  "family": "supplier delays",
+  "extension": "Lean Owner & Action Recommendation Engine",
+  "capabilities": [
+    "M1_ownership",
+    "M2_playbooks",
+    "M3_priority",
+    "M4_optional_log",
+    "M5_outcomes"
+  ],
+  "exclusions": [
+    "no_tickets",
+    "no_writeback",
+    "no_escalation_timers"
+  ],
+  "recommendations": [
+    {
+      "recommendation_id": "933f1e861c2e68878a56",
+      "brand_id": "B10",
+      "flag_id": "B10-C-2",
+      "config_version": "lean_action_engine_v1",
+      "channel": "big-box_retail",
+      "sku": "B10-SKU-072",
+      "cause": {
+        "code": "receiving_damage_or_rejection",
+        "confidence": 0.85,
+        "observed": true
+      },
+      "owner": {
+        "role": "Ops / Procurement (combined)",
+        "role_key": "procurement_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "receiving_damage_or_rejection",
+        "action_type": "diagnose"
+      },
+      "action": {
+        "playbook_id": "SUPPLIER_ETA_RECHECK",
+        "instruction": "Confirm revised supplier ETA for B10-SKU-072 / PO B10-PO-0001 on big-box_retail. Assess approved contingency stock only if ETA slip exceeds brand lead-time buffer. Do not auto-expedite; escalate for human approval.",
+        "prerequisites": [
+          "supplier_PO_status",
+          "receipt_history"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "diagnose"
+      },
+      "priority": {
+        "score": 82,
+        "band": "high",
+        "rationale": [
+          "severity",
+          "urgency",
+          "expected_benefit"
+        ],
+        "components": {
+          "severity": 100.0,
+          "urgency": 90.0,
+          "expected_benefit": 86.39999999999999,
+          "evidence_quality": 49.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 72,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "USD",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B10-PO-0001",
+        "B10-PO-0001-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "5fe64e5eaedc",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "big-box_retail",
+          "accepted_fill_pct": 85.23,
+          "on_time_unit_fill_pct": 68.75,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "933f1e861c2e68878a56"
+      }
+    },
+    {
+      "recommendation_id": "7a52ac50e89c964d2e9d",
+      "brand_id": "B10",
+      "flag_id": "B10-C-0",
+      "config_version": "lean_action_engine_v1",
+      "channel": "big-box_retail",
+      "sku": "B10-SKU-072",
+      "cause": {
+        "code": "insufficient_warehouse_stock",
+        "confidence": 0.7,
+        "observed": true
+      },
+      "owner": {
+        "role": "Operations Lead",
+        "role_key": "operations_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "insufficient_warehouse_stock",
+        "action_type": "mitigate"
+      },
+      "action": {
+        "playbook_id": "STOCK_COVER_RECHECK",
+        "instruction": "Review stock-cover shortfall for B10-SKU-072 on big-box_retail: ordered 600.0, fulfilled 528.0 (gap 72). Confirm free vs committed stock and whether a feasible reorder or redistribution review is warranted.",
+        "prerequisites": [
+          "inventory_by_location",
+          "committed_stock",
+          "replenishment_lead_time"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "mitigate"
+      },
+      "priority": {
+        "score": 79,
+        "band": "high",
+        "rationale": [
+          "severity",
+          "urgency",
+          "expected_benefit"
+        ],
+        "components": {
+          "severity": 100.0,
+          "urgency": 90.0,
+          "expected_benefit": 86.39999999999999,
+          "evidence_quality": 29.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 72,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "USD",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B10-PO-0001",
+        "B10-PO-0001-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "d376b805259b",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "big-box_retail",
+          "accepted_fill_pct": 85.23,
+          "on_time_unit_fill_pct": 68.75,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "7a52ac50e89c964d2e9d"
+      }
+    },
+    {
+      "recommendation_id": "417ee1673c7dd7ba3960",
+      "brand_id": "B10",
+      "flag_id": "B10-C-1",
+      "config_version": "lean_action_engine_v1",
+      "channel": "big-box_retail",
+      "sku": "B10-SKU-072",
+      "cause": {
+        "code": "warehouse_picking_failure",
+        "confidence": 0.7,
+        "observed": true
+      },
+      "owner": {
+        "role": "Ops / Procurement (combined)",
+        "role_key": "procurement_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "warehouse_picking_failure",
+        "action_type": "diagnose"
+      },
+      "action": {
+        "playbook_id": "SUPPLIER_ETA_RECHECK",
+        "instruction": "Confirm revised supplier ETA for B10-SKU-072 / PO B10-PO-0001 on big-box_retail. Assess approved contingency stock only if ETA slip exceeds brand lead-time buffer. Do not auto-expedite; escalate for human approval.",
+        "prerequisites": [
+          "supplier_PO_status",
+          "receipt_history"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "diagnose"
+      },
+      "priority": {
+        "score": 79,
+        "band": "high",
+        "rationale": [
+          "severity",
+          "urgency",
+          "expected_benefit"
+        ],
+        "components": {
+          "severity": 100.0,
+          "urgency": 90.0,
+          "expected_benefit": 86.39999999999999,
+          "evidence_quality": 29.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 72,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "USD",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B10-PO-0001",
+        "B10-PO-0001-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "3433c6e5505d",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "big-box_retail",
+          "accepted_fill_pct": 85.23,
+          "on_time_unit_fill_pct": 68.75,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "417ee1673c7dd7ba3960"
+      }
+    }
+  ],
+  "requirement_trace": [
+    {
+      "requirement_id": "REQ-B01",
+      "source_phase": "B",
+      "requirement": "Supplier lead-time monitoring",
+      "mapped_module": "SUPPLIER_ETA_RECHECK",
+      "status": "demonstrated"
+    },
+    {
+      "requirement_id": "REQ-SCOPE",
+      "source_phase": "C",
+      "requirement": "Realtime ERP writeback / automatic PO execution / causal ROI",
+      "mapped_module": "out_of_scope_poc",
+      "status": "not_implemented"
+    }
+  ],
+  "card_count": 3
+}

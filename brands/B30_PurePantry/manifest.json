@@ -1,0 +1,214 @@
+{
+  "brand_id": "B30",
+  "brand_name": "PurePantry",
+  "region": "Asia-Pacific",
+  "country": "Malaysia",
+  "industry": "Health foods",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "consumer_order_rca",
+    "variant_allocation",
+    "expiry_replenishment",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "grocery",
+    "marketplaces"
+  ],
+  "arr_band_label": "$0.4–2M ARR equiv.",
+  "data_path": "brands/B30_PurePantry/data",
+  "discovery_features": [
+    "Expiry-aware replenishment",
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 4,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "variant_allocation",
+          "expiry_replenishment",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 4,
+        "ui_score": 3,
+        "what_works": [
+          "Root-cause diagnosis is clear and actionable (receiving damage, insufficient stock, picking failures).",
+          "Recommendation cards provide concrete interventions, confidence, evidence, and impact-at-risk estimates.",
+          "Urgency/priority and ‘needs_review’ owner badge help surface where humans must act.",
+          "Outcome measurement and data-gap visibility are present (baseline_only + highlighted gaps)."
+        ],
+        "gaps": [
+          "No channel filter — hard to focus recommendations per channel.",
+          "No confidence filter to triage high-vs-low confidence cards quickly.",
+          "No SKU search — difficult to find or validate recommendations for a specific SKU.",
+          "Tables are not compact — large tables make scanning and comparisons slow.",
+          "No export (CSV/PDF) for recommendations — limits reporting and handoff.",
+          "Recommendation cards lack priority component breakdown and expandable rationale for deeper inspection."
+        ],
+        "must_have_next": [
+          "Add channel filter on Causes and Recommendations tabs (default: All).",
+          "Add confidence filter (e.g., >=0.8) to let users surface higher-confidence recommendations first.",
+          "Add SKU search box/global filter to jump to a SKU and highlight related cards/tables.",
+          "Enable compact table density option (toggle) to improve scanability on Monthly KPIs, PO lines, and Causes views.",
+          "Add recommendations export (CSV) from the Recommendations tab including key fields (card id, cause, evidence, impact_at_risk, confidence, owner, data_gaps).",
+          "Make recommendation cards expandable to show full rationale/evidence and priority component breakdown (collapsed by default)."
+        ],
+        "sentiment_summary": "Brand finds the diagnosis and recommendations valuable and practical, but the current Streamlit UI needs modest presentation improvements (filters, SKU search, compact tables, export, expandable card detail) before they would run a pilot. The response is positive but conditional on those UI changes.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "bd32bdbfbded029153f6",
+          "b61afc6672ac3baeb858",
+          "cd55c7575d4c7768638d"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "variant_allocation",
+          "expiry_replenishment",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 4,
+        "ui_score": 4,
+        "what_works": [
+          "Diagnosis separates accepted fill vs on-time unit fill (helps root-cause clarity).",
+          "Lean Action Engine cards are explanation-rich with evidence, confidence, and explicit 'check first' items — actionable for Operations Lead.",
+          "UI improvements: channel & confidence filters, SKU search, compact tables, expandable rationale, and CSV export materially improve triage and handoff.",
+          "Outcome measurement and non-causal banner set appropriate expectations for observational follow-up."
+        ],
+        "gaps": [
+          "Recommendation cards feel repetitive across related causes — needs clearer differentiation or grouping to avoid duplicated work.",
+          "No quick-access/high-priority view or visual emphasis for the top 1–3 highest-impact recommendations (users asked for more prominent Recommendations tab).",
+          "Owner assignment is minimal (needs_review badge present but no assignment queue or inbox), which may slow handoff in practice (though this is in-scope limitation of the POC).",
+          "Some important data gaps (available_stock_units, lead_time_days, unit_price) are flagged but there is no inline link or quick filter to the relevant inventory/PO views to resolve them quickly.",
+          "Profile JSON remains uncollapsed which can make the Profile tab noisy; tab order could surface Recommendations earlier."
+        ],
+        "must_have_next": [
+          "Promote Recommendations tab in the primary tab order (move it earlier or add a top-level 'High priority' quick-access panel).",
+          "Add visual prominence (badge/strip) for top 1–3 recommendations and a filter to show only high-priority / high-confidence cards.",
+          "Group or de-duplicate closely related recommendations (e.g., allocation vs picking vs stock shortfall for same SKU) or surface them as a single clustered playbook to reduce perceived repetition. UI-only grouping is acceptable for this iteration.",
+          "Add a contextual link from each recommendation card to the inventory/PO lines/expiry snapshots referenced in 'check first' so users can jump to evidence and resolve data gaps faster.",
+          "Collapse Profile JSON or make it toggle-collapsed by default to reduce noise on that tab."
+        ],
+        "sentiment_summary": "Positive — the brand is willing to pilot this iteration. They value the diagnostic clarity and UI improvements but want stronger prioritization, less repetition on cards, and easier navigation to evidence and high-priority items before full adoption.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control"
+        ],
+        "recommendation_ids": [
+          "bd32bdbfbded029153f6",
+          "b61afc6672ac3baeb858",
+          "cd55c7575d4c7768638d"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Malaysian omnichannel — multicultural pragmatism, grocery + marketplaces",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "allocation"
+  },
+  "ui_config_path": "brands/B30_PurePantry/ui_config.json"
+}

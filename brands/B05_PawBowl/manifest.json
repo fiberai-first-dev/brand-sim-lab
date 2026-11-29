@@ -1,0 +1,113 @@
+{
+  "brand_id": "B05",
+  "brand_name": "PawBowl",
+  "region": "India",
+  "country": "India",
+  "industry": "Pet care",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "commercial_validation",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Amazon",
+    "retail"
+  ],
+  "arr_band_label": "₹2–10 Cr ARR",
+  "data_path": "brands/B05_PawBowl/data",
+  "discovery_features": [
+    "Automated reorder alerts",
+    "Supplier lead-time monitoring"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 3,
+    "iterations": 1,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "commercial_validation",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 3,
+        "ui_score": 3,
+        "what_works": [
+          "Separates accepted fill rate from on-time unit fill (clear diagnostic distinction).",
+          "Lean Action Engine structure (M1–M5) provides clear ownership, playbooks, prioritized recommendation cards and outcome measurement.",
+          "Recommendation cards surface data gaps and show impact-at-risk and urgency, which help triage.",
+          "Outcome non-causal banner and owner needs_review badge add appropriate caveats and signaling."
+        ],
+        "gaps": [
+          "Very low-confidence recommendations (confidence=0.3) with 'unknown' cause leave teams unsure how to act.",
+          "Causes tab lacks channel and confidence filters, making triage noisy and slow.",
+          "Recommendation cards lack expandable rationale and clear priority component breakdown — hard to justify actions to stakeholders.",
+          "No SKU search or compact tables makes investigating specific SKUs/lines inefficient.",
+          "No export for recommendations (CSV) — follow-up and sharing require manual re-entry.",
+          "Tab order buries Recommendations too deep; workflow to go from KPIs → recommended actions is inefficient."
+        ],
+        "must_have_next": [
+          "Add channel filter and confidence filter to Causes tab (allow quick narrowing to Website / WhatsApp / Amazon etc. and confidence bands).",
+          "Reorder tabs to Monthly KPIs → Recommendations → Trade PO RCA → Causes → PO lines/Waterfall → Outcomes → Profile → Manifest.",
+          "Enable expandable rationale on recommendation cards and add a compact priority component breakdown (impact, urgency, confidence) visible on the card.",
+          "Add SKU search (global) and compact table view toggle for PO lines/Causes to speed SKU-level investigations.",
+          "Add export recommendations CSV (including card id, cause, evidence, data_gaps, impact_at_risk, owner, timestamp) to enable offline follow-up and sharing.",
+          "Surface recommended missing data fields prominently on the card (as actionable checklist) so ops know exactly what to collect first."
+        ],
+        "sentiment_summary": "Generally positive and willing to pilot: the diagnosis framing and read-only Lean Action Engine are useful starting points, but low-confidence cards and missing UX controls (filters, SKU search, expandable rationale, export, tab order) significantly hamper usability. With the UI adjustments listed above, the demo would be practical to pilot for 90 days.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "35cdbb56224038736c80"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Indian growth-stage D2C / FMCG operator — pragmatic, price-sensitive, WhatsApp-speed decisions",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 1,
+    "family": "master-data validation"
+  },
+  "ui_config_path": "brands/B05_PawBowl/ui_config.json"
+}

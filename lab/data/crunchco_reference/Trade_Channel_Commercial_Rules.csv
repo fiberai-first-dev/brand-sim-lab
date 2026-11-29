@@ -1,0 +1,49 @@
+rule_id,channel,base_sku,effective_from,effective_to,brand_vendor_code,buyer_vendor_code,buyer_sku_code,gtin,uom,case_pack_qty,agreed_unit_price_inr,price_tolerance_pct,appointment_required,minimum_residual_shelf_life_days,notes
+RULE-BLI-MAK-01-S1-V1,Blinkit,MAK-01-S1,2026-04-01,2026-07-31,CC-IN-001,BLI-CC-022,BLI-MAK-01-S1,8901100447321,EA,12,102.6,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-MAK-01-S1-V2,Blinkit,MAK-01-S1,2026-08-01,2026-12-31,CC-IN-001,BLI-CC-022,BLI-MAK-01-S1,8901100447321,EA,12,106.19,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-MAK-02-S1-V1,Blinkit,MAK-02-S1,2026-04-01,2026-07-31,CC-IN-001,BLI-CC-022,BLI-MAK-02-S1,8901100447678,EA,12,102.6,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-MAK-02-S1-V2,Blinkit,MAK-02-S1,2026-08-01,2026-12-31,CC-IN-001,BLI-CC-022,BLI-MAK-02-S1,8901100447678,EA,12,106.19,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-MAK-03-S1-V1,Blinkit,MAK-03-S1,2026-04-01,2026-07-31,CC-IN-001,BLI-CC-022,BLI-MAK-03-S1,8901100448035,EA,12,102.6,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-MAK-03-S1-V2,Blinkit,MAK-03-S1,2026-08-01,2026-12-31,CC-IN-001,BLI-CC-022,BLI-MAK-03-S1,8901100448035,EA,12,106.19,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-CHP-01-S1-V1,Blinkit,CHP-01-S1,2026-04-01,2026-07-31,CC-IN-001,BLI-CC-022,BLI-CHP-01-S1,8901100448035,EA,12,42.75,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-CHP-01-S1-V2,Blinkit,CHP-01-S1,2026-08-01,2026-12-31,CC-IN-001,BLI-CC-022,BLI-CHP-01-S1,8901100448035,EA,12,44.25,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-CHP-02-S1-V1,Blinkit,CHP-02-S1,2026-04-01,2026-07-31,CC-IN-001,BLI-CC-022,BLI-CHP-02-S1,8901100448392,EA,12,42.75,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-CHP-02-S1-V2,Blinkit,CHP-02-S1,2026-08-01,2026-12-31,CC-IN-001,BLI-CC-022,BLI-CHP-02-S1,8901100448392,EA,12,44.25,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-CHP-03-S1-V1,Blinkit,CHP-03-S1,2026-04-01,2026-07-31,CC-IN-001,BLI-CC-022,BLI-CHP-03-S1,8901100448749,EA,12,42.75,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-CHP-03-S1-V2,Blinkit,CHP-03-S1,2026-08-01,2026-12-31,CC-IN-001,BLI-CC-022,BLI-CHP-03-S1,8901100448749,EA,12,44.25,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-BAR-01-S1-V1,Blinkit,BAR-01-S1,2026-04-01,2026-07-31,CC-IN-001,BLI-CC-022,BLI-BAR-01-S1,8901100445893,EA,12,62.7,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-BAR-01-S1-V2,Blinkit,BAR-01-S1,2026-08-01,2026-12-31,CC-IN-001,BLI-CC-022,BLI-BAR-01-S1,8901100445893,EA,12,64.89,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-BAR-02-S1-V1,Blinkit,BAR-02-S1,2026-04-01,2026-07-31,CC-IN-001,BLI-CC-022,BLI-BAR-02-S1,8901100446250,EA,12,62.7,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-BAR-02-S1-V2,Blinkit,BAR-02-S1,2026-08-01,2026-12-31,CC-IN-001,BLI-CC-022,BLI-BAR-02-S1,8901100446250,EA,12,64.89,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-BAR-03-S1-V1,Blinkit,BAR-03-S1,2026-04-01,2026-07-31,CC-IN-001,BLI-CC-022,BLI-BAR-03-S1,8901100446607,EA,12,62.7,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-BAR-03-S1-V2,Blinkit,BAR-03-S1,2026-08-01,2026-12-31,CC-IN-001,BLI-CC-022,BLI-BAR-03-S1,8901100446607,EA,12,64.89,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-TRL-01-S1-V1,Blinkit,TRL-01-S1,2026-04-01,2026-07-31,CC-IN-001,BLI-CC-022,BLI-TRL-01-S1,8901100456246,EA,12,82.65,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-TRL-01-S1-V2,Blinkit,TRL-01-S1,2026-08-01,2026-12-31,CC-IN-001,BLI-CC-022,BLI-TRL-01-S1,8901100456246,EA,12,85.54,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-TRL-02-S1-V1,Blinkit,TRL-02-S1,2026-04-01,2026-07-31,CC-IN-001,BLI-CC-022,BLI-TRL-02-S1,8901100456603,EA,12,82.65,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-TRL-02-S1-V2,Blinkit,TRL-02-S1,2026-08-01,2026-12-31,CC-IN-001,BLI-CC-022,BLI-TRL-02-S1,8901100456603,EA,12,85.54,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-TRL-03-S1-V1,Blinkit,TRL-03-S1,2026-04-01,2026-07-31,CC-IN-001,BLI-CC-022,BLI-TRL-03-S1,8901100456960,EA,12,82.65,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-BLI-TRL-03-S1-V2,Blinkit,TRL-03-S1,2026-08-01,2026-12-31,CC-IN-001,BLI-CC-022,BLI-TRL-03-S1,8901100456960,EA,12,85.54,1.0,Y,35,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-MAK-01-S1-V1,Offline Retail,MAK-01-S1,2026-04-01,2026-07-31,CC-IN-001,RTL-CC-071,RTL-MAK-01-S1,8901100672588,EA,24,88.2,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-MAK-01-S1-V2,Offline Retail,MAK-01-S1,2026-08-01,2026-12-31,CC-IN-001,RTL-CC-071,RTL-MAK-01-S1,8901100672588,EA,24,91.29,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-MAK-02-S1-V1,Offline Retail,MAK-02-S1,2026-04-01,2026-07-31,CC-IN-001,RTL-CC-071,RTL-MAK-02-S1,8901100672945,EA,24,88.2,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-MAK-02-S1-V2,Offline Retail,MAK-02-S1,2026-08-01,2026-12-31,CC-IN-001,RTL-CC-071,RTL-MAK-02-S1,8901100672945,EA,24,91.29,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-MAK-03-S1-V1,Offline Retail,MAK-03-S1,2026-04-01,2026-07-31,CC-IN-001,RTL-CC-071,RTL-MAK-03-S1,8901100673302,EA,24,88.2,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-MAK-03-S1-V2,Offline Retail,MAK-03-S1,2026-08-01,2026-12-31,CC-IN-001,RTL-CC-071,RTL-MAK-03-S1,8901100673302,EA,24,91.29,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-CHP-01-S1-V1,Offline Retail,CHP-01-S1,2026-04-01,2026-07-31,CC-IN-001,RTL-CC-071,RTL-CHP-01-S1,8901100673302,EA,24,36.75,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-CHP-01-S1-V2,Offline Retail,CHP-01-S1,2026-08-01,2026-12-31,CC-IN-001,RTL-CC-071,RTL-CHP-01-S1,8901100673302,EA,24,38.04,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-CHP-02-S1-V1,Offline Retail,CHP-02-S1,2026-04-01,2026-07-31,CC-IN-001,RTL-CC-071,RTL-CHP-02-S1,8901100673659,EA,24,36.75,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-CHP-02-S1-V2,Offline Retail,CHP-02-S1,2026-08-01,2026-12-31,CC-IN-001,RTL-CC-071,RTL-CHP-02-S1,8901100673659,EA,24,38.04,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-CHP-03-S1-V1,Offline Retail,CHP-03-S1,2026-04-01,2026-07-31,CC-IN-001,RTL-CC-071,RTL-CHP-03-S1,8901100674016,EA,24,36.75,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-CHP-03-S1-V2,Offline Retail,CHP-03-S1,2026-08-01,2026-12-31,CC-IN-001,RTL-CC-071,RTL-CHP-03-S1,8901100674016,EA,24,38.04,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-BAR-01-S1-V1,Offline Retail,BAR-01-S1,2026-04-01,2026-07-31,CC-IN-001,RTL-CC-071,RTL-BAR-01-S1,8901100671160,EA,24,53.9,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-BAR-01-S1-V2,Offline Retail,BAR-01-S1,2026-08-01,2026-12-31,CC-IN-001,RTL-CC-071,RTL-BAR-01-S1,8901100671160,EA,24,55.79,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-BAR-02-S1-V1,Offline Retail,BAR-02-S1,2026-04-01,2026-07-31,CC-IN-001,RTL-CC-071,RTL-BAR-02-S1,8901100671517,EA,24,53.9,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-BAR-02-S1-V2,Offline Retail,BAR-02-S1,2026-08-01,2026-12-31,CC-IN-001,RTL-CC-071,RTL-BAR-02-S1,8901100671517,EA,24,55.79,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-BAR-03-S1-V1,Offline Retail,BAR-03-S1,2026-04-01,2026-07-31,CC-IN-001,RTL-CC-071,RTL-BAR-03-S1,8901100671874,EA,24,53.9,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-BAR-03-S1-V2,Offline Retail,BAR-03-S1,2026-08-01,2026-12-31,CC-IN-001,RTL-CC-071,RTL-BAR-03-S1,8901100671874,EA,24,55.79,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-TRL-01-S1-V1,Offline Retail,TRL-01-S1,2026-04-01,2026-07-31,CC-IN-001,RTL-CC-071,RTL-TRL-01-S1,8901100681513,EA,24,71.05,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-TRL-01-S1-V2,Offline Retail,TRL-01-S1,2026-08-01,2026-12-31,CC-IN-001,RTL-CC-071,RTL-TRL-01-S1,8901100681513,EA,24,73.54,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-TRL-02-S1-V1,Offline Retail,TRL-02-S1,2026-04-01,2026-07-31,CC-IN-001,RTL-CC-071,RTL-TRL-02-S1,8901100681870,EA,24,71.05,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-TRL-02-S1-V2,Offline Retail,TRL-02-S1,2026-08-01,2026-12-31,CC-IN-001,RTL-CC-071,RTL-TRL-02-S1,8901100681870,EA,24,73.54,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-TRL-03-S1-V1,Offline Retail,TRL-03-S1,2026-04-01,2026-07-31,CC-IN-001,RTL-CC-071,RTL-TRL-03-S1,8901100682227,EA,24,71.05,1.0,Y,40,Illustrative trade agreement; not a real buyer contract
+RULE-OFF-TRL-03-S1-V2,Offline Retail,TRL-03-S1,2026-08-01,2026-12-31,CC-IN-001,RTL-CC-071,RTL-TRL-03-S1,8901100682227,EA,24,73.54,1.0,Y,40,Illustrative trade agreement; not a real buyer contract

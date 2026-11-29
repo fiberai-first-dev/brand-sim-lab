@@ -1,0 +1,71 @@
+{
+  "brand_id": "B04",
+  "brand_name": "NourishNest",
+  "fictional": true,
+  "region": "India",
+  "country": "India",
+  "currency": "INR",
+  "industry": "Supplements",
+  "customer_maturity": "growth",
+  "arr_local": 58400000.0,
+  "arr_band_label": "₹2–10 Cr ARR",
+  "channels": [
+    "Shopify",
+    "Amazon",
+    "Nykaa",
+    "Blinkit/Zepto (quick-commerce)"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Shopify",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 86.0,
+      "usual_accepted_fill_pct": 92.0,
+      "usual_on_time_unit_fill_pct": 82.0,
+      "notes": "Owned website channel. Overall company-level metrics reported (dispatch ~85%, accepted ~90%, OTIF ~80%) used to set per-channel defaults; Shopify slightly above average."
+    },
+    {
+      "channel": "Amazon",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 84.0,
+      "usual_accepted_fill_pct": 89.0,
+      "usual_on_time_unit_fill_pct": 78.0,
+      "notes": "Marketplace channel. Per-channel defaults set slightly below owned D2C based on typical marketplace complexity."
+    },
+    {
+      "channel": "Nykaa",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 83.0,
+      "usual_accepted_fill_pct": 88.0,
+      "usual_on_time_unit_fill_pct": 77.0,
+      "notes": "Marketplace (Nykaa) included from interview. Percentages are plausible growth-stage defaults consistent with overall reported performance."
+    },
+    {
+      "channel": "Blinkit/Zepto",
+      "channel_type": "quick_commerce_po",
+      "usual_dispatch_fill_pct": 70.0,
+      "usual_accepted_fill_pct": 75.0,
+      "usual_on_time_unit_fill_pct": 60.0,
+      "notes": "Quick-commerce has <2-hr SLA and bypasses standard pick flows; lower fills and OTIF assumed due to tighter SLAs and pressure on inventory."
+    }
+  ],
+  "sku_count": 20,
+  "warehouse_count": 2,
+  "observation_months": 6,
+  "lead_time_days": 7,
+  "replenishment_cycle_days": 14,
+  "demand_volatility": 0.44,
+  "primary_pain": "batch availability and traceability (batch/expiry management)",
+  "seeded_problem_family": "appointments",
+  "constraint": "Cannot accept major disruption to current Zoho ERP / WMS integrations; solution must integrate with existing middleware/APIs.",
+  "hidden_tradeoff": "Cannot accept major disruption to current ERP/WMS integrations.",
+  "exception_types_claimed": [
+    "batch_unavailability/quality_hold",
+    "stockout_sku",
+    "wms_erp_sync_failure",
+    "appointment_miss",
+    "late_acceptance"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

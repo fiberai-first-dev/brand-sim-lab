@@ -1,0 +1,17 @@
+brand_id: B07
+brand_name: SnackHarbor
+region: USA
+country: United States
+industry: "Snacking"
+tier: C
+score: 93.0
+arr_band_label: "$0.5–3M ARR"
+data_path: brands/B07_SnackHarbor/data
+enabled_modules:
+  - core_fillrate
+  - expiry_replenishment
+  - otif_service
+channels:
+  - "Shopify"
+  - "Walmart"
+  - "Amazon"

@@ -1,0 +1,16 @@
+brand_id: B27
+brand_name: SouthernPaw
+region: Asia-Pacific
+country: Australia
+industry: "Pet care"
+tier: C
+score: 84.9
+arr_band_label: "$0.4–2M ARR equiv."
+data_path: brands/B27_SouthernPaw/data
+enabled_modules:
+  - core_fillrate
+  - trade_po_rca
+  - picking_exceptions
+channels:
+  - "Shopify"
+  - "retail"

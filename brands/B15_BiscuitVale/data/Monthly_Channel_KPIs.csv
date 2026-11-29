@@ -1,0 +1,13 @@
+brand_id,channel,channel_type,month,requested_units,dispatched_units,accepted_units,on_time_accepted_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B15,Shopify,owned_d2c,2026-04-01,4130,3510,3510,3510,84.99,84.99,84.99
+B15,Shopify,owned_d2c,2026-05-01,3823,3249,3249,3249,84.99,84.99,84.99
+B15,Shopify,owned_d2c,2026-06-01,4007,3405,3405,3405,84.98,84.98,84.98
+B15,Shopify,owned_d2c,2026-07-01,4237,3169,3169,3018,74.79,74.79,71.23
+B15,Shopify,owned_d2c,2026-08-01,4182,3305,3305,3305,79.03,79.03,79.03
+B15,Shopify,owned_d2c,2026-09-01,4028,3423,3423,3423,84.98,84.98,84.98
+B15,grocery retail,retail_po,2026-04-01,4427,3762,3762,3154,84.98,84.98,71.24
+B15,grocery retail,retail_po,2026-05-01,3785,3217,3217,2696,84.99,84.99,71.23
+B15,grocery retail,retail_po,2026-06-01,3779,3212,3212,2692,85.0,85.0,71.24
+B15,grocery retail,retail_po,2026-07-01,3812,2851,2851,2144,74.79,74.79,56.24
+B15,grocery retail,retail_po,2026-08-01,3833,3029,3029,2731,79.02,79.02,71.25
+B15,grocery retail,retail_po,2026-09-01,4351,3698,3698,3100,84.99,84.99,71.25

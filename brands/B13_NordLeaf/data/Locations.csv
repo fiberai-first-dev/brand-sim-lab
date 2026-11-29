@@ -1,0 +1,5 @@
+location_id,location_type,country,region
+B13-WH-1,warehouse,Germany,Europe
+B13-WH-2,warehouse,Germany,Europe
+B13-WH-3,warehouse,Germany,Europe
+B13-MFG-1,contract_manufacturer,Germany,Europe

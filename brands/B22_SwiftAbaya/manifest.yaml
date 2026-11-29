@@ -1,0 +1,17 @@
+brand_id: B22
+brand_name: SwiftAbaya
+region: Middle East
+country: Saudi Arabia
+industry: "Fashion"
+tier: B
+score: 98
+arr_band_label: "$0.4–2M ARR"
+data_path: brands/B22_SwiftAbaya/data
+enabled_modules:
+  - core_fillrate
+  - trade_po_rca
+  - consumer_order_rca
+  - otif_service
+channels:
+  - "Shopify"
+  - "marketplaces"

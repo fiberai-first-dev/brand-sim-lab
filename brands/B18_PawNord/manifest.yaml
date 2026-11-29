@@ -1,0 +1,18 @@
+brand_id: B18
+brand_name: PawNord
+region: Europe
+country: Sweden
+industry: "Pet care"
+tier: C
+score: 81.1
+arr_band_label: "€0.4–2.5M ARR"
+data_path: brands/B18_PawNord/data
+enabled_modules:
+  - core_fillrate
+  - trade_po_rca
+  - appointments
+  - otif_service
+channels:
+  - "Shopify"
+  - "marketplaces"
+  - "pet shops"

@@ -1,0 +1,210 @@
+{
+  "brand_id": "B18",
+  "brand_name": "PawNord",
+  "region": "Europe",
+  "country": "Sweden",
+  "industry": "Pet care",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "appointments",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "marketplaces",
+    "pet shops"
+  ],
+  "arr_band_label": "€0.4–2.5M ARR",
+  "data_path": "brands/B18_PawNord/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 4,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "appointments",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 4,
+        "ui_score": 2,
+        "what_works": [
+          "Clear separation of accepted fill rate vs on-time fill — diagnosis fidelity",
+          "Recommendation cards map causes → concrete interventions with checks and responsible role",
+          "Confidence and evidence provenance shown on cards (helps trust)",
+          "Outcome measurement and non-causal banner correctly set expectations",
+          "Data-gap highlighting on cards makes follow-up actionable"
+        ],
+        "gaps": [
+          "Missing SKU search — hard to surface recommendations for a specific SKU quickly",
+          "No channel or causes confidence filters — noisy causes list for multi-channel brands",
+          "Tab order puts Monthly KPIs first; diagnosis → recommendations flow would be more logical (Recommendation tab late)",
+          "Recommendation cards lack compact priority breakdown and expandable rationale for quick triage",
+          "No export (CSV) for recommendations or a way to snapshot/share findings outside UI",
+          "Causes page lacks channel filter and compact table mode for scannability"
+        ],
+        "must_have_next": [
+          "Add SKU search box (global, top-right) that filters Causes, PO-lines, and Recommendations",
+          "Enable causes channel filter and a confidence-score slider/filter on Causes and Recommendations",
+          "Reorder tabs to: Trade PO RCA (diagnosis) → Causes → Recommendations → Monthly KPIs → Outcomes → Profile → Manifest",
+          "Add compact table view option for Causes and PO-lines (toggle) and compact mode for recommendation cards",
+          "Add a visible priority breakdown on each recommendation card (priority band, score, units_at_risk, impact range) and make rationale expandable/collapsible",
+          "Add one-click export of currently filtered Recommendations to CSV (include card fields, evidence refs, data gaps, owner)"
+        ],
+        "sentiment_summary": "Brand likes the diagnostic rigor and the mapping from causes to actionable recommendations, but finds the Streamlit UI currently limits usability for operational triage. With focused UI fixes (SKU search, filters, tab order, compact views, priority breakdown, CSV export), they'd be open to piloting.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "c690ff200191096ca235",
+          "c5191aa07fef0d5070c8",
+          "aeb1db4a2996296df184"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "appointments",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 4,
+        "ui_score": 4,
+        "what_works": [
+          "Diagnosis correctly separates accepted fill rate vs on-time unit fill and surfaces actionable root causes.",
+          "Recommendation cards are explanation-rich with clear interventions, actor roles, checks, and measured impact-at-risk.",
+          "Lean Action Engine features (ownership mapping, playbooks, prioritized cards, feedback log, observational outcomes) are coherent and useful for human-execution workflows.",
+          "Streamlit UI improvements: channel & confidence filters, SKU search, compact tables, priority breakdown and expandable rationale on cards, and CSV export — all materially improve triage and shareability."
+        ],
+        "gaps": [
+          "Tab order / navigation flow: still needs clearer progression from diagnosis → recommendations → outcomes (brand requested clearer navigation flow).",
+          "Recommendation card density: cards remain a bit verbose; need more compact summary line(s) for quicker triage.",
+          "Export/share: CSV export exists but unclear whether exports include context (filters applied, timestamp, data gaps) or a permalink/snapshot for cross-team alignment.",
+          "Owner assignment UX: 'needs_review' badge is visible but there is no lightweight assignment or inbox view to track who picked up a card — hard to coordinate across teams.",
+          "Outcome visibility: outcomes tab exists but measurement is baseline_only for most cards; need clearer UI cue for which cards have follow-up data vs baseline-only."
+        ],
+        "must_have_next": [
+          "Adjust tab order/navigation so flow follows: Causes/Diagnosis → Recommendations (landing) → Outcomes, with a clear breadcrumb or 'Jump to diagnosis' link from each recommendation card.",
+          "Add ultra‑compact card view toggle (showing 1‑line summary: cause, SKU, channel, impact_at_risk, priority band) to speed triage.",
+          "Ensure exported CSV includes applied filters, export timestamp, card IDs, evidence references, and data gaps; add 'Export snapshot' that records the filter state.",
+          "Add an 'owner pick-up' lightweight action (UI-only for now): a one-click 'I'm investigating' badge that updates recommendation card state in the read-only POC and is visible in a simple Owner filter/list.",
+          "In Recommendations and Outcomes tabs, visually mark which recommendations have only baseline vs have follow-up snapshots and allow sorting/filtering by outcome status."
+        ],
+        "sentiment_summary": "Positive; brand finds the diagnosis and recommendations actionable and the UI improvements materially helpful. They are inclined to pilot this iteration, while requesting further UI tweaks for navigation, denser card summaries, clearer export context, lightweight owner pickup, and better outcome visibility.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "c690ff200191096ca235",
+          "c5191aa07fef0d5070c8",
+          "aeb1db4a2996296df184"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Nordic calm — consensus, sustainability of process, quiet rigor",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "appointments"
+  },
+  "ui_config_path": "brands/B18_PawNord/ui_config.json"
+}

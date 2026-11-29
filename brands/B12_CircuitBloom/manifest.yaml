@@ -1,0 +1,17 @@
+brand_id: B12
+brand_name: CircuitBloom
+region: USA
+country: United States
+industry: "Consumer electronics"
+tier: A
+score: 98
+arr_band_label: "$0.5–3M ARR"
+data_path: brands/B12_CircuitBloom/data
+enabled_modules:
+  - core_fillrate
+  - trade_po_rca
+  - commercial_validation
+channels:
+  - "Shopify"
+  - "Amazon"
+  - "Best Buy"

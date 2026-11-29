@@ -1,0 +1,34 @@
+{
+  "brand_id": "B10",
+  "brand_name": "HomeSprig",
+  "region": "USA",
+  "country": "United States",
+  "industry": "Home & living",
+  "currency": "USD",
+  "arr_local": 2250000.0,
+  "arr_band_label": "$0.5–3M ARR",
+  "data_tier": "B",
+  "source": "live-interview",
+  "schema_reference": "lab/data/crunchco_reference (shapes & RCA principles only)",
+  "tables": [
+    "SKU_Master.csv",
+    "Locations.csv",
+    "Monthly_Channel_KPIs.csv",
+    "RCA_Channel_Overview.csv",
+    "Trade_POs.csv",
+    "Trade_PO_Lines.csv",
+    "RCA_Trade_Causes.csv",
+    "RCA_Trade_PO_Summary.csv",
+    "RCA_Trade_Service_Exceptions.csv",
+    "Customer_Orders.csv",
+    "Customer_Lines.csv"
+  ],
+  "counts": {
+    "skus": 150,
+    "warehouses": 2,
+    "trade_pos": 36,
+    "consumer_orders": 720,
+    "cause_rows": 108
+  },
+  "note": "Synthetic Level-2-lite. Not real company data. OTIF unit fill ≠ order-level OTIF."
+}

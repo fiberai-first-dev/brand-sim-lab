@@ -1,0 +1,213 @@
+{
+  "brand_id": "B07",
+  "brand_name": "SnackHarbor",
+  "region": "USA",
+  "country": "United States",
+  "industry": "Snacking",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "expiry_replenishment",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Walmart",
+    "Amazon"
+  ],
+  "arr_band_label": "$0.5–3M ARR",
+  "data_path": "brands/B07_SnackHarbor/data",
+  "discovery_features": [
+    "Automated reorder alerts",
+    "Supplier lead-time monitoring"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 4,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "expiry_replenishment",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 4,
+        "ui_score": 2,
+        "what_works": [
+          "Root-cause diagnosis surfaces are accurate and relevant",
+          "Recommendation cards are clear, actionable, and include urgency/impact estimates",
+          "Confidence and evidence are exposed on cards (helps trust)",
+          "Data-gap highlighting and outcomes non-causal banner are appropriate guardrails",
+          "Owner needs_review badge correctly signals human action required"
+        ],
+        "gaps": [
+          "No channel filter or confidence-level filter — makes it hard to focus recommendations for a given retailer or trust threshold",
+          "Missing SKU search/filter — frontline ops need to quickly scope to one SKU or subset",
+          "Recommendations tab is too far back in tab order; action flow is buried",
+          "Cards have low information density (too much white space) — slows skimming",
+          "No export (CSV) for recommendations — blocks handoffs and external tracking",
+          "Compact/condensed table option and priority component breakdown on cards are missing for faster triage",
+          "Expandable rationale/detail on cards absent — limits quick drill-down without changing context"
+        ],
+        "must_have_next": [
+          "Add channel filter and confidence-level filter at the Causes/Recommendations level (top-priority)",
+          "Add SKU search/filter and enable scoping to specific SKUs or PO sets",
+          "Move Recommendations earlier in tab order (e.g., immediately after Monthly KPIs or Trade PO RCA)",
+          "Provide an export-to-CSV for recommendations (append essential fields + data_gaps + evidence)",
+          "Increase card density: reduce whitespace, show priority component breakdown, and enable compact card view",
+          "Enable expandable rationale on cards so users can see supporting evidence without losing context"
+        ],
+        "sentiment_summary": "Promising read-only Lean Action Engine POC: diagnosis and recommendations are useful and trustworthy, but current UI limits rapid action. Brand would consider piloting after priority UI changes (filters, tab order, export, denser cards) are implemented.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "27988331cdd484bdc69f",
+          "4e7009eb3b02a3ef0ff5",
+          "750d8da341b3ffa206ca"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "expiry_replenishment",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 4,
+        "ui_score": 4,
+        "what_works": [
+          "Recommendation cards show clear cause→intervention links and include confidence/evidence",
+          "Prioritization and impact-at-risk are surfaced (urgency band, units-at-risk) making triage actionable",
+          "Lean Action Engine scope (read-only M1–M5) is well-scoped and avoids premature ticket/writeback complexity",
+          "Recommendations landing tab and Outcomes moved to front improves discoverability",
+          "Export recommendations CSV present for handoff/tracking"
+        ],
+        "gaps": [
+          "Recommendation cards have low information density / too much white space — compress layout for faster skimming",
+          "Need stronger visual emphasis for urgency and units-at-risk (color/size/iconography) to draw attention",
+          "SKU filtering/search needs quicker, inline access from Recommendations (not just Causes/PO lines)",
+          "Channel filter and confidence threshold should be available directly on Recommendations tab (not only Causes)",
+          "Expandable rationale must not impede rapid context-switching — consider collapsed summary + 1-click expand",
+          "Owner assignment UX unclear (needs_review badge present but no lightweight assignment/acknowledge affordance)",
+          "Profile JSON collapse and denser compact mode missing for power users"
+        ],
+        "must_have_next": [
+          "Add inline channel and confidence filters on the Recommendations tab (persistent top-bar filters)",
+          "Provide an inline SKU search/filter on the Recommendations tab (typeahead + multi-select)",
+          "Compress card layout: reduce padding, move non-critical metadata into a single-line header or flyout, keep 2–3 visible action/check fields",
+          "Introduce a stronger visual treatment for urgency and units-at-risk (colored pill + numeric badge) on each card",
+          "Default collapsed card with one-line summary and one-click expand for full rationale (ensure expand doesn’t navigate away)",
+          "Add a lightweight owner action: acknowledge/claim (local UI state only) or mark as being_reviewed to make needs_review actionable without building a ticket system",
+          "Expose a denser 'compact' recommendations view toggle and ensure export CSV uses currently-filtered view"
+        ],
+        "sentiment_summary": "Positive: will pilot this iteration. The Lean Action Engine recommendations are credible and useful; UI improvements (density, direct filters, stronger urgency/units visuals, and a minimal owner-acknowledge affordance) are required before broader adoption.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "27988331cdd484bdc69f",
+          "4e7009eb3b02a3ef0ff5",
+          "750d8da341b3ffa206ca"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "US DTC operator — metrics-first, blunt, time-boxed pilots",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "expiry planning"
+  },
+  "ui_config_path": "brands/B07_SnackHarbor/ui_config.json"
+}

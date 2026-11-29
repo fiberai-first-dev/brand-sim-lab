@@ -1,0 +1,4 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B02,Shopify,owned_d2c,25616,89.03,89.03,73.38
+B02,Nykaa,marketplace,26040,83.38,83.38,64.38
+B02,Amazon,marketplace,25969,85.99,85.99,68.55

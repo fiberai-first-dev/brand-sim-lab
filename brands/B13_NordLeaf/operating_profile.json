@@ -1,0 +1,61 @@
+{
+  "brand_id": "B13",
+  "brand_name": "NordLeaf",
+  "fictional": true,
+  "region": "Europe",
+  "country": "Germany",
+  "currency": "EUR",
+  "industry": "Personal care",
+  "customer_maturity": "growth",
+  "arr_local": 2101000.0,
+  "arr_band_label": "€0.4–2.5M ARR",
+  "channels": [
+    "Shopify",
+    "Amazon EU",
+    "retail"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Shopify",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 95.0,
+      "usual_accepted_fill_pct": 95.0,
+      "usual_on_time_unit_fill_pct": 93.0,
+      "notes": "E‑commerce (Shopify) measured at pick-time; same-day pick cutoff 12:00. Aim for 98% OTIF but ~5% deviation observed."
+    },
+    {
+      "channel": "Amazon EU",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 94.0,
+      "usual_accepted_fill_pct": 94.0,
+      "usual_on_time_unit_fill_pct": 90.0,
+      "notes": "Marketplace performance slightly below D2C; OTIF validated via carrier scan/manifest + customer confirmation."
+    },
+    {
+      "channel": "retail",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 90.0,
+      "usual_accepted_fill_pct": 89.0,
+      "usual_on_time_unit_fill_pct": 85.0,
+      "notes": "Retail is bulk case picks/palletized shipments; more pronounced allocation imbalances and on-time issues versus e‑commerce."
+    }
+  ],
+  "sku_count": 120,
+  "warehouse_count": 3,
+  "observation_months": 6,
+  "lead_time_days": 21,
+  "replenishment_cycle_days": 14,
+  "demand_volatility": 0.23,
+  "primary_pain": "warehouse allocation imbalance",
+  "seeded_problem_family": "picking",
+  "constraint": "cross-border packaging labels",
+  "hidden_tradeoff": "Cannot accept major disruption to current ERP/WMS integrations.",
+  "exception_types_claimed": [
+    "stockouts",
+    "pick_errors",
+    "carrier_delays",
+    "label_non_compliance"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

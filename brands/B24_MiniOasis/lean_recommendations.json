@@ -1,0 +1,186 @@
+{
+  "brand_id": "B24",
+  "brand_name": "MiniOasis",
+  "config": {
+    "brand_id": "B24",
+    "brand_name": "MiniOasis",
+    "currency": "USD",
+    "timezone": "unknown",
+    "channels": [
+      "Noon (marketplace)",
+      "Amazon.ae (marketplace)"
+    ],
+    "roles": {
+      "operations_lead": {
+        "label": "Operations Lead",
+        "person": null,
+        "status": "proposed"
+      },
+      "procurement_lead": {
+        "label": "Ops / Procurement (combined)",
+        "person": null,
+        "status": "proposed"
+      },
+      "warehouse_lead": {
+        "label": "Ops / Warehouse (combined)",
+        "person": null,
+        "status": "proposed"
+      },
+      "logistics_lead": {
+        "label": "Logistics Lead",
+        "person": null,
+        "status": "proposed"
+      },
+      "systems_lead": {
+        "label": "Systems / Catalogue Lead",
+        "person": null,
+        "status": "proposed"
+      }
+    },
+    "default_owner_role": "operations_lead",
+    "constraints": [
+      "read_only_erp_wms",
+      "primary_pain:fast replenishment of essentials",
+      "constraint:premium-delivery promises"
+    ],
+    "family": "supplier delays"
+  },
+  "family": "supplier delays",
+  "extension": "Lean Owner & Action Recommendation Engine",
+  "capabilities": [
+    "M1_ownership",
+    "M2_playbooks",
+    "M3_priority",
+    "M4_optional_log",
+    "M5_outcomes"
+  ],
+  "exclusions": [
+    "no_tickets",
+    "no_writeback",
+    "no_escalation_timers"
+  ],
+  "recommendations": [
+    {
+      "recommendation_id": "d00f2c72b7a549a76cba",
+      "brand_id": "B24",
+      "flag_id": "B24-channel-risk",
+      "config_version": "lean_action_engine_v1",
+      "channel": "Noon",
+      "sku": "top_sku_unknown",
+      "cause": {
+        "code": "unknown",
+        "confidence": 0.3,
+        "observed": true
+      },
+      "owner": {
+        "role": "Operations Lead",
+        "role_key": "operations_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "unknown",
+        "action_type": "diagnose"
+      },
+      "action": {
+        "playbook_id": "DIAGNOSE_INSUFFICIENT_EVIDENCE",
+        "instruction": "Evidence is insufficient for a specific intervention on Noon/top_sku_unknown. Collect missing fields before recommending quantity-specific action: sku, available_stock_units, unit_price, root_cause.",
+        "prerequisites": [],
+        "execution_mode": "human_only",
+        "action_type": "diagnose"
+      },
+      "priority": {
+        "score": 71,
+        "band": "medium",
+        "rationale": [
+          "expected_benefit",
+          "severity",
+          "urgency"
+        ],
+        "components": {
+          "severity": 99.8,
+          "urgency": 80.0,
+          "expected_benefit": 100.0,
+          "evidence_quality": 0.0,
+          "feasibility": 13.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 2195,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "USD",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "channel:Noon"
+      ],
+      "data_gaps": [
+        "sku",
+        "available_stock_units",
+        "unit_price",
+        "root_cause"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "29cce0e4d85a",
+      "is_demo_fixture": false,
+      "data_source": "channel_overview_aggregate",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "Noon",
+          "accepted_fill_pct": 92.08,
+          "on_time_unit_fill_pct": 79.83,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "d00f2c72b7a549a76cba"
+      }
+    }
+  ],
+  "requirement_trace": [
+    {
+      "requirement_id": "REQ-B01",
+      "source_phase": "B",
+      "requirement": "Supplier lead-time monitoring",
+      "mapped_module": "SUPPLIER_ETA_RECHECK",
+      "status": "demonstrated"
+    },
+    {
+      "requirement_id": "REQ-B02",
+      "source_phase": "B",
+      "requirement": "Automated reorder alerts",
+      "mapped_module": "STOCK_COVER_RECHECK",
+      "status": "demonstrated"
+    },
+    {
+      "requirement_id": "REQ-SCOPE",
+      "source_phase": "C",
+      "requirement": "Realtime ERP writeback / automatic PO execution / causal ROI",
+      "mapped_module": "out_of_scope_poc",
+      "status": "not_implemented"
+    }
+  ],
+  "card_count": 1
+}

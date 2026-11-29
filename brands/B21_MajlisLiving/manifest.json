@@ -1,0 +1,208 @@
+{
+  "brand_id": "B21",
+  "brand_name": "MajlisLiving",
+  "region": "Middle East",
+  "country": "UAE",
+  "industry": "Home & living",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "expiry_replenishment",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "retail"
+  ],
+  "arr_band_label": "$0.4–2M ARR",
+  "data_path": "brands/B21_MajlisLiving/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 4,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "expiry_replenishment",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 4,
+        "ui_score": 3,
+        "what_works": [
+          "Diagnosis separates accepted fill rate from on-time unit fill (clear operational signal).",
+          "Recommendation cards are explanation-rich: causes, confidence, evidence, concrete interventions, checks, and impacted units are all present.",
+          "Ownership and playbook model (M1–M2) gives a clear human-execution path without overpromising automated actions.",
+          "Data gaps and non-causal outcomes are surfaced (transparent limitations).",
+          "Measurement baseline/follow-up is included so outcomes can be observed later."
+        ],
+        "gaps": [
+          "Tab order places Recommendations late (harder to find prioritized actions quickly).",
+          "No channel filter or SKU search — prevents rapid drill-down to specific affected SKUs/channels.",
+          "Recommendation cards are visually sparse: no compact/dense layout, no priority component breakdown, and no expandable rationale to view evidence without leaving context.",
+          "No export (CSV) for recommendations — blocks cross-team sharing and offline review.",
+          "Causes screen lacks channel and confidence filters — reduces ability to triage at-scale.",
+          "Owner assignment is only role-based with optional person but no simple quick-assign or visible owner inbox (expected but intentionally out of scope; still impacts usability)."
+        ],
+        "must_have_next": [
+          "Move Recommendations tab earlier in the tab order (e.g., after Monthly KPIs or immediately after Trade PO RCA).",
+          "Add channel filter and SKU search on Causes and Recommendations views (basic text SKU search + channel dropdown).",
+          "Support a dense/compact card layout toggle and include a collapsed/expanded rationale: default compact card with one-click expand to full evidence and checks.",
+          "Add a visible priority breakdown on each card (show urgency score, band, and impact_at_risk in compact form).",
+          "Enable export of current recommendations view to CSV (filters applied) for handoffs to Ops/Warehouse teams.",
+          "Add Cause and Recommendation confidence and channel filters on the Causes screen to speed triage."
+        ],
+        "sentiment_summary": "Positive but conditional. Brand sees solid foundational value in the diagnostic logic and recommendations and is open to piloting once key UI/presentation items (tab order, SKU/channel filters, denser card layout with expandable rationale, priority breakdown, and export) are implemented.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "010f9ee8c8341a1c9c06",
+          "a290196e7b897f63bf89",
+          "972f173a2107237f1daa"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "expiry_replenishment",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 4,
+        "ui_score": 4,
+        "what_works": [
+          "Landing on Recommendations + Outcomes (front-loaded access)",
+          "Channel filter and confidence filter on Causes tab",
+          "SKU search across Causes / PO lines",
+          "Compact tables and priority component breakdown on recommendation cards",
+          "Expandable rationale and highlighted data gaps on cards",
+          "Export recommendations CSV and outcomes non-causal banner"
+        ],
+        "gaps": [
+          "Recommendation cards remain visually sparse — need higher information density (quick KPIs, impact, confidence)",
+          "No quick-assign UX for owners (role-based only; person optional) or visible owner inbox to support operational handoffs",
+          "Recommendations tab lacks fast channel/SKU filters to immediately narrow prioritized cards (filters exist on Causes but not surfaced on Recommendations)",
+          "Owner needs_review badge present but no simple way to change owner or acknowledge recommendations in-app",
+          "Profile JSON not collapsible — adds visual clutter on profile tab"
+        ],
+        "must_have_next": [
+          "Increase card density: show top-line KPIs (impact units, confidence, urgency band, estimated action type) in a single compact row with expandable evidence beneath",
+          "Add inline channel + SKU filters on the Recommendations tab (same quick-filter behavior as Causes) to enable immediate drill-down",
+          "Add a one-click quick-assign control on each card (choose role → optionally pick person) and show current owner in list view; keep it append-only for audit but allow assignment UI (no backend writeback required for demo)",
+          "Show owner/action status column in exported CSV and in the card list view so cross-team sharing is actionable",
+          "Allow collapsing Profile JSON (collapse/expand) to reduce visual noise"
+        ],
+        "sentiment_summary": "Positive and constructive. Brand is willing to pilot this iteration but requests focused UI refinements to increase card density, add quick-assign/owner visibility, and surface fast filters on the Recommendations tab before broader adoption.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "010f9ee8c8341a1c9c06",
+          "a290196e7b897f63bf89",
+          "972f173a2107237f1daa"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "UAE omnichannel — Noon/Amazon.ae speed, premium service expectations",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "expiry planning"
+  },
+  "ui_config_path": "brands/B21_MajlisLiving/ui_config.json"
+}

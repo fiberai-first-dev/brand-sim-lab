@@ -1,0 +1,19 @@
+po_id,channel,exception_type,affects_accepted_qty,month
+B23-PO-0001,pet retail,late_vs_promise,N,2026-04-01
+B23-PO-0002,pet retail,appointment_miss,N,2026-04-01
+B23-PO-0003,pet retail,late_vs_promise,N,2026-04-01
+B23-PO-0004,pet retail,late_vs_promise,N,2026-05-01
+B23-PO-0005,pet retail,late_vs_promise,N,2026-05-01
+B23-PO-0006,pet retail,appointment_miss,N,2026-05-01
+B23-PO-0007,pet retail,appointment_miss,N,2026-06-01
+B23-PO-0008,pet retail,appointment_miss,N,2026-06-01
+B23-PO-0009,pet retail,appointment_miss,N,2026-06-01
+B23-PO-0010,pet retail,late_vs_promise,N,2026-07-01
+B23-PO-0011,pet retail,late_vs_promise,N,2026-07-01
+B23-PO-0012,pet retail,late_vs_promise,N,2026-07-01
+B23-PO-0013,pet retail,late_vs_promise,N,2026-08-01
+B23-PO-0014,pet retail,late_vs_promise,N,2026-08-01
+B23-PO-0015,pet retail,late_vs_promise,N,2026-08-01
+B23-PO-0016,pet retail,late_vs_promise,N,2026-09-01
+B23-PO-0017,pet retail,appointment_miss,N,2026-09-01
+B23-PO-0018,pet retail,late_vs_promise,N,2026-09-01

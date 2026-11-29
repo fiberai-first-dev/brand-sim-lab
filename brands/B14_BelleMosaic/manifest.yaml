@@ -1,0 +1,17 @@
+brand_id: B14
+brand_name: BelleMosaic
+region: Europe
+country: France
+industry: "Beauty & personal care"
+tier: B
+score: 97.2
+arr_band_label: "€0.4–2.5M ARR"
+data_path: brands/B14_BelleMosaic/data
+enabled_modules:
+  - core_fillrate
+  - expiry_replenishment
+  - otif_service
+channels:
+  - "Shopify"
+  - "Sephora"
+  - "retail"

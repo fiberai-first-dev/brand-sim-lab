@@ -1,0 +1,13 @@
+[server]
+address = "0.0.0.0"
+port = 8501
+headless = true
+enableCORS = false
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+# serverAddress is set at launch time via --browser.serverAddress when known
+
+[theme]
+base = "light"

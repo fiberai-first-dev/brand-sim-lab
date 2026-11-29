@@ -1,0 +1,395 @@
+{
+  "brand_id": "B22",
+  "brand_name": "SwiftAbaya",
+  "config": {
+    "brand_id": "B22",
+    "brand_name": "SwiftAbaya",
+    "currency": "USD",
+    "timezone": "unknown",
+    "channels": [
+      "own_site",
+      "Amazon.sa",
+      "retail_partners"
+    ],
+    "roles": {
+      "operations_lead": {
+        "label": "Operations Lead",
+        "person": null,
+        "status": "proposed"
+      },
+      "procurement_lead": {
+        "label": "Ops / Procurement (combined)",
+        "person": null,
+        "status": "proposed"
+      },
+      "warehouse_lead": {
+        "label": "Ops / Warehouse (combined)",
+        "person": null,
+        "status": "proposed"
+      },
+      "logistics_lead": {
+        "label": "Logistics Lead",
+        "person": null,
+        "status": "proposed"
+      },
+      "systems_lead": {
+        "label": "Systems / Catalogue Lead",
+        "person": null,
+        "status": "proposed"
+      }
+    },
+    "default_owner_role": "operations_lead",
+    "constraints": [
+      "read_only_erp_wms",
+      "primary_pain:size/colour imbalances",
+      "constraint:festival-season peaks"
+    ],
+    "family": "stock availability"
+  },
+  "family": "stock availability",
+  "extension": "Lean Owner & Action Recommendation Engine",
+  "capabilities": [
+    "M1_ownership",
+    "M2_playbooks",
+    "M3_priority",
+    "M4_optional_log",
+    "M5_outcomes"
+  ],
+  "exclusions": [
+    "no_tickets",
+    "no_writeback",
+    "no_escalation_timers"
+  ],
+  "recommendations": [
+    {
+      "recommendation_id": "bda639d3da830309f19d",
+      "brand_id": "B22",
+      "flag_id": "B22-C-2",
+      "config_version": "lean_action_engine_v1",
+      "channel": "retail_partners",
+      "sku": "B22-SKU-156",
+      "cause": {
+        "code": "receiving_damage_or_rejection",
+        "confidence": 0.85,
+        "observed": true
+      },
+      "owner": {
+        "role": "Operations Lead",
+        "role_key": "operations_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "receiving_damage_or_rejection",
+        "action_type": "mitigate"
+      },
+      "action": {
+        "playbook_id": "STOCK_COVER_RECHECK",
+        "instruction": "Review stock-cover shortfall for B22-SKU-156 on retail_partners: ordered 535.0, fulfilled 460.0 (gap 75). Confirm free vs committed stock and whether a feasible reorder or redistribution review is warranted.",
+        "prerequisites": [
+          "inventory_by_location",
+          "committed_stock",
+          "replenishment_lead_time"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "mitigate"
+      },
+      "priority": {
+        "score": 83,
+        "band": "high",
+        "rationale": [
+          "severity",
+          "urgency",
+          "expected_benefit"
+        ],
+        "components": {
+          "severity": 100.0,
+          "urgency": 90.0,
+          "expected_benefit": 90.0,
+          "evidence_quality": 49.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 75,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "USD",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B22-PO-0001",
+        "B22-PO-0001-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "6185d0928a27",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "retail_partners",
+          "accepted_fill_pct": 83.09,
+          "on_time_unit_fill_pct": 68.51,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "bda639d3da830309f19d"
+      }
+    },
+    {
+      "recommendation_id": "6ba70cf784c8bef02d32",
+      "brand_id": "B22",
+      "flag_id": "B22-C-0",
+      "config_version": "lean_action_engine_v1",
+      "channel": "retail_partners",
+      "sku": "B22-SKU-156",
+      "cause": {
+        "code": "insufficient_warehouse_stock",
+        "confidence": 0.7,
+        "observed": true
+      },
+      "owner": {
+        "role": "Operations Lead",
+        "role_key": "operations_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "insufficient_warehouse_stock",
+        "action_type": "mitigate"
+      },
+      "action": {
+        "playbook_id": "STOCK_COVER_RECHECK",
+        "instruction": "Review stock-cover shortfall for B22-SKU-156 on retail_partners: ordered 535.0, fulfilled 460.0 (gap 75). Confirm free vs committed stock and whether a feasible reorder or redistribution review is warranted.",
+        "prerequisites": [
+          "inventory_by_location",
+          "committed_stock",
+          "replenishment_lead_time"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "mitigate"
+      },
+      "priority": {
+        "score": 80,
+        "band": "high",
+        "rationale": [
+          "severity",
+          "urgency",
+          "expected_benefit"
+        ],
+        "components": {
+          "severity": 100.0,
+          "urgency": 90.0,
+          "expected_benefit": 90.0,
+          "evidence_quality": 29.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 75,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "USD",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B22-PO-0001",
+        "B22-PO-0001-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "59556e86ee56",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "retail_partners",
+          "accepted_fill_pct": 83.09,
+          "on_time_unit_fill_pct": 68.51,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "6ba70cf784c8bef02d32"
+      }
+    },
+    {
+      "recommendation_id": "781df7b3d94f9bdd6a93",
+      "brand_id": "B22",
+      "flag_id": "B22-C-1",
+      "config_version": "lean_action_engine_v1",
+      "channel": "retail_partners",
+      "sku": "B22-SKU-156",
+      "cause": {
+        "code": "warehouse_picking_failure",
+        "confidence": 0.7,
+        "observed": true
+      },
+      "owner": {
+        "role": "Operations Lead",
+        "role_key": "operations_lead",
+        "person": null,
+        "basis": "brand_config",
+        "needs_review": true,
+        "unknown": false,
+        "cause": "warehouse_picking_failure",
+        "action_type": "mitigate"
+      },
+      "action": {
+        "playbook_id": "STOCK_COVER_RECHECK",
+        "instruction": "Review stock-cover shortfall for B22-SKU-156 on retail_partners: ordered 535.0, fulfilled 460.0 (gap 75). Confirm free vs committed stock and whether a feasible reorder or redistribution review is warranted.",
+        "prerequisites": [
+          "inventory_by_location",
+          "committed_stock",
+          "replenishment_lead_time"
+        ],
+        "execution_mode": "human_only",
+        "action_type": "mitigate"
+      },
+      "priority": {
+        "score": 80,
+        "band": "high",
+        "rationale": [
+          "severity",
+          "urgency",
+          "expected_benefit"
+        ],
+        "components": {
+          "severity": 100.0,
+          "urgency": 90.0,
+          "expected_benefit": 90.0,
+          "evidence_quality": 29.0,
+          "feasibility": 51.0
+        },
+        "scoring_version": "v1_lean_poc",
+        "weights": {
+          "severity": 0.3,
+          "urgency": 0.25,
+          "expected_benefit": 0.2,
+          "evidence_quality": 0.15,
+          "feasibility": 0.1
+        }
+      },
+      "expected_impact": {
+        "type": "units_at_risk",
+        "value": 75,
+        "basis": "ordered minus fulfilled (not guaranteed recoverable)",
+        "currency": "USD",
+        "slot": "observed"
+      },
+      "evidence_refs": [
+        "B22-PO-0001",
+        "B22-PO-0001-L1"
+      ],
+      "data_gaps": [
+        "available_stock_units",
+        "unit_price",
+        "lead_time_days"
+      ],
+      "measurement_plan": {
+        "baseline": "unfilled_units_and_channel_fill",
+        "follow_up": "next_available_snapshot"
+      },
+      "input_snapshot_hash": "ab0fb2fcae59",
+      "is_demo_fixture": false,
+      "data_source": "brand_rca_trade_causes",
+      "outcome": {
+        "status": "baseline_only",
+        "limitation": "Only a single synthetic snapshot exists; no later follow-up window. This is a measurement plan, not observed uplift from FyBud.",
+        "process_observation": {
+          "status": "not_measurable",
+          "note": "No second snapshot to detect ETA/allocation/master-data change"
+        },
+        "service_observation": {
+          "status": "baseline_captured",
+          "channel": "retail_partners",
+          "accepted_fill_pct": 83.09,
+          "on_time_unit_fill_pct": 68.51,
+          "baseline_window": "synthetic_dataset_current",
+          "followup_window": "not_available"
+        },
+        "economic_observation": {
+          "status": "not_measurable",
+          "reason": "unit_price / margin not present in lite dataset"
+        },
+        "recommendation_id": "781df7b3d94f9bdd6a93"
+      }
+    }
+  ],
+  "requirement_trace": [
+    {
+      "requirement_id": "REQ-B01",
+      "source_phase": "B",
+      "requirement": "Automated reorder alerts",
+      "mapped_module": "STOCK_COVER_RECHECK",
+      "status": "demonstrated"
+    },
+    {
+      "requirement_id": "REQ-B02",
+      "source_phase": "B",
+      "requirement": "Supplier lead-time monitoring",
+      "mapped_module": "SUPPLIER_ETA_RECHECK",
+      "status": "demonstrated"
+    },
+    {
+      "requirement_id": "REQ-SCOPE",
+      "source_phase": "C",
+      "requirement": "Realtime ERP writeback / automatic PO execution / causal ROI",
+      "mapped_module": "out_of_scope_poc",
+      "status": "not_implemented"
+    }
+  ],
+  "card_count": 3
+}

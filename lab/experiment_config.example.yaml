@@ -1,0 +1,33 @@
+# Copy to experiment_config.yaml and edit. Lab Console + CLI can use this later.
+# This file documents the knobs teammates are allowed to change without code.
+
+name: pilot_2brand_phase_c
+mode: dry-run  # dry-run | live
+
+# Which brands participate (ids from brands.json). Empty = first N by --brands.
+brand_ids: []   # e.g. [B01, B02]
+brands: 2
+only: null      # e.g. B01 — single brand override
+
+# Problem / solution targeting (must already exist in profile_schema + FAMILY_MODULES
+# unless a capability request was built). OTIF/fill-rate families today:
+# stock availability | allocation | supplier delays | appointments |
+# master-data validation | picking | expiry planning | variant allocation
+problem_family_filter: null  # null = use each brand's seeded_problem_family
+
+# Interview / discovery depth (full A→C runs only)
+profile_rounds: 4
+rounds: 4
+dual_brand_agents: true
+
+# Phase C controlled iteration (UI/presentation only — no new product features)
+satisfaction_iters: 2
+pass_score: 4
+
+# Models + budget (live mode). Prefer setting keys in .env; models can override here.
+brand_model: gpt-4o-mini
+fybud_model: gpt-5-mini
+budget_usd: 5.0
+
+# Phase C-only re-eval: reuse prior A/B evidence
+from_run: runs/20261108_120930_live_30brands

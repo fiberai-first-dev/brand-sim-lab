@@ -1,0 +1,16 @@
+brand_id: B21
+brand_name: MajlisLiving
+region: Middle East
+country: UAE
+industry: "Home & living"
+tier: C
+score: 82.2
+arr_band_label: "$0.4–2M ARR"
+data_path: brands/B21_MajlisLiving/data
+enabled_modules:
+  - core_fillrate
+  - expiry_replenishment
+  - otif_service
+channels:
+  - "Shopify"
+  - "retail"

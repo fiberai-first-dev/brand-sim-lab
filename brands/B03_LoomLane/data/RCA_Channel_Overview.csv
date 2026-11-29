@@ -1,0 +1,4 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B03,website,owned_d2c,9214,72.53,62.86,62.06
+B03,Amazon,marketplace,9262,72.58,62.91,62.12
+B03,boutiques,retail_po,8957,72.67,62.96,62.19

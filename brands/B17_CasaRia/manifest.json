@@ -1,0 +1,112 @@
+{
+  "brand_id": "B17",
+  "brand_name": "CasaRia",
+  "region": "Europe",
+  "country": "Spain",
+  "industry": "Home & living",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "marketplaces"
+  ],
+  "arr_band_label": "€0.4–2.5M ARR",
+  "data_path": "brands/B17_CasaRia/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 4,
+    "iterations": 1,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 4,
+        "ui_score": 4,
+        "what_works": [
+          "Clear diagnosis surfaces and explicit separation of accepted fill vs on-time unit fill.",
+          "Recommendation cards are evidence-rich and provide concrete, human-executable interventions.",
+          "Priority/urgency scoring and impact-at-risk are surfaced (helps triage).",
+          "Data gaps are highlighted and outcomes banner correctly states non-causal measurement.",
+          "Lean Action Engine scope and out-of-scope constraints are clearly communicated."
+        ],
+        "gaps": [
+          "Recommendations presentation density: no expandable rationale or compact/cards table to quickly scan multiple items.",
+          "Tab order places Recommendations too far back; hinders rapid access to high-priority actions.",
+          "No channel or SKU filters (Causes and Recommendations need channel/SKU scoping).",
+          "No confidence/priority breakdown component or clearer visual priority cues on cards.",
+          "No SKU search, compact table views, or ability to collapse large JSON (Profile).",
+          "No export for recommendations (CSV) for offline handoff or reporting.",
+          "Owner assignment UX limited (needs_review badge shown but no simple assign or owner display)."
+        ],
+        "must_have_next": [
+          "Move Recommendations tab earlier in the tab order (e.g., after Monthly KPIs or immediately after Trade PO RCA).",
+          "Add channel and SKU filters scoped to Causes and Recommendations, plus a SKU search box on the Recommendations screen.",
+          "Enable expandable rationale on recommendation cards and/or provide a compact table/list view for scanning many cards.",
+          "Add visual priority/confidence breakdown on cards (e.g., banded color + numeric bars) and surface the top reason for urgency in the collapsed view.",
+          "Provide export recommendations CSV and an easy copy/export of the recommendation snapshot.",
+          "Allow collapsing large Profile JSON content and make Owner/needs_review state clearer (show optional person if set)."
+        ],
+        "sentiment_summary": "Positive: brand would pilot this iteration because the diagnosis and recommendation content are actionable. Main blockers are UI/presentation gaps—filters, card density, tab order, and export—that should be addressed before broader roll-out.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "65707dd660e81b3f74ff",
+          "a14ff2929dbd05f22e59",
+          "498449dbf696a6d8406c"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Spanish growth brand — relationship-aware, practical, retail-heavy",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "supplier delays"
+  },
+  "ui_config_path": "brands/B17_CasaRia/ui_config.json"
+}

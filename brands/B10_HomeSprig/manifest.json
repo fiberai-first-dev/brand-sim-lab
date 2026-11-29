@@ -1,0 +1,109 @@
+{
+  "brand_id": "B10",
+  "brand_name": "HomeSprig",
+  "region": "USA",
+  "country": "United States",
+  "industry": "Home & living",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "retail"
+  ],
+  "arr_band_label": "$0.5–3M ARR",
+  "data_path": "brands/B10_HomeSprig/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 3,
+    "iterations": 1,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": false,
+        "action_engine_score": 4,
+        "ui_score": 3,
+        "what_works": [
+          "Clear separation of accepted fill rate vs on-time unit fill (diagnosis)",
+          "Recommendation cards are explanation-rich with confidence, evidence and checks-first guidance",
+          "Ownership and measurement primitives (M1–M5) present a usable read-only workflow",
+          "Urgency/priority and data-gap surfacing are available and informative"
+        ],
+        "gaps": [
+          "Landing tab isn't actionable—Recommendations should be primary for quicker execution",
+          "No SKU or causes channel filters (hard to focus on a single SKU or channel)",
+          "Recommendation cards are too similar in interventions; need more diverse, orthogonal actions",
+          "No export (CSV/PDF) to share recommendations externally",
+          "Cards are visually sparse/large; denser card layout would reduce scrolling and surface key fields (impact, urgency, who, checks, data gaps)",
+          "Insufficient upfront prominence of data gaps — currently a side note, needs higher visibility to drive data collection"
+        ],
+        "must_have_next": [
+          "Move 'Recommendations' tab to be the landing/default view",
+          "Add SKU search and Causes channel filter on Causes and Recommendations tabs",
+          "Add an export button (CSV) for recommendations and an easy copy/share action for a card",
+          "Introduce a denser card layout option (compact mode) that surfaces: priority band, units_at_risk, who_can_act, top 2 checks, and data gaps as badges",
+          "Differentiate interventions across cards (e.g., supplier ETA recheck vs. immediate redistribution vs. picking process audit) in the UI copy/presentations to reduce perceived repetition",
+          "Highlight critical recommendations visually (pin/top-of-list or larger priority badge) and allow simple filtering to show only 'high' band"
+        ],
+        "sentiment_summary": "Positive but cautious. The diagnosis and read-only Lean Action Engine are valuable and plausibly pilotable, however the demo needs modest UI adjustments (landing, filters, export, denser cards) and clearer, more distinct interventions on recommendation cards before the brand will commit to adoption.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "933f1e861c2e68878a56",
+          "7a52ac50e89c964d2e9d",
+          "417ee1673c7dd7ba3960"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "US DTC operator — metrics-first, blunt, time-boxed pilots",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "supplier delays"
+  },
+  "ui_config_path": "brands/B10_HomeSprig/ui_config.json"
+}

@@ -1,0 +1,214 @@
+{
+  "brand_id": "B25",
+  "brand_name": "HarborCrave",
+  "region": "Asia-Pacific",
+  "country": "Singapore",
+  "industry": "Snacking",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "appointments",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "supermarkets",
+    "marketplaces"
+  ],
+  "arr_band_label": "$0.4–2M ARR equiv.",
+  "data_path": "brands/B25_HarborCrave/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 4,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "appointments",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 3,
+        "what_works": [
+          "Diagnosis surfaces clearly separate accepted fill vs on-time unit fill and surface plausible root causes.",
+          "Recommendation cards are actionable and well-structured (intervention, who can act, checks, urgency, impact at risk).",
+          "Data gaps are highlighted and outcomes banner correctly notes non-causal measurement.",
+          "Ownership and needs_review badges make responsibilities visible."
+        ],
+        "gaps": [
+          "Tab order: Recommendations is too deep—recommendations should be immediately accessible after Monthly KPIs for operational action.",
+          "Missing channel and confidence filters (Causes filter off) — hard to focus on relevant channel or high-confidence signals.",
+          "No SKU search or PO/SKU quick-jump — slows investigators down when triaging specific items.",
+          "No export for recommendations (CSV/Excel) — limits sharing and audit trail outside the POC UI.",
+          "Tables are not compact — long scrolling reduces scanability for ops users.",
+          "Recommendation cards lack expandable rationale / priority-component breakdown making it hard to evaluate tradeoffs quickly.",
+          "Confidence backing feels thin for lower-confidence cards (0.7) — need clearer linkage to evidence or a way to inspect the underlying evidence directly.",
+          "Profile JSON not collapsed — noisy landing for power users; consider compacting or collapsible panels."
+        ],
+        "must_have_next": [
+          "Move Recommendations tab to directly after Monthly KPIs in the tab order.",
+          "Add channel filter and confidence filter on Causes and Recommendations views (default to brand channel and min-confidence threshold).",
+          "Add SKU/PO search and quick-jump from recommendation card to the corresponding PO/line detail.",
+          "Enable export of recommendations to CSV (include card fields, evidence links, data gaps, impact at risk, urgency).",
+          "Enable compact table rendering option (toggle) to improve scanability.",
+          "Make card rationale expandable and add a small priority-component breakdown on the card (urgency vs severity vs expected benefit).",
+          "Expose evidence links or a lightweight 'show evidence' view on each card so users can inspect supporting PO/line records underpinning confidence scores."
+        ],
+        "sentiment_summary": "The prototype is promising: diagnosis and action cards are practical and aligned to the pain. However, several UI refinements (tab order, filters, SKU search, compact tables, export, and clearer evidence visibility) are required before we'd pilot. Confidence on some recommendations needs clearer traceability.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "c5eff2a66bee35afabb0",
+          "fd1f3f977fdc5734950e",
+          "3b0bb8bb315b381533e6"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "appointments",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 4,
+        "ui_score": 4,
+        "what_works": [
+          "Diagnosis clearly surfaces multi-channel short-shipment causes and separates accepted fill vs on-time unit fill.",
+          "Recommendation cards are actionable, concise, and include owner role, checks, urgency, and impact-at-risk.",
+          "Priority-component breakdown and expandable rationale on recommendation cards improve decision context.",
+          "Compact tables, channel & confidence filters on Causes, SKU search, and recommendations CSV export increase usability.",
+          "Outcomes tab includes a non-causal banner and baseline/follow-up measurement framing (appropriate for a POC)."
+        ],
+        "gaps": [
+          "Tab order: Recommendations should be immediately accessible after Monthly KPIs (current order still not optimal for ops workflows).",
+          "Evidence transparency: lower-confidence cards (0.7) need clearer linkage to underlying evidence or an easy way to inspect supporting PO/line records.",
+          "Quick-jump navigation: no PO/SKU quick-jump or keyboard shortcut to jump directly from a card to the PO/line details.",
+          "Owner assignment UX: needs_review badge is useful but there's no lightweight handoff/assignment hint (even read-only) to close the loop for ops.",
+          "Export / audit: CSV export exists but ensure it includes evidence pointers (PO IDs, lines, confidence scores) and timestamped recommendation snapshots for auditability.",
+          "Profile pane: Profile JSON is not collapsed by default — noisy for most users."
+        ],
+        "must_have_next": [
+          "Reorder tabs so flow is: Monthly KPIs → Recommendations → Outcomes → Causes → PO lines / waterfall → Trade PO RCA → Profile → Manifest (Recommendations should follow KPIs).",
+          "Add an evidence-inspector link on each recommendation card that opens the underlying evidence list (PO IDs, PO-line IDs, and the specific fields/rows used) and highlights which items drove the confidence score.",
+          "Add PO/SKU quick-jump on recommendation cards and global keyboard-driven quick-jump (type-to-search) to jump from a card to the PO/line waterfall view.",
+          "Ensure exported recommendations CSV includes: card id, timestamp, cause tag, confidence, evidence PO/line IDs, impacted units, data gaps, and owner/needs_review flag.",
+          "Collapse Profile JSON by default and provide an expand control for power users."
+        ],
+        "sentiment_summary": "Positive toward piloting: diagnosis and recommendations are actionable and helpful. Main reservations are about navigation efficiency and transparency of supporting evidence for lower-confidence recommendations. With tab-order, evidence-inspector, quick-jump, and export improvements, team is ready to pilot.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "c5eff2a66bee35afabb0",
+          "fd1f3f977fdc5734950e",
+          "3b0bb8bb315b381533e6"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Singapore ops excellence — efficient, multilingual hub, SLA-obsessed",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "appointments"
+  },
+  "ui_config_path": "brands/B25_HarborCrave/ui_config.json"
+}

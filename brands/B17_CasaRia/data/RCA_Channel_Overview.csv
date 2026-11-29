@@ -1,0 +1,5 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B17,Website (CasaRia),owned_d2c,9764,82.31,82.31,73.3
+B17,Amazon,marketplace,9979,82.32,82.32,71.46
+B17,eBay,marketplace,10123,82.29,82.29,71.59
+B17,Physical retail,retail_po,10245,85.12,85.12,75.01

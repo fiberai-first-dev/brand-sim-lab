@@ -1,0 +1,16 @@
+po_id,channel,exception_type,affects_accepted_qty,month
+B17-PO-0001,Physical retail,appointment_miss,N,2026-04-01
+B17-PO-0002,Physical retail,late_vs_promise,N,2026-04-01
+B17-PO-0003,Physical retail,appointment_miss,N,2026-04-01
+B17-PO-0004,Physical retail,appointment_miss,N,2026-05-01
+B17-PO-0005,Physical retail,late_vs_promise,N,2026-05-01
+B17-PO-0006,Physical retail,appointment_miss,N,2026-05-01
+B17-PO-0007,Physical retail,late_vs_promise,N,2026-06-01
+B17-PO-0008,Physical retail,appointment_miss,N,2026-06-01
+B17-PO-0009,Physical retail,late_vs_promise,N,2026-06-01
+B17-PO-0010,Physical retail,appointment_miss,N,2026-07-01
+B17-PO-0011,Physical retail,late_vs_promise,N,2026-07-01
+B17-PO-0012,Physical retail,late_vs_promise,N,2026-07-01
+B17-PO-0016,Physical retail,appointment_miss,N,2026-09-01
+B17-PO-0017,Physical retail,late_vs_promise,N,2026-09-01
+B17-PO-0018,Physical retail,late_vs_promise,N,2026-09-01

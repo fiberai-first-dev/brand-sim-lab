@@ -1,0 +1,34 @@
+{
+  "brand_id": "B02",
+  "brand_name": "GlowSutra",
+  "region": "India",
+  "country": "India",
+  "industry": "Beauty & personal care",
+  "currency": "INR",
+  "arr_local": 79200000.0,
+  "arr_band_label": "₹2–10 Cr ARR",
+  "data_tier": "B",
+  "source": "live-interview",
+  "schema_reference": "lab/data/crunchco_reference (shapes & RCA principles only)",
+  "tables": [
+    "SKU_Master.csv",
+    "Locations.csv",
+    "Monthly_Channel_KPIs.csv",
+    "RCA_Channel_Overview.csv",
+    "Trade_POs.csv",
+    "Trade_PO_Lines.csv",
+    "RCA_Trade_Causes.csv",
+    "RCA_Trade_PO_Summary.csv",
+    "RCA_Trade_Service_Exceptions.csv",
+    "Customer_Orders.csv",
+    "Customer_Lines.csv"
+  ],
+  "counts": {
+    "skus": 50,
+    "warehouses": 3,
+    "trade_pos": 0,
+    "consumer_orders": 1134,
+    "cause_rows": 0
+  },
+  "note": "Synthetic Level-2-lite. Not real company data. OTIF unit fill ≠ order-level OTIF."
+}

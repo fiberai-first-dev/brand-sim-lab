@@ -1,0 +1,116 @@
+{
+  "brand_id": "B20",
+  "brand_name": "OasisGlow",
+  "region": "Middle East",
+  "country": "Saudi Arabia",
+  "industry": "Beauty & personal care",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "picking_exceptions",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Amazon.sa",
+    "retail"
+  ],
+  "arr_band_label": "$0.4–2M ARR",
+  "data_path": "brands/B20_OasisGlow/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 3,
+    "iterations": 1,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "picking_exceptions",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": false,
+        "action_engine_score": 4,
+        "ui_score": 3,
+        "what_works": [
+          "Diagnosis identifies plausible root causes (receiving damage, stock shortfall, picking failures) and links them to concrete operational checks.",
+          "Recommendations are prioritized, confidence scores and evidence are shown, and actions map to clear roles (Ops/Warehouse).",
+          "Impact-at-risk and data gaps are surfaced, and outcomes measurement is conservatively framed as observational (no causal ROI).",
+          "Owner needs_review badge and non-causal outcomes banner show good attention to governance and expectation-setting."
+        ],
+        "gaps": [
+          "No channel or confidence filters on Causes tab — limits targeted triage by channel or trust level.",
+          "No SKU search — makes it slow to jump to a specific SKU incident in practice.",
+          "Recommendation cards are verbose and not density-optimized (no expandable rationale or compact/card density options).",
+          "No export (CSV) for recommendations or outcomes — blocks handoff to spreadsheets or ERP ticketing workflows.",
+          "Tab order/landing page choice (Monthly KPIs first) may not align with frontline users who need rapid access to Recommendations or Causes.",
+          "Priority component breakdown and compact tables are missing, reducing scannability for high-volume operations."
+        ],
+        "must_have_next": [
+          "Add channel and confidence filters on Causes and Recommendations tabs (default: all, with clear quick-presets).",
+          "Add SKU search box globally (prominently on Recommendations/Causes/PO lines tabs).",
+          "Enable expandable rationale on recommendation cards: collapsed summary (1–2 lines) + expandable evidence/details.",
+          "Provide dense/compact card layout toggle and compact table option for high-throughput users.",
+          "Add CSV export for Recommendations (cards snapshot + key fields) and Outcomes (baseline/follow-up snapshots).",
+          "Reorder tabs or allow user-configurable landing tab; consider Recommendations earlier (e.g., after Monthly KPIs → Recommendations → Causes).",
+          "Surface urgency scoring rationale tooltip on cards (show contributing factors and weights)."
+        ],
+        "sentiment_summary": "Generally positive: diagnosis and recommendations are credible and actionable, but the Streamlit UI needs targeted usability refinements (filters, search, denser card layouts, export) before OasisGlow would fully endorse piloting. The brand is open to a pilot contingent on these UI/presentation changes being prioritized.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "e980c42c5615fb169569",
+          "881a4b985d2897de5241",
+          "3d465082bd46b0a0ef55"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "KSA growth retail — ambitious scale, partner SLAs, formal negotiation",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "picking"
+  },
+  "ui_config_path": "brands/B20_OasisGlow/ui_config.json"
+}

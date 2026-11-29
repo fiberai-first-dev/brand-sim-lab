@@ -1,0 +1,13 @@
+brand_id,channel,channel_type,month,requested_units,dispatched_units,accepted_units,on_time_accepted_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B27,Shopify,owned_d2c,2026-04-01,4968,4719,4719,3775,94.99,94.99,75.99
+B27,Shopify,owned_d2c,2026-05-01,5583,5303,5303,4243,94.98,94.98,76.0
+B27,Shopify,owned_d2c,2026-06-01,5444,5171,5171,4137,94.99,94.99,75.99
+B27,Shopify,owned_d2c,2026-07-01,4915,4108,4108,2949,83.58,83.58,60.0
+B27,Shopify,owned_d2c,2026-08-01,5472,4834,4834,4158,88.34,88.34,75.99
+B27,Shopify,owned_d2c,2026-09-01,5396,5126,5126,4100,95.0,95.0,75.98
+B27,retail,retail_po,2026-04-01,5360,4931,4904,3564,92.0,91.49,66.49
+B27,retail,retail_po,2026-05-01,5353,4924,4897,3559,91.99,91.48,66.49
+B27,retail,retail_po,2026-06-01,5015,4613,4588,3334,91.98,91.49,66.48
+B27,retail,retail_po,2026-07-01,4866,3939,3918,2554,80.95,80.52,52.49
+B27,retail,retail_po,2026-08-01,5716,4890,4864,3801,85.55,85.09,66.5
+B27,retail,retail_po,2026-09-01,5246,4826,4800,3488,91.99,91.5,66.49

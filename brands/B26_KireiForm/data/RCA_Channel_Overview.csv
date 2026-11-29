@@ -1,0 +1,4 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B26,Website,owned_d2c,14381,84.26,80.4,71.62
+B26,Rakuten,marketplace,15646,80.37,77.47,67.88
+B26,retail,retail_po,15225,77.57,73.69,62.53

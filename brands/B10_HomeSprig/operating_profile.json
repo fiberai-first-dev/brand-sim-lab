@@ -1,0 +1,62 @@
+{
+  "brand_id": "B10",
+  "brand_name": "HomeSprig",
+  "fictional": true,
+  "region": "USA",
+  "country": "United States",
+  "currency": "USD",
+  "industry": "Home & living",
+  "customer_maturity": "growth",
+  "arr_local": 2250000.0,
+  "arr_band_label": "$0.5–3M ARR",
+  "channels": [
+    "Shopify",
+    "Amazon",
+    "big-box_retail"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Shopify",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 94.0,
+      "usual_accepted_fill_pct": 92.0,
+      "usual_on_time_unit_fill_pct": 88.0,
+      "notes": "Direct D2C channel; highest service levels. Company aims for 95%+ but current accepted fill ~92% and OTIF higher on D2C."
+    },
+    {
+      "channel": "Amazon",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 91.0,
+      "usual_accepted_fill_pct": 90.0,
+      "usual_on_time_unit_fill_pct": 82.0,
+      "notes": "Marketplace (seller-fulfilled) with slightly lower OTIF due to multi-warehouse splits and carrier variability."
+    },
+    {
+      "channel": "big-box_retail",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 89.0,
+      "usual_accepted_fill_pct": 88.0,
+      "usual_on_time_unit_fill_pct": 75.0,
+      "notes": "Fulfilled via vendor-managed inventory for big-box accounts; biweekly cadence and penalty terms for missed fills."
+    }
+  ],
+  "sku_count": 150,
+  "warehouse_count": 2,
+  "observation_months": 6,
+  "lead_time_days": 35,
+  "replenishment_cycle_days": 14,
+  "demand_volatility": 0.44,
+  "primary_pain": "supplier lead-time variability",
+  "seeded_problem_family": "supplier delays",
+  "constraint": "bulky inventory",
+  "hidden_tradeoff": "Cannot accept major disruption to current ERP/WMS integrations.",
+  "exception_types_claimed": [
+    "supplier_delay",
+    "stock_shortfall",
+    "backorder",
+    "damaged_in_transit",
+    "integration_failure"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

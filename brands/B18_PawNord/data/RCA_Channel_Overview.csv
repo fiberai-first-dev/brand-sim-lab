@@ -1,0 +1,5 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B18,subscriptions,owned_d2c,17642,92.09,92.09,62.45
+B18,Shopify,owned_d2c,17596,93.43,93.43,57.7
+B18,marketplaces,marketplace,17625,92.05,92.05,52.32
+B18,pet shops,retail_po,18227,89.97,89.48,45.71

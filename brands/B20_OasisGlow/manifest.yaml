@@ -1,0 +1,17 @@
+brand_id: B20
+brand_name: OasisGlow
+region: Middle East
+country: Saudi Arabia
+industry: "Beauty & personal care"
+tier: B
+score: 98
+arr_band_label: "$0.4–2M ARR"
+data_path: brands/B20_OasisGlow/data
+enabled_modules:
+  - core_fillrate
+  - trade_po_rca
+  - picking_exceptions
+channels:
+  - "Shopify"
+  - "Amazon.sa"
+  - "retail"

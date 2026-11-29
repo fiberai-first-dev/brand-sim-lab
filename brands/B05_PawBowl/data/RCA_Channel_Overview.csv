@@ -1,0 +1,5 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B05,Website,owned_d2c,20963,79.35,72.57,71.5
+B05,WhatsApp,owned_d2c,20888,77.31,70.55,69.53
+B05,Amazon,marketplace,21800,67.71,65.78,64.76
+B05,Flipkart,marketplace,22157,65.83,62.93,62.14

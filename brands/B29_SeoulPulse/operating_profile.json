@@ -1,0 +1,60 @@
+{
+  "brand_id": "B29",
+  "brand_name": "SeoulPulse",
+  "fictional": true,
+  "region": "Asia-Pacific",
+  "country": "South Korea",
+  "currency": "USD",
+  "industry": "Consumer electronics",
+  "customer_maturity": "growth",
+  "arr_local": 1568000.0,
+  "arr_band_label": "$0.4–2M ARR equiv.",
+  "channels": [
+    "Coupang",
+    "Naver",
+    "Website"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Coupang",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 93.0,
+      "usual_accepted_fill_pct": 93.0,
+      "usual_on_time_unit_fill_pct": 80.0,
+      "notes": "~60% of orders. Incheon fulfills ~70% of Coupang volume. SLA: next-day delivery commitment. Return/RTO impact included in net metrics."
+    },
+    {
+      "channel": "Naver",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 93.0,
+      "usual_accepted_fill_pct": 93.0,
+      "usual_on_time_unit_fill_pct": 85.0,
+      "notes": "~25% of orders. Incheon fulfills ~60% of Naver volume. Next-day delivery SLA; occasional marketplace sync lag (~30 min) creates oversell risk."
+    },
+    {
+      "channel": "Website",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 93.0,
+      "usual_accepted_fill_pct": 93.0,
+      "usual_on_time_unit_fill_pct": 75.0,
+      "notes": "Direct-to-consumer site ~15% of orders. Fulfilled ~50% from Incheon, ~50% from Busan. Higher error rates (picking/packing) out of Busan affect DTC OTIF."
+    }
+  ],
+  "sku_count": 150,
+  "warehouse_count": 2,
+  "observation_months": 6,
+  "lead_time_days": 7,
+  "replenishment_cycle_days": 9,
+  "demand_volatility": 0.51,
+  "primary_pain": "launch inventory imbalance",
+  "seeded_problem_family": "stock availability",
+  "constraint": "rapid product refresh; max safety-stock increase = 10%; limited budget for expedited freight; staffing at capacity",
+  "hidden_tradeoff": "Needs measurable value within 90 days, not just dashboard visuals.",
+  "exception_types_claimed": [
+    "stockouts",
+    "picking_packing_errors",
+    "carrier_delays"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

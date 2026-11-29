@@ -1,0 +1,117 @@
+{
+  "brand_id": "B08",
+  "brand_name": "RadiantForge",
+  "region": "USA",
+  "country": "United States",
+  "industry": "Beauty & personal care",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "consumer_order_rca",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Amazon",
+    "retail"
+  ],
+  "arr_band_label": "$0.5–3M ARR",
+  "data_path": "brands/B08_RadiantForge/data",
+  "discovery_features": [
+    "Automated reorder alerts",
+    "Supplier lead-time monitoring"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 3,
+    "iterations": 1,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 4,
+        "ui_score": 3,
+        "what_works": [
+          "Diagnosis separates accepted fill vs on-time which matches operating KPI fingerprint",
+          "Recommendation cards surface plausible root causes with evidence, confidence, and concrete interventions (STOCK_COVER_RECHECK)",
+          "Owner metadata (needs_review badge) and highlighted data gaps help surface follow-up work",
+          "Outcome measurement (baseline vs follow-up) and non-causal banner are honest and useful for pilots"
+        ],
+        "gaps": [
+          "Recommendation cards are redundant (same intervention repeated) and lack a clear prioritization metric visible on-card",
+          "Tab order buries Recommendations—not action-first for an operations pilot",
+          "No SKU search or compact table option makes drilling into problem SKUs slow",
+          "Causes screen lacks channel and confidence filters to narrow noisy cause lists",
+          "No export (CSV) for sharing or operational handoff",
+          "Cards lack expandable rationale/priority breakdown and clearer display of data gaps (which data is missing vs low-confidence)",
+          "Profile JSON not collapsible which hurts navigation and cognitive load"
+        ],
+        "must_have_next": [
+          "Move Recommendations tab earlier (top 3 tabs) and make Monthly KPIs still accessible",
+          "Add SKU search box and a compact table toggle for dense lists",
+          "Add channel and confidence filters on Causes and Recommendations pages",
+          "Add on-card visible priority metric (urgency score) and a small priority component breakdown; ensure cards show why one card ranks above another",
+          "Make recommendation rationale expandable (short summary on-card + expand for evidence and checks)",
+          "Enable CSV export of current Recommendations view (filters applied)",
+          "Highlight data gaps more clearly on-card (which fields missing and impact) and make Profile JSON collapsible"
+        ],
+        "sentiment_summary": "Positive — brand would pilot this build if UI/presentation tweaks are applied. They find the diagnosis and recommendation logic credible but need improved card clarity, prioritization visibility, search/filters, compact tables, and CSV export to operationalize recommendations.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "0d68e0893f3b4de2b221",
+          "7f08aa3f1706f05fe61d",
+          "b9d078476631d9de6430"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "US DTC operator — metrics-first, blunt, time-boxed pilots",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "stock availability"
+  },
+  "ui_config_path": "brands/B08_RadiantForge/ui_config.json"
+}

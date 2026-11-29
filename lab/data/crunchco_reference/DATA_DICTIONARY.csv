@@ -1,0 +1,34 @@
+table,rows,primary_key_or_grain,description,field_count
+SKU_Master.csv,36,See table columns,Sellable catalog with 12 physical base flavours and 36 sellable formats,10
+Bundle_BOM.csv,36,See table columns,Convert multipacks to physical base units,4
+Locations.csv,7,See table columns,"Warehouses, contract manufacturer, buyer receiving centres",4
+Channel_Listings.csv,108,See table columns,Seller channel listing IDs and active status,7
+Opening_Stock.csv,24,See table columns,Opening base-unit stock before April 2026,8
+Production.csv,648,See table columns,"Contract manufacturer receipts, planned vs actual",11
+Stock_Transfers.csv,37,See table columns,Warehouse-to-warehouse stock transfer records,13
+Inventory_Ledger.csv,26065,See table columns,All posted warehouse inventory movements; new blocked POs post no movements,10
+Customer_Orders.csv,16990,order_id,All own-site and seller-fulfilled marketplace consumer orders,8
+Customer_Lines.csv,25314,order_line_id,"All consumer order lines and units, including pack multipliers",21
+Trade_POs.csv,327,po_id,"All buyer POs for Blinkit and offline retail, including commercially blocked closed POs",8
+Trade_PO_Lines.csv,1314,po_line_id,"Original requested, allocated, picked, dispatched and GRN accepted quantities",25
+Shipments.csv,25373,See table columns,Shipped customer and trade lines; blocked POs without shipping have no rows,13
+Invoices.csv,25373,See table columns,Invoiced quantities for physically dispatched lines,11
+Trade_GRNs.csv,1248,See table columns,Trade buyer goods receipts and rejection reasons,12
+Trade_Channel_Commercial_Rules.csv,48,See table columns,Active SKU/vendor/price/UOM receiving policies for trade buyers,16
+Trade_PO_Commercial_Snapshots.csv,1314,See table columns,Commercial fields submitted on each trade PO line,12
+Trade_Validation_Events.csv,5256,validation_id,"Audit trail of vendor, price, SKU and UOM checks; blocking vs payment-only",14
+Trade_Receiving_Appointments.csv,762,appointment_id,Receiving appointments and observed gate arrival timing for trade deliveries,19
+Trade_Load_Shipment_Links.csv,1248,See table columns,"Bridge between PO lines, shipments, dock loads and appointments",7
+Warehouse_Pick_Dispatch_Events.csv,26598,pick_event_id,"Pick, scan and dispatch quantity evidence for consumer and trade lines",17
+STO_Dispatch_Consolidation_Events.csv,37,See table columns,STO scheduling and optional minimum dispatch quantity / consolidation evidence,20
+Trade_Receiving_Exceptions.csv,103,See table columns,Buyer GRN exceptions and rejected quantities,11
+RCA_Trade_PO_Lines.csv,1314,po_line_id,Auditable PO-line stage waterfall and evidence-oriented RCA classification,30
+RCA_Trade_Causes.csv,263,po_id × po_line_id × failure_stage × root_cause,One attributed lost-quantity row per failed operational stage and root cause,9
+RCA_Trade_PO_Summary.csv,327,po_id,One combined primary and secondary RCA per trade purchase order,25
+RCA_Trade_Service_Exceptions.csv,890,See table columns,Appointment and late-acceptance issues; separate from accepted-unit shortfall,7
+RCA_Consumer_Order_Lines.csv,25314,order_line_id,Fulfilment-stage diagnostic rows for all direct or seller-fulfilled consumer order lines,18
+RCA_Consumer_Causes.csv,1248,See table columns,Quantified consumer-order fulfilment causes,8
+RCA_Consumer_Orders.csv,16990,order_id,One primary and secondary classification per consumer order,11
+Monthly_Channel_KPIs.csv,30,See table columns,Thirty channel-month KPI rows recalculated against complete population,15
+RCA_Channel_Overview.csv,5,See table columns,Full-period KPI comparison across five channels,9
+RCA_Cause_Pareto.csv,21,See table columns,Units of shortfall by channel and RCA classification,3

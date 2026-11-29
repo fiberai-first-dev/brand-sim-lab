@@ -1,0 +1,19 @@
+brand_id: B02
+brand_name: GlowSutra
+region: India
+country: India
+industry: "Beauty & personal care"
+tier: C
+score: 93.5
+arr_band_label: "₹2–10 Cr ARR"
+data_path: brands/B02_GlowSutra/data
+enabled_modules:
+  - core_fillrate
+  - trade_po_rca
+  - consumer_order_rca
+  - variant_allocation
+  - otif_service
+channels:
+  - "Shopify"
+  - "Nykaa"
+  - "Amazon"

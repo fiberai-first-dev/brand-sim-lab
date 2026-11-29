@@ -1,0 +1,328 @@
+po_id,channel,po_created_date,receiving_location,supplier_warehouse,promised_receipt_date,buyer,po_status
+PO-00001,Blinkit,2026-04-01,BLI_MUM_DC,MUM_WH,2026-04-04,Blinkit,Fully dispatched
+PO-00002,Offline Retail,2026-04-02,RTL_MUM_DC,MUM_WH,2026-04-07,MetroMart (fictional),Fully dispatched
+PO-00003,Blinkit,2026-04-03,BLI_MUM_DC,MUM_WH,2026-04-06,Blinkit,Fully dispatched
+PO-00004,Offline Retail,2026-04-03,RTL_MUM_DC,MUM_WH,2026-04-08,MetroMart (fictional),Fully dispatched
+PO-00005,Blinkit,2026-04-04,BLI_MUM_DC,MUM_WH,2026-04-07,Blinkit,Partially dispatched
+PO-00006,Blinkit,2026-04-05,BLI_MUM_DC,MUM_WH,2026-04-08,Blinkit,Fully dispatched
+PO-00007,Offline Retail,2026-04-06,RTL_MUM_DC,MUM_WH,2026-04-11,MetroMart (fictional),Fully dispatched
+PO-00008,Blinkit,2026-04-07,BLI_MUM_DC,MUM_WH,2026-04-10,Blinkit,Fully dispatched
+PO-00009,Blinkit,2026-04-09,BLI_BLR_DC,BLR_WH,2026-04-12,Blinkit,Fully dispatched
+PO-00010,Blinkit,2026-04-10,BLI_MUM_DC,MUM_WH,2026-04-13,Blinkit,Fully dispatched
+PO-00011,Offline Retail,2026-04-10,RTL_MUM_DC,MUM_WH,2026-04-15,MetroMart (fictional),Fully dispatched
+PO-00012,Blinkit,2026-04-12,BLI_MUM_DC,MUM_WH,2026-04-15,Blinkit,Fully dispatched
+PO-00013,Blinkit,2026-04-13,BLI_MUM_DC,MUM_WH,2026-04-16,Blinkit,Partially dispatched
+PO-00014,Offline Retail,2026-04-13,RTL_MUM_DC,MUM_WH,2026-04-18,MetroMart (fictional),Fully dispatched
+PO-00015,Blinkit,2026-04-14,BLI_MUM_DC,MUM_WH,2026-04-17,Blinkit,Fully dispatched
+PO-00016,Offline Retail,2026-04-14,RTL_MUM_DC,MUM_WH,2026-04-19,MetroMart (fictional),Fully dispatched
+PO-00017,Blinkit,2026-04-15,BLI_MUM_DC,MUM_WH,2026-04-18,Blinkit,Fully dispatched
+PO-00018,Offline Retail,2026-04-15,RTL_MUM_DC,MUM_WH,2026-04-20,MetroMart (fictional),Fully dispatched
+PO-00019,Blinkit,2026-04-16,BLI_MUM_DC,MUM_WH,2026-04-19,Blinkit,Fully dispatched
+PO-00020,Blinkit,2026-04-18,BLI_BLR_DC,BLR_WH,2026-04-21,Blinkit,Fully dispatched
+PO-00021,Offline Retail,2026-04-18,RTL_MUM_DC,MUM_WH,2026-04-23,MetroMart (fictional),Fully dispatched
+PO-00022,Blinkit,2026-04-20,BLI_MUM_DC,MUM_WH,2026-04-23,Blinkit,Fully dispatched
+PO-00023,Blinkit,2026-04-21,BLI_MUM_DC,MUM_WH,2026-04-24,Blinkit,Fully dispatched
+PO-00024,Offline Retail,2026-04-21,RTL_MUM_DC,MUM_WH,2026-04-26,MetroMart (fictional),Fully dispatched
+PO-00025,Blinkit,2026-04-22,BLI_MUM_DC,MUM_WH,2026-04-25,Blinkit,Partially dispatched
+PO-00026,Blinkit,2026-04-23,BLI_BLR_DC,BLR_WH,2026-04-26,Blinkit,Fully dispatched
+PO-00027,Offline Retail,2026-04-23,RTL_MUM_DC,MUM_WH,2026-04-28,MetroMart (fictional),Partially dispatched
+PO-00028,Blinkit,2026-04-24,BLI_MUM_DC,MUM_WH,2026-04-27,Blinkit,Partially dispatched
+PO-00029,Offline Retail,2026-04-24,RTL_BLR_DC,BLR_WH,2026-04-29,MetroMart (fictional),Fully dispatched
+PO-00030,Offline Retail,2026-04-25,RTL_MUM_DC,MUM_WH,2026-04-30,MetroMart (fictional),Fully dispatched
+PO-00031,Blinkit,2026-04-26,BLI_BLR_DC,BLR_WH,2026-04-29,Blinkit,Partially dispatched
+PO-00032,Blinkit,2026-04-27,BLI_BLR_DC,BLR_WH,2026-04-30,Blinkit,Fully dispatched
+PO-00033,Offline Retail,2026-04-27,RTL_BLR_DC,BLR_WH,2026-05-02,MetroMart (fictional),Partially dispatched
+PO-00034,Blinkit,2026-04-28,BLI_BLR_DC,BLR_WH,2026-05-01,Blinkit,Fully dispatched
+PO-00035,Blinkit,2026-04-29,BLI_BLR_DC,BLR_WH,2026-05-02,Blinkit,Fully dispatched
+PO-00036,Offline Retail,2026-04-29,RTL_MUM_DC,MUM_WH,2026-05-04,MetroMart (fictional),Fully dispatched
+PO-00037,Blinkit,2026-04-30,BLI_BLR_DC,BLR_WH,2026-05-03,Blinkit,Fully dispatched
+PO-00038,Blinkit,2026-05-01,BLI_BLR_DC,BLR_WH,2026-05-04,Blinkit,Fully dispatched
+PO-00039,Blinkit,2026-05-02,BLI_MUM_DC,MUM_WH,2026-05-05,Blinkit,Fully dispatched
+PO-00040,Offline Retail,2026-05-02,RTL_BLR_DC,BLR_WH,2026-05-07,MetroMart (fictional),Fully dispatched
+PO-00041,Blinkit,2026-05-03,BLI_MUM_DC,MUM_WH,2026-05-06,Blinkit,Fully dispatched
+PO-00042,Blinkit,2026-05-05,BLI_BLR_DC,BLR_WH,2026-05-08,Blinkit,Fully dispatched
+PO-00043,Offline Retail,2026-05-05,RTL_MUM_DC,MUM_WH,2026-05-10,MetroMart (fictional),Fully dispatched
+PO-00044,Blinkit,2026-05-06,BLI_BLR_DC,BLR_WH,2026-05-09,Blinkit,Fully dispatched
+PO-00045,Offline Retail,2026-05-06,RTL_BLR_DC,BLR_WH,2026-05-11,MetroMart (fictional),Partially dispatched
+PO-00046,Blinkit,2026-05-07,BLI_BLR_DC,BLR_WH,2026-05-10,Blinkit,Fully dispatched
+PO-00047,Offline Retail,2026-05-07,RTL_MUM_DC,MUM_WH,2026-05-12,MetroMart (fictional),Fully dispatched
+PO-00048,Blinkit,2026-05-08,BLI_BLR_DC,BLR_WH,2026-05-11,Blinkit,Fully dispatched
+PO-00049,Offline Retail,2026-05-08,RTL_MUM_DC,MUM_WH,2026-05-13,MetroMart (fictional),Fully dispatched
+PO-00050,Offline Retail,2026-05-09,RTL_MUM_DC,MUM_WH,2026-05-14,MetroMart (fictional),Fully dispatched
+PO-00051,Blinkit,2026-05-10,BLI_MUM_DC,MUM_WH,2026-05-13,Blinkit,Fully dispatched
+PO-00052,Blinkit,2026-05-11,BLI_BLR_DC,BLR_WH,2026-05-14,Blinkit,Fully dispatched
+PO-00053,Offline Retail,2026-05-11,RTL_MUM_DC,MUM_WH,2026-05-16,MetroMart (fictional),Fully dispatched
+PO-00054,Blinkit,2026-05-12,BLI_MUM_DC,MUM_WH,2026-05-15,Blinkit,Partially dispatched
+PO-00055,Offline Retail,2026-05-12,RTL_BLR_DC,BLR_WH,2026-05-17,MetroMart (fictional),Fully dispatched
+PO-00056,Blinkit,2026-05-13,BLI_MUM_DC,MUM_WH,2026-05-16,Blinkit,Fully dispatched
+PO-00057,Offline Retail,2026-05-13,RTL_MUM_DC,MUM_WH,2026-05-18,MetroMart (fictional),Fully dispatched
+PO-00058,Blinkit,2026-05-14,BLI_BLR_DC,BLR_WH,2026-05-17,Blinkit,Fully dispatched
+PO-00059,Blinkit,2026-05-15,BLI_BLR_DC,BLR_WH,2026-05-18,Blinkit,Fully dispatched
+PO-00060,Offline Retail,2026-05-15,RTL_BLR_DC,BLR_WH,2026-05-20,MetroMart (fictional),Fully dispatched
+PO-00061,Blinkit,2026-05-16,BLI_MUM_DC,MUM_WH,2026-05-19,Blinkit,Fully dispatched
+PO-00062,Blinkit,2026-05-17,BLI_MUM_DC,MUM_WH,2026-05-20,Blinkit,Fully dispatched
+PO-00063,Offline Retail,2026-05-17,RTL_MUM_DC,MUM_WH,2026-05-22,MetroMart (fictional),Fully dispatched
+PO-00064,Blinkit,2026-05-18,BLI_MUM_DC,MUM_WH,2026-05-21,Blinkit,Fully dispatched
+PO-00065,Offline Retail,2026-05-18,RTL_MUM_DC,MUM_WH,2026-05-23,MetroMart (fictional),Fully dispatched
+PO-00066,Blinkit,2026-05-19,BLI_MUM_DC,MUM_WH,2026-05-22,Blinkit,Fully dispatched
+PO-00067,Offline Retail,2026-05-19,RTL_BLR_DC,BLR_WH,2026-05-24,MetroMart (fictional),Fully dispatched
+PO-00068,Blinkit,2026-05-20,BLI_BLR_DC,BLR_WH,2026-05-23,Blinkit,Fully dispatched
+PO-00069,Offline Retail,2026-05-20,RTL_MUM_DC,MUM_WH,2026-05-25,MetroMart (fictional),Partially dispatched
+PO-00070,Blinkit,2026-05-22,BLI_BLR_DC,BLR_WH,2026-05-25,Blinkit,Fully dispatched
+PO-00071,Offline Retail,2026-05-23,RTL_MUM_DC,MUM_WH,2026-05-28,MetroMart (fictional),Fully dispatched
+PO-00072,Blinkit,2026-05-24,BLI_MUM_DC,MUM_WH,2026-05-27,Blinkit,Fully dispatched
+PO-00073,Blinkit,2026-05-25,BLI_BLR_DC,BLR_WH,2026-05-28,Blinkit,Fully dispatched
+PO-00074,Offline Retail,2026-05-25,RTL_BLR_DC,BLR_WH,2026-05-30,MetroMart (fictional),Fully dispatched
+PO-00075,Blinkit,2026-05-26,BLI_MUM_DC,MUM_WH,2026-05-29,Blinkit,Fully dispatched
+PO-00076,Offline Retail,2026-05-26,RTL_MUM_DC,MUM_WH,2026-05-31,MetroMart (fictional),Fully dispatched
+PO-00077,Offline Retail,2026-05-27,RTL_MUM_DC,MUM_WH,2026-06-01,MetroMart (fictional),Fully dispatched
+PO-00078,Blinkit,2026-05-28,BLI_BLR_DC,BLR_WH,2026-05-31,Blinkit,Fully dispatched
+PO-00079,Offline Retail,2026-05-28,RTL_MUM_DC,MUM_WH,2026-06-02,MetroMart (fictional),Fully dispatched
+PO-00080,Blinkit,2026-05-29,BLI_MUM_DC,MUM_WH,2026-06-01,Blinkit,Fully dispatched
+PO-00081,Blinkit,2026-05-30,BLI_BLR_DC,BLR_WH,2026-06-02,Blinkit,Partially dispatched
+PO-00082,Blinkit,2026-05-31,BLI_MUM_DC,MUM_WH,2026-06-03,Blinkit,Fully dispatched
+PO-00083,Blinkit,2026-06-01,BLI_MUM_DC,MUM_WH,2026-06-04,Blinkit,Fully dispatched
+PO-00084,Offline Retail,2026-06-01,RTL_MUM_DC,MUM_WH,2026-06-06,MetroMart (fictional),Fully dispatched
+PO-00085,Blinkit,2026-06-02,BLI_BLR_DC,BLR_WH,2026-06-05,Blinkit,Fully dispatched
+PO-00086,Blinkit,2026-06-03,BLI_MUM_DC,MUM_WH,2026-06-06,Blinkit,Fully dispatched
+PO-00087,Blinkit,2026-06-04,BLI_MUM_DC,MUM_WH,2026-06-07,Blinkit,Fully dispatched
+PO-00088,Offline Retail,2026-06-04,RTL_MUM_DC,MUM_WH,2026-06-09,MetroMart (fictional),Fully dispatched
+PO-00089,Blinkit,2026-06-05,BLI_MUM_DC,MUM_WH,2026-06-08,Blinkit,Fully dispatched
+PO-00090,Offline Retail,2026-06-05,RTL_MUM_DC,MUM_WH,2026-06-10,MetroMart (fictional),Fully dispatched
+PO-00091,Blinkit,2026-06-06,BLI_BLR_DC,BLR_WH,2026-06-09,Blinkit,Fully dispatched
+PO-00092,Offline Retail,2026-06-06,RTL_MUM_DC,MUM_WH,2026-06-11,MetroMart (fictional),Partially dispatched
+PO-00093,Blinkit,2026-06-07,BLI_BLR_DC,BLR_WH,2026-06-10,Blinkit,Fully dispatched
+PO-00094,Blinkit,2026-06-08,BLI_BLR_DC,BLR_WH,2026-06-11,Blinkit,Partially dispatched
+PO-00095,Offline Retail,2026-06-08,RTL_MUM_DC,MUM_WH,2026-06-13,MetroMart (fictional),Partially dispatched
+PO-00096,Blinkit,2026-06-09,BLI_MUM_DC,MUM_WH,2026-06-12,Blinkit,Fully dispatched
+PO-00097,Offline Retail,2026-06-09,RTL_BLR_DC,BLR_WH,2026-06-14,MetroMart (fictional),Fully dispatched
+PO-00098,Blinkit,2026-06-10,BLI_BLR_DC,BLR_WH,2026-06-13,Blinkit,Partially dispatched
+PO-00099,Offline Retail,2026-06-10,RTL_MUM_DC,MUM_WH,2026-06-15,MetroMart (fictional),Partially dispatched
+PO-00100,Blinkit,2026-06-11,BLI_BLR_DC,BLR_WH,2026-06-14,Blinkit,Fully dispatched
+PO-00101,Blinkit,2026-06-12,BLI_BLR_DC,BLR_WH,2026-06-15,Blinkit,Fully dispatched
+PO-00102,Offline Retail,2026-06-12,RTL_BLR_DC,BLR_WH,2026-06-17,MetroMart (fictional),Fully dispatched
+PO-00103,Blinkit,2026-06-13,BLI_MUM_DC,MUM_WH,2026-06-16,Blinkit,Fully dispatched
+PO-00104,Offline Retail,2026-06-13,RTL_MUM_DC,MUM_WH,2026-06-18,MetroMart (fictional),Fully dispatched
+PO-00105,Blinkit,2026-06-14,BLI_MUM_DC,MUM_WH,2026-06-17,Blinkit,Fully dispatched
+PO-00106,Offline Retail,2026-06-14,RTL_BLR_DC,BLR_WH,2026-06-19,MetroMart (fictional),Fully dispatched
+PO-00107,Blinkit,2026-06-15,BLI_MUM_DC,MUM_WH,2026-06-18,Blinkit,Fully dispatched
+PO-00108,Blinkit,2026-06-16,BLI_BLR_DC,BLR_WH,2026-06-19,Blinkit,Partially dispatched
+PO-00109,Offline Retail,2026-06-16,RTL_MUM_DC,MUM_WH,2026-06-21,MetroMart (fictional),Fully dispatched
+PO-00110,Blinkit,2026-06-17,BLI_BLR_DC,BLR_WH,2026-06-20,Blinkit,Fully dispatched
+PO-00111,Offline Retail,2026-06-17,RTL_BLR_DC,BLR_WH,2026-06-22,MetroMart (fictional),Fully dispatched
+PO-00112,Blinkit,2026-06-18,BLI_BLR_DC,BLR_WH,2026-06-21,Blinkit,Partially dispatched
+PO-00113,Offline Retail,2026-06-18,RTL_MUM_DC,MUM_WH,2026-06-23,MetroMart (fictional),Partially dispatched
+PO-00114,Blinkit,2026-06-19,BLI_BLR_DC,BLR_WH,2026-06-22,Blinkit,Fully dispatched
+PO-00115,Offline Retail,2026-06-19,RTL_BLR_DC,BLR_WH,2026-06-24,MetroMart (fictional),Fully dispatched
+PO-00116,Blinkit,2026-06-20,BLI_MUM_DC,MUM_WH,2026-06-23,Blinkit,Fully dispatched
+PO-00117,Offline Retail,2026-06-20,RTL_MUM_DC,MUM_WH,2026-06-25,MetroMart (fictional),Fully dispatched
+PO-00118,Blinkit,2026-06-21,BLI_MUM_DC,MUM_WH,2026-06-24,Blinkit,Fully dispatched
+PO-00119,Blinkit,2026-06-22,BLI_BLR_DC,BLR_WH,2026-06-25,Blinkit,Fully dispatched
+PO-00120,Offline Retail,2026-06-22,RTL_MUM_DC,MUM_WH,2026-06-27,MetroMart (fictional),Fully dispatched
+PO-00121,Blinkit,2026-06-23,BLI_MUM_DC,MUM_WH,2026-06-26,Blinkit,Fully dispatched
+PO-00122,Blinkit,2026-06-24,BLI_BLR_DC,BLR_WH,2026-06-27,Blinkit,Fully dispatched
+PO-00123,Offline Retail,2026-06-24,RTL_MUM_DC,MUM_WH,2026-06-29,MetroMart (fictional),Partially dispatched
+PO-00124,Blinkit,2026-06-25,BLI_BLR_DC,BLR_WH,2026-06-28,Blinkit,Fully dispatched
+PO-00125,Offline Retail,2026-06-25,RTL_BLR_DC,BLR_WH,2026-06-30,MetroMart (fictional),Partially dispatched
+PO-00126,Blinkit,2026-06-26,BLI_MUM_DC,MUM_WH,2026-06-29,Blinkit,Fully dispatched
+PO-00127,Offline Retail,2026-06-26,RTL_BLR_DC,BLR_WH,2026-07-01,MetroMart (fictional),Partially dispatched
+PO-00128,Blinkit,2026-06-27,BLI_MUM_DC,MUM_WH,2026-06-30,Blinkit,Fully dispatched
+PO-00129,Offline Retail,2026-06-27,RTL_BLR_DC,BLR_WH,2026-07-02,MetroMart (fictional),Partially dispatched
+PO-00130,Blinkit,2026-06-28,BLI_MUM_DC,MUM_WH,2026-07-01,Blinkit,Fully dispatched
+PO-00131,Blinkit,2026-06-29,BLI_MUM_DC,MUM_WH,2026-07-02,Blinkit,Fully dispatched
+PO-00132,Offline Retail,2026-06-29,RTL_MUM_DC,MUM_WH,2026-07-04,MetroMart (fictional),Partially dispatched
+PO-00133,Blinkit,2026-06-30,BLI_MUM_DC,MUM_WH,2026-07-03,Blinkit,Partially dispatched
+PO-00134,Offline Retail,2026-06-30,RTL_BLR_DC,BLR_WH,2026-07-05,MetroMart (fictional),Partially dispatched
+PO-00135,Blinkit,2026-07-01,BLI_BLR_DC,BLR_WH,2026-07-04,Blinkit,Partially dispatched
+PO-00136,Offline Retail,2026-07-01,RTL_MUM_DC,MUM_WH,2026-07-06,MetroMart (fictional),Fully dispatched
+PO-00137,Blinkit,2026-07-02,BLI_MUM_DC,MUM_WH,2026-07-05,Blinkit,Fully dispatched
+PO-00138,Offline Retail,2026-07-02,RTL_BLR_DC,BLR_WH,2026-07-07,MetroMart (fictional),Partially dispatched
+PO-00139,Blinkit,2026-07-03,BLI_MUM_DC,MUM_WH,2026-07-06,Blinkit,Fully dispatched
+PO-00140,Blinkit,2026-07-03,BLI_BLR_DC,BLR_WH,2026-07-06,Blinkit,Partially dispatched
+PO-00141,Offline Retail,2026-07-03,RTL_BLR_DC,BLR_WH,2026-07-08,MetroMart (fictional),Partially dispatched
+PO-00142,Blinkit,2026-07-04,BLI_BLR_DC,BLR_WH,2026-07-07,Blinkit,Partially dispatched
+PO-00143,Offline Retail,2026-07-04,RTL_MUM_DC,MUM_WH,2026-07-09,MetroMart (fictional),Fully dispatched
+PO-00144,Blinkit,2026-07-05,BLI_MUM_DC,MUM_WH,2026-07-08,Blinkit,Fully dispatched
+PO-00145,Blinkit,2026-07-06,BLI_MUM_DC,MUM_WH,2026-07-09,Blinkit,Fully dispatched
+PO-00146,Offline Retail,2026-07-06,RTL_BLR_DC,BLR_WH,2026-07-11,MetroMart (fictional),Fully dispatched
+PO-00147,Blinkit,2026-07-07,BLI_BLR_DC,BLR_WH,2026-07-10,Blinkit,Fully dispatched
+PO-00148,Blinkit,2026-07-07,BLI_MUM_DC,MUM_WH,2026-07-10,Blinkit,Fully dispatched
+PO-00149,Blinkit,2026-07-08,BLI_BLR_DC,BLR_WH,2026-07-11,Blinkit,Partially dispatched
+PO-00150,Offline Retail,2026-07-08,RTL_MUM_DC,MUM_WH,2026-07-13,MetroMart (fictional),Partially dispatched
+PO-00151,Blinkit,2026-07-09,BLI_MUM_DC,MUM_WH,2026-07-12,Blinkit,Fully dispatched
+PO-00152,Offline Retail,2026-07-09,RTL_MUM_DC,MUM_WH,2026-07-14,MetroMart (fictional),Fully dispatched
+PO-00153,Blinkit,2026-07-10,BLI_MUM_DC,MUM_WH,2026-07-13,Blinkit,Partially dispatched
+PO-00154,Offline Retail,2026-07-10,RTL_BLR_DC,BLR_WH,2026-07-15,MetroMart (fictional),Partially dispatched
+PO-00155,Blinkit,2026-07-11,BLI_BLR_DC,BLR_WH,2026-07-14,Blinkit,Partially dispatched
+PO-00156,Offline Retail,2026-07-11,RTL_MUM_DC,MUM_WH,2026-07-16,MetroMart (fictional),Partially dispatched
+PO-00157,Blinkit,2026-07-12,BLI_BLR_DC,BLR_WH,2026-07-15,Blinkit,Partially dispatched
+PO-00158,Blinkit,2026-07-13,BLI_MUM_DC,MUM_WH,2026-07-16,Blinkit,Fully dispatched
+PO-00159,Offline Retail,2026-07-13,RTL_MUM_DC,MUM_WH,2026-07-18,MetroMart (fictional),Fully dispatched
+PO-00160,Blinkit,2026-07-14,BLI_MUM_DC,MUM_WH,2026-07-17,Blinkit,Partially dispatched
+PO-00161,Offline Retail,2026-07-14,RTL_BLR_DC,BLR_WH,2026-07-19,MetroMart (fictional),Partially dispatched
+PO-00162,Blinkit,2026-07-15,BLI_BLR_DC,BLR_WH,2026-07-18,Blinkit,Fully dispatched
+PO-00163,Offline Retail,2026-07-15,RTL_BLR_DC,BLR_WH,2026-07-20,MetroMart (fictional),Fully dispatched
+PO-00164,Blinkit,2026-07-16,BLI_BLR_DC,BLR_WH,2026-07-19,Blinkit,Partially dispatched
+PO-00165,Offline Retail,2026-07-16,RTL_MUM_DC,MUM_WH,2026-07-21,MetroMart (fictional),Fully dispatched
+PO-00166,Blinkit,2026-07-17,BLI_MUM_DC,MUM_WH,2026-07-20,Blinkit,Fully dispatched
+PO-00167,Offline Retail,2026-07-17,RTL_MUM_DC,MUM_WH,2026-07-22,MetroMart (fictional),Fully dispatched
+PO-00168,Blinkit,2026-07-18,BLI_MUM_DC,MUM_WH,2026-07-21,Blinkit,Fully dispatched
+PO-00169,Blinkit,2026-07-19,BLI_MUM_DC,MUM_WH,2026-07-22,Blinkit,Fully dispatched
+PO-00170,Blinkit,2026-07-20,BLI_MUM_DC,MUM_WH,2026-07-23,Blinkit,Fully dispatched
+PO-00171,Offline Retail,2026-07-20,RTL_BLR_DC,BLR_WH,2026-07-25,MetroMart (fictional),Partially dispatched
+PO-00172,Blinkit,2026-07-21,BLI_MUM_DC,MUM_WH,2026-07-24,Blinkit,Partially dispatched
+PO-00173,Offline Retail,2026-07-21,RTL_MUM_DC,MUM_WH,2026-07-26,MetroMart (fictional),Partially dispatched
+PO-00174,Blinkit,2026-07-22,BLI_BLR_DC,BLR_WH,2026-07-25,Blinkit,Fully dispatched
+PO-00175,Blinkit,2026-07-22,BLI_MUM_DC,MUM_WH,2026-07-25,Blinkit,Partially dispatched
+PO-00176,Offline Retail,2026-07-22,RTL_MUM_DC,MUM_WH,2026-07-27,MetroMart (fictional),Fully dispatched
+PO-00177,Blinkit,2026-07-23,BLI_MUM_DC,MUM_WH,2026-07-26,Blinkit,Fully dispatched
+PO-00178,Offline Retail,2026-07-23,RTL_MUM_DC,MUM_WH,2026-07-28,MetroMart (fictional),Fully dispatched
+PO-00179,Blinkit,2026-07-24,BLI_MUM_DC,MUM_WH,2026-07-27,Blinkit,Fully dispatched
+PO-00180,Offline Retail,2026-07-24,RTL_BLR_DC,BLR_WH,2026-07-29,MetroMart (fictional),Partially dispatched
+PO-00181,Blinkit,2026-07-25,BLI_BLR_DC,BLR_WH,2026-07-28,Blinkit,Fully dispatched
+PO-00182,Offline Retail,2026-07-25,RTL_BLR_DC,BLR_WH,2026-07-30,MetroMart (fictional),Partially dispatched
+PO-00183,Blinkit,2026-07-26,BLI_MUM_DC,MUM_WH,2026-07-29,Blinkit,Partially dispatched
+PO-00184,Offline Retail,2026-07-26,RTL_MUM_DC,MUM_WH,2026-07-31,MetroMart (fictional),Partially dispatched
+PO-00185,Blinkit,2026-07-27,BLI_MUM_DC,MUM_WH,2026-07-30,Blinkit,Partially dispatched
+PO-00186,Offline Retail,2026-07-27,RTL_MUM_DC,MUM_WH,2026-08-01,MetroMart (fictional),Partially dispatched
+PO-00187,Blinkit,2026-07-28,BLI_MUM_DC,MUM_WH,2026-07-31,Blinkit,Partially dispatched
+PO-00188,Offline Retail,2026-07-28,RTL_BLR_DC,BLR_WH,2026-08-02,MetroMart (fictional),Partially dispatched
+PO-00189,Blinkit,2026-07-29,BLI_BLR_DC,BLR_WH,2026-08-01,Blinkit,Partially dispatched
+PO-00190,Blinkit,2026-07-30,BLI_MUM_DC,MUM_WH,2026-08-02,Blinkit,Fully dispatched
+PO-00191,Offline Retail,2026-07-30,RTL_MUM_DC,MUM_WH,2026-08-04,MetroMart (fictional),Fully dispatched
+PO-00192,Blinkit,2026-07-31,BLI_BLR_DC,BLR_WH,2026-08-03,Blinkit,Fully dispatched
+PO-00193,Offline Retail,2026-07-31,RTL_MUM_DC,MUM_WH,2026-08-05,MetroMart (fictional),Fully dispatched
+PO-00194,Blinkit,2026-08-01,BLI_MUM_DC,MUM_WH,2026-08-04,Blinkit,Partially dispatched
+PO-00195,Blinkit,2026-08-02,BLI_MUM_DC,MUM_WH,2026-08-05,Blinkit,Partially dispatched
+PO-00196,Blinkit,2026-08-02,BLI_BLR_DC,BLR_WH,2026-08-05,Blinkit,Partially dispatched
+PO-00197,Blinkit,2026-08-03,BLI_MUM_DC,MUM_WH,2026-08-06,Blinkit,Fully dispatched
+PO-00198,Offline Retail,2026-08-03,RTL_MUM_DC,MUM_WH,2026-08-08,MetroMart (fictional),Partially dispatched
+PO-00199,Blinkit,2026-08-04,BLI_MUM_DC,MUM_WH,2026-08-07,Blinkit,Partially dispatched
+PO-00200,Blinkit,2026-08-05,BLI_MUM_DC,MUM_WH,2026-08-08,Blinkit,Partially dispatched
+PO-00201,Offline Retail,2026-08-05,RTL_MUM_DC,MUM_WH,2026-08-10,MetroMart (fictional),Fully dispatched
+PO-00202,Blinkit,2026-08-06,BLI_BLR_DC,BLR_WH,2026-08-09,Blinkit,Fully dispatched
+PO-00203,Blinkit,2026-08-06,BLI_MUM_DC,MUM_WH,2026-08-09,Blinkit,Fully dispatched
+PO-00204,Blinkit,2026-08-07,BLI_MUM_DC,MUM_WH,2026-08-10,Blinkit,Fully dispatched
+PO-00205,Offline Retail,2026-08-07,RTL_MUM_DC,MUM_WH,2026-08-12,MetroMart (fictional),Fully dispatched
+PO-00206,Blinkit,2026-08-08,BLI_BLR_DC,BLR_WH,2026-08-11,Blinkit,Fully dispatched
+PO-00207,Offline Retail,2026-08-08,RTL_MUM_DC,MUM_WH,2026-08-13,MetroMart (fictional),Partially dispatched
+PO-00208,Blinkit,2026-08-09,BLI_MUM_DC,MUM_WH,2026-08-12,Blinkit,Fully dispatched
+PO-00209,Blinkit,2026-08-10,BLI_MUM_DC,MUM_WH,2026-08-13,Blinkit,Partially dispatched
+PO-00210,Blinkit,2026-08-10,BLI_BLR_DC,BLR_WH,2026-08-13,Blinkit,Fully dispatched
+PO-00211,Offline Retail,2026-08-10,RTL_BLR_DC,BLR_WH,2026-08-15,MetroMart (fictional),Fully dispatched
+PO-00212,Blinkit,2026-08-11,BLI_BLR_DC,BLR_WH,2026-08-14,Blinkit,Partially dispatched
+PO-00213,Offline Retail,2026-08-11,RTL_BLR_DC,BLR_WH,2026-08-16,MetroMart (fictional),Fully dispatched
+PO-00214,Blinkit,2026-08-12,BLI_BLR_DC,BLR_WH,2026-08-15,Blinkit,Fully dispatched
+PO-00215,Offline Retail,2026-08-12,RTL_MUM_DC,MUM_WH,2026-08-17,MetroMart (fictional),Partially dispatched
+PO-00216,Blinkit,2026-08-13,BLI_BLR_DC,BLR_WH,2026-08-16,Blinkit,Fully dispatched
+PO-00217,Offline Retail,2026-08-13,RTL_MUM_DC,MUM_WH,2026-08-18,MetroMart (fictional),Fully dispatched
+PO-00218,Blinkit,2026-08-14,BLI_MUM_DC,MUM_WH,2026-08-17,Blinkit,Fully dispatched
+PO-00219,Offline Retail,2026-08-14,RTL_BLR_DC,BLR_WH,2026-08-19,MetroMart (fictional),Fully dispatched
+PO-00220,Blinkit,2026-08-15,BLI_MUM_DC,MUM_WH,2026-08-18,Blinkit,Fully dispatched
+PO-00221,Offline Retail,2026-08-15,RTL_BLR_DC,BLR_WH,2026-08-20,MetroMart (fictional),Fully dispatched
+PO-00222,Blinkit,2026-08-16,BLI_MUM_DC,MUM_WH,2026-08-19,Blinkit,Partially dispatched
+PO-00223,Offline Retail,2026-08-16,RTL_MUM_DC,MUM_WH,2026-08-21,MetroMart (fictional),Partially dispatched
+PO-00224,Blinkit,2026-08-17,BLI_BLR_DC,BLR_WH,2026-08-20,Blinkit,Partially dispatched
+PO-00225,Offline Retail,2026-08-17,RTL_BLR_DC,BLR_WH,2026-08-22,MetroMart (fictional),Fully dispatched
+PO-00226,Blinkit,2026-08-18,BLI_MUM_DC,MUM_WH,2026-08-21,Blinkit,Fully dispatched
+PO-00227,Offline Retail,2026-08-18,RTL_BLR_DC,BLR_WH,2026-08-23,MetroMart (fictional),Fully dispatched
+PO-00228,Blinkit,2026-08-19,BLI_BLR_DC,BLR_WH,2026-08-22,Blinkit,Partially dispatched
+PO-00229,Offline Retail,2026-08-19,RTL_BLR_DC,BLR_WH,2026-08-24,MetroMart (fictional),Partially dispatched
+PO-00230,Blinkit,2026-08-20,BLI_BLR_DC,BLR_WH,2026-08-23,Blinkit,Fully dispatched
+PO-00231,Blinkit,2026-08-21,BLI_MUM_DC,MUM_WH,2026-08-24,Blinkit,Partially dispatched
+PO-00232,Blinkit,2026-08-21,BLI_BLR_DC,BLR_WH,2026-08-24,Blinkit,Fully dispatched
+PO-00233,Offline Retail,2026-08-21,RTL_MUM_DC,MUM_WH,2026-08-26,MetroMart (fictional),Partially dispatched
+PO-00234,Blinkit,2026-08-22,BLI_BLR_DC,BLR_WH,2026-08-25,Blinkit,Fully dispatched
+PO-00235,Offline Retail,2026-08-22,RTL_MUM_DC,MUM_WH,2026-08-27,MetroMart (fictional),Partially dispatched
+PO-00236,Blinkit,2026-08-23,BLI_BLR_DC,BLR_WH,2026-08-26,Blinkit,Fully dispatched
+PO-00237,Blinkit,2026-08-24,BLI_BLR_DC,BLR_WH,2026-08-27,Blinkit,Partially dispatched
+PO-00238,Offline Retail,2026-08-24,RTL_MUM_DC,MUM_WH,2026-08-29,MetroMart (fictional),Fully dispatched
+PO-00239,Blinkit,2026-08-25,BLI_BLR_DC,BLR_WH,2026-08-28,Blinkit,Partially dispatched
+PO-00240,Blinkit,2026-08-26,BLI_BLR_DC,BLR_WH,2026-08-29,Blinkit,Partially dispatched
+PO-00241,Offline Retail,2026-08-26,RTL_MUM_DC,MUM_WH,2026-08-31,MetroMart (fictional),Fully dispatched
+PO-00242,Blinkit,2026-08-27,BLI_BLR_DC,BLR_WH,2026-08-30,Blinkit,Fully dispatched
+PO-00243,Offline Retail,2026-08-27,RTL_MUM_DC,MUM_WH,2026-09-01,MetroMart (fictional),Fully dispatched
+PO-00244,Blinkit,2026-08-28,BLI_MUM_DC,MUM_WH,2026-08-31,Blinkit,Fully dispatched
+PO-00245,Blinkit,2026-08-28,BLI_MUM_DC,MUM_WH,2026-08-31,Blinkit,Fully dispatched
+PO-00246,Offline Retail,2026-08-28,RTL_MUM_DC,MUM_WH,2026-09-02,MetroMart (fictional),Fully dispatched
+PO-00247,Blinkit,2026-08-29,BLI_BLR_DC,BLR_WH,2026-09-01,Blinkit,Fully dispatched
+PO-00248,Blinkit,2026-08-30,BLI_BLR_DC,BLR_WH,2026-09-02,Blinkit,Partially dispatched
+PO-00249,Offline Retail,2026-08-30,RTL_BLR_DC,BLR_WH,2026-09-04,MetroMart (fictional),Fully dispatched
+PO-00250,Blinkit,2026-08-31,BLI_MUM_DC,MUM_WH,2026-09-03,Blinkit,Fully dispatched
+PO-00251,Blinkit,2026-08-31,BLI_BLR_DC,BLR_WH,2026-09-03,Blinkit,Fully dispatched
+PO-00252,Blinkit,2026-09-01,BLI_MUM_DC,MUM_WH,2026-09-04,Blinkit,Partially dispatched
+PO-00253,Offline Retail,2026-09-01,RTL_BLR_DC,BLR_WH,2026-09-06,MetroMart (fictional),Partially dispatched
+PO-00254,Blinkit,2026-09-02,BLI_MUM_DC,MUM_WH,2026-09-05,Blinkit,Fully dispatched
+PO-00255,Offline Retail,2026-09-02,RTL_MUM_DC,MUM_WH,2026-09-07,MetroMart (fictional),Fully dispatched
+PO-00256,Blinkit,2026-09-03,BLI_MUM_DC,MUM_WH,2026-09-06,Blinkit,Fully dispatched
+PO-00257,Blinkit,2026-09-03,BLI_BLR_DC,BLR_WH,2026-09-06,Blinkit,Fully dispatched
+PO-00258,Offline Retail,2026-09-03,RTL_MUM_DC,MUM_WH,2026-09-08,MetroMart (fictional),Fully dispatched
+PO-00259,Blinkit,2026-09-04,BLI_MUM_DC,MUM_WH,2026-09-07,Blinkit,Fully dispatched
+PO-00260,Blinkit,2026-09-05,BLI_MUM_DC,MUM_WH,2026-09-08,Blinkit,Fully dispatched
+PO-00261,Offline Retail,2026-09-05,RTL_BLR_DC,BLR_WH,2026-09-10,MetroMart (fictional),Fully dispatched
+PO-00262,Blinkit,2026-09-06,BLI_MUM_DC,MUM_WH,2026-09-09,Blinkit,Fully dispatched
+PO-00263,Offline Retail,2026-09-06,RTL_BLR_DC,BLR_WH,2026-09-11,MetroMart (fictional),Fully dispatched
+PO-00264,Blinkit,2026-09-07,BLI_MUM_DC,MUM_WH,2026-09-10,Blinkit,Fully dispatched
+PO-00265,Offline Retail,2026-09-07,RTL_BLR_DC,BLR_WH,2026-09-12,MetroMart (fictional),Fully dispatched
+PO-00266,Blinkit,2026-09-08,BLI_MUM_DC,MUM_WH,2026-09-11,Blinkit,Fully dispatched
+PO-00267,Blinkit,2026-09-08,BLI_MUM_DC,MUM_WH,2026-09-11,Blinkit,Fully dispatched
+PO-00268,Offline Retail,2026-09-08,RTL_MUM_DC,MUM_WH,2026-09-13,MetroMart (fictional),Fully dispatched
+PO-00269,Blinkit,2026-09-09,BLI_MUM_DC,MUM_WH,2026-09-12,Blinkit,Fully dispatched
+PO-00270,Offline Retail,2026-09-09,RTL_BLR_DC,BLR_WH,2026-09-14,MetroMart (fictional),Partially dispatched
+PO-00271,Blinkit,2026-09-10,BLI_MUM_DC,MUM_WH,2026-09-13,Blinkit,Partially dispatched
+PO-00272,Offline Retail,2026-09-10,RTL_MUM_DC,MUM_WH,2026-09-15,MetroMart (fictional),Fully dispatched
+PO-00273,Blinkit,2026-09-11,BLI_MUM_DC,MUM_WH,2026-09-14,Blinkit,Fully dispatched
+PO-00274,Offline Retail,2026-09-11,RTL_MUM_DC,MUM_WH,2026-09-16,MetroMart (fictional),Partially dispatched
+PO-00275,Blinkit,2026-09-12,BLI_MUM_DC,MUM_WH,2026-09-15,Blinkit,Fully dispatched
+PO-00276,Blinkit,2026-09-12,BLI_MUM_DC,MUM_WH,2026-09-15,Blinkit,Fully dispatched
+PO-00277,Offline Retail,2026-09-12,RTL_MUM_DC,MUM_WH,2026-09-17,MetroMart (fictional),Partially dispatched
+PO-00278,Blinkit,2026-09-13,BLI_MUM_DC,MUM_WH,2026-09-16,Blinkit,Partially dispatched
+PO-00279,Blinkit,2026-09-13,BLI_MUM_DC,MUM_WH,2026-09-16,Blinkit,Fully dispatched
+PO-00280,Blinkit,2026-09-14,BLI_BLR_DC,BLR_WH,2026-09-17,Blinkit,Partially dispatched
+PO-00281,Blinkit,2026-09-14,BLI_MUM_DC,MUM_WH,2026-09-17,Blinkit,Partially dispatched
+PO-00282,Offline Retail,2026-09-14,RTL_BLR_DC,BLR_WH,2026-09-19,MetroMart (fictional),Fully dispatched
+PO-00283,Blinkit,2026-09-15,BLI_BLR_DC,BLR_WH,2026-09-18,Blinkit,Fully dispatched
+PO-00284,Offline Retail,2026-09-15,RTL_MUM_DC,MUM_WH,2026-09-20,MetroMart (fictional),Partially dispatched
+PO-00285,Blinkit,2026-09-16,BLI_MUM_DC,MUM_WH,2026-09-19,Blinkit,Fully dispatched
+PO-00286,Offline Retail,2026-09-16,RTL_MUM_DC,MUM_WH,2026-09-21,MetroMart (fictional),Fully dispatched
+PO-00287,Blinkit,2026-09-17,BLI_BLR_DC,BLR_WH,2026-09-20,Blinkit,Fully dispatched
+PO-00288,Offline Retail,2026-09-17,RTL_BLR_DC,BLR_WH,2026-09-22,MetroMart (fictional),Partially dispatched
+PO-00289,Blinkit,2026-09-18,BLI_MUM_DC,MUM_WH,2026-09-21,Blinkit,Partially dispatched
+PO-00290,Offline Retail,2026-09-18,RTL_MUM_DC,MUM_WH,2026-09-23,MetroMart (fictional),Fully dispatched
+PO-00291,Blinkit,2026-09-19,BLI_MUM_DC,MUM_WH,2026-09-22,Blinkit,Fully dispatched
+PO-00292,Offline Retail,2026-09-19,RTL_BLR_DC,BLR_WH,2026-09-24,MetroMart (fictional),Fully dispatched
+PO-00293,Blinkit,2026-09-20,BLI_MUM_DC,MUM_WH,2026-09-23,Blinkit,Fully dispatched
+PO-00294,Blinkit,2026-09-21,BLI_MUM_DC,MUM_WH,2026-09-24,Blinkit,Fully dispatched
+PO-00295,Offline Retail,2026-09-21,RTL_MUM_DC,MUM_WH,2026-09-26,MetroMart (fictional),Fully dispatched
+PO-00296,Blinkit,2026-09-22,BLI_MUM_DC,MUM_WH,2026-09-25,Blinkit,Fully dispatched
+PO-00297,Offline Retail,2026-09-22,RTL_MUM_DC,MUM_WH,2026-09-27,MetroMart (fictional),Partially dispatched
+PO-00298,Blinkit,2026-09-23,BLI_MUM_DC,MUM_WH,2026-09-26,Blinkit,Partially dispatched
+PO-00299,Offline Retail,2026-09-23,RTL_BLR_DC,BLR_WH,2026-09-28,MetroMart (fictional),Partially dispatched
+PO-00300,Blinkit,2026-09-24,BLI_MUM_DC,MUM_WH,2026-09-27,Blinkit,Partially dispatched
+PO-00301,Offline Retail,2026-09-24,RTL_MUM_DC,MUM_WH,2026-09-29,MetroMart (fictional),Partially dispatched
+PO-00302,Blinkit,2026-09-25,BLI_MUM_DC,MUM_WH,2026-09-28,Blinkit,Fully dispatched
+PO-00303,Offline Retail,2026-09-25,RTL_MUM_DC,MUM_WH,2026-09-30,MetroMart (fictional),Fully dispatched
+PO-00304,Blinkit,2026-09-26,BLI_MUM_DC,MUM_WH,2026-09-29,Blinkit,Partially dispatched
+PO-00305,Blinkit,2026-09-26,BLI_BLR_DC,BLR_WH,2026-09-29,Blinkit,Fully dispatched
+PO-00306,Offline Retail,2026-09-26,RTL_MUM_DC,MUM_WH,2026-10-01,MetroMart (fictional),Fully dispatched
+PO-00307,Blinkit,2026-09-27,BLI_MUM_DC,MUM_WH,2026-09-30,Blinkit,Partially dispatched
+PO-00308,Offline Retail,2026-09-27,RTL_MUM_DC,MUM_WH,2026-10-02,MetroMart (fictional),Fully dispatched
+PO-00309,Blinkit,2026-09-28,BLI_MUM_DC,MUM_WH,2026-10-01,Blinkit,Partially dispatched
+PO-00310,Blinkit,2026-09-28,BLI_MUM_DC,MUM_WH,2026-10-01,Blinkit,Fully dispatched
+PO-00311,Offline Retail,2026-09-28,RTL_BLR_DC,BLR_WH,2026-10-03,MetroMart (fictional),Fully dispatched
+PO-00312,Blinkit,2026-09-29,BLI_BLR_DC,BLR_WH,2026-10-02,Blinkit,Fully dispatched
+PO-00313,Offline Retail,2026-09-29,RTL_MUM_DC,MUM_WH,2026-10-04,MetroMart (fictional),Fully dispatched
+PO-00314,Blinkit,2026-09-30,BLI_MUM_DC,MUM_WH,2026-10-03,Blinkit,Fully dispatched
+PO-00315,Offline Retail,2026-09-30,RTL_MUM_DC,MUM_WH,2026-10-05,MetroMart (fictional),Partially dispatched
+PO-00316,Offline Retail,2026-06-13,RTL_MUM_DC,MUM_WH,2026-06-16,MetroMart,Closed - commercial validation hold
+PO-00317,Blinkit,2026-06-22,BLI_BLR_DC,BLR_WH,2026-06-26,Blinkit,Closed - commercial validation hold
+PO-00318,Blinkit,2026-07-01,BLI_MUM_DC,MUM_WH,2026-07-06,Blinkit,Closed - commercial validation hold
+PO-00319,Offline Retail,2026-07-07,RTL_BLR_DC,BLR_WH,2026-07-10,MetroMart,Closed - commercial validation hold
+PO-00320,Blinkit,2026-07-16,BLI_MUM_DC,MUM_WH,2026-07-20,Blinkit,Closed - commercial validation hold
+PO-00321,Blinkit,2026-07-25,BLI_BLR_DC,BLR_WH,2026-07-30,Blinkit,Closed - commercial validation hold
+PO-00322,Offline Retail,2026-07-31,RTL_MUM_DC,MUM_WH,2026-08-03,MetroMart,Closed - commercial validation hold
+PO-00323,Blinkit,2026-08-09,BLI_BLR_DC,BLR_WH,2026-08-13,Blinkit,Closed - commercial validation hold
+PO-00324,Blinkit,2026-08-18,BLI_MUM_DC,MUM_WH,2026-08-23,Blinkit,Closed - commercial validation hold
+PO-00325,Offline Retail,2026-08-24,RTL_BLR_DC,BLR_WH,2026-08-27,MetroMart,Closed - commercial validation hold
+PO-00326,Blinkit,2026-09-02,BLI_MUM_DC,MUM_WH,2026-09-06,Blinkit,Closed - commercial validation hold
+PO-00327,Blinkit,2026-09-11,BLI_BLR_DC,BLR_WH,2026-09-16,Blinkit,Closed - commercial validation hold

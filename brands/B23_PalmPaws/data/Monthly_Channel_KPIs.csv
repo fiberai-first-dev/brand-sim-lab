@@ -1,0 +1,13 @@
+brand_id,channel,channel_type,month,requested_units,dispatched_units,accepted_units,on_time_accepted_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B23,Shopify,owned_d2c,2026-04-01,3229,2744,2744,2300,84.98,84.98,71.23
+B23,Shopify,owned_d2c,2026-05-01,3023,2569,2569,2153,84.98,84.98,71.22
+B23,Shopify,owned_d2c,2026-06-01,3328,2828,2828,2371,84.98,84.98,71.24
+B23,Shopify,owned_d2c,2026-07-01,3131,2341,2341,1761,74.77,74.77,56.24
+B23,Shopify,owned_d2c,2026-08-01,2998,2369,2369,2136,79.02,79.02,71.25
+B23,Shopify,owned_d2c,2026-09-01,3135,2664,2664,2233,84.98,84.98,71.23
+B23,pet retail,retail_po,2026-04-01,3200,2624,2624,1975,82.0,82.0,61.72
+B23,pet retail,retail_po,2026-05-01,3433,2815,2815,2119,82.0,82.0,61.72
+B23,pet retail,retail_po,2026-06-01,3136,2571,2571,1936,81.98,81.98,61.73
+B23,pet retail,retail_po,2026-07-01,3349,2416,2416,1632,72.14,72.14,48.73
+B23,pet retail,retail_po,2026-08-01,3025,2306,2306,1867,76.23,76.23,61.72
+B23,pet retail,retail_po,2026-09-01,3419,2803,2803,2111,81.98,81.98,61.74

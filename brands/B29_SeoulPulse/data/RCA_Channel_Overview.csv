@@ -1,0 +1,4 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B29,Coupang,marketplace,16375,90.07,90.07,73.4
+B29,Naver,marketplace,17195,90.07,90.07,77.98
+B29,Website,owned_d2c,17242,89.94,89.94,68.68

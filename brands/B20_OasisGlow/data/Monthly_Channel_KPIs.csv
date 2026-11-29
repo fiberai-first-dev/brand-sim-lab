@@ -1,0 +1,13 @@
+brand_id,channel,channel_type,month,requested_units,dispatched_units,accepted_units,on_time_accepted_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B20,Amazon.sa,marketplace,2026-04-01,2886,2366,2366,2083,81.98,81.98,72.18
+B20,Amazon.sa,marketplace,2026-05-01,2796,2292,2292,2018,81.97,81.97,72.17
+B20,Amazon.sa,marketplace,2026-06-01,2726,2235,2235,1968,81.99,81.99,72.19
+B20,Amazon.sa,marketplace,2026-07-01,2564,1850,1850,1461,72.15,72.15,56.98
+B20,Amazon.sa,marketplace,2026-08-01,2719,2073,2073,1963,76.24,76.24,72.2
+B20,Amazon.sa,marketplace,2026-09-01,2676,2194,2194,1932,81.99,81.99,72.2
+B20,retail,retail_po,2026-04-01,2825,2203,2175,1932,77.98,76.99,68.39
+B20,retail,retail_po,2026-05-01,2509,1957,1931,1716,78.0,76.96,68.39
+B20,retail,retail_po,2026-06-01,3040,2371,2340,2079,77.99,76.97,68.39
+B20,retail,retail_po,2026-07-01,2632,1806,1783,1421,68.62,67.74,53.99
+B20,retail,retail_po,2026-08-01,2761,2002,1977,1888,72.51,71.6,68.38
+B20,retail,retail_po,2026-09-01,2785,2172,2144,1904,77.99,76.98,68.37

@@ -1,0 +1,80 @@
+{
+  "brand_id": "B01",
+  "brand_name": "MasalaTrail",
+  "fictional": true,
+  "region": "India",
+  "country": "India",
+  "currency": "INR",
+  "industry": "Snacking",
+  "customer_maturity": "growth",
+  "arr_local": 49600000.0,
+  "arr_band_label": "₹2–10 Cr ARR",
+  "channels": [
+    "Blinkit",
+    "Zepto",
+    "Amazon",
+    "Nykaa",
+    "Direct"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Blinkit",
+      "channel_type": "quick_commerce_po",
+      "usual_dispatch_fill_pct": 92.0,
+      "usual_accepted_fill_pct": 90.0,
+      "usual_on_time_unit_fill_pct": 40.0,
+      "notes": "Quick-commerce; large share of orders. OTIF constrained by pick-time stockouts and tight delivery SLAs (30–45 min)."
+    },
+    {
+      "channel": "Zepto",
+      "channel_type": "quick_commerce_po",
+      "usual_dispatch_fill_pct": 92.0,
+      "usual_accepted_fill_pct": 90.0,
+      "usual_on_time_unit_fill_pct": 40.0,
+      "notes": "Quick-commerce; similar profile to Blinkit with tight OTIF requirements and stockout-driven misses."
+    },
+    {
+      "channel": "Amazon",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 95.0,
+      "usual_accepted_fill_pct": 94.0,
+      "usual_on_time_unit_fill_pct": 90.0,
+      "notes": "Marketplace orders with 24-hr SLA; Amazon logistics used as last-mile for many orders."
+    },
+    {
+      "channel": "Nykaa",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 95.0,
+      "usual_accepted_fill_pct": 94.0,
+      "usual_on_time_unit_fill_pct": 88.0,
+      "notes": "Marketplace channel with multi-hour to 24-hr expectations; performance close to overall dispatch target."
+    },
+    {
+      "channel": "Direct",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 95.0,
+      "usual_accepted_fill_pct": 95.0,
+      "usual_on_time_unit_fill_pct": 85.0,
+      "notes": "Direct sales (website/other owned channels). Dispatch target cited at ~95%, OTIF near overall 85%."
+    }
+  ],
+  "sku_count": 150,
+  "warehouse_count": 3,
+  "observation_months": 6,
+  "lead_time_days": 6,
+  "replenishment_cycle_days": 7,
+  "demand_volatility": 0.23,
+  "primary_pain": "bestseller stockouts across quick commerce",
+  "seeded_problem_family": "stock availability",
+  "constraint": "limited expiry window",
+  "hidden_tradeoff": "Cannot accept major disruption to current ERP/WMS integrations.",
+  "exception_types_claimed": [
+    "stock_shortfall",
+    "allocation_gap",
+    "short_picks",
+    "expired_near_expiry",
+    "cancellations_backorders"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

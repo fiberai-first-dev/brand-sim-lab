@@ -1,0 +1,113 @@
+{
+  "brand_id": "B22",
+  "brand_name": "SwiftAbaya",
+  "region": "Middle East",
+  "country": "Saudi Arabia",
+  "industry": "Fashion",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "consumer_order_rca",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "marketplaces"
+  ],
+  "arr_band_label": "$0.4–2M ARR",
+  "data_path": "brands/B22_SwiftAbaya/data",
+  "discovery_features": [
+    "Automated reorder alerts",
+    "Supplier lead-time monitoring"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 3,
+    "iterations": 1,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 4,
+        "ui_score": 3,
+        "what_works": [
+          "Clear RCA surfaces and separation of accepted fill vs on-time unit fill",
+          "Recommendation cards are explanation-rich with confidence, evidence, impact-at-risk and required checks",
+          "Owner needs_review badge and data-gap highlighting increase actionability",
+          "Outcomes banner and observational before/after measurement are appropriate and honest about causality"
+        ],
+        "gaps": [
+          "Recommendation cards repeat the same intervention across distinct root causes — reduces clarity",
+          "No SKU search or channel/confidence filters — hard to surface specific problems quickly",
+          "Tab order places less-actionable screens before Recommendations/Outcomes (poor prioritization)",
+          "Tables are not compact — slows scanning of dense operational data",
+          "No export (CSV) for recommendations — limits operational handoff and tracking",
+          "Rationale and priority breakdowns on cards are not expandable/visible which limits fast triage"
+        ],
+        "must_have_next": [
+          "Add SKU search and channel filter (at minimum) to the Causes/Recommendations views",
+          "Add a confidence filter (and/or sort-by-confidence) on Recommendations/Causes",
+          "Reorder tabs so Recommendations and Outcomes appear earlier (e.g., Recommendations → Outcomes → Monthly KPIs → RCA)",
+          "Enable compact table mode for dense lists (PO-lines, Causes, Evidence)",
+          "Provide recommendations export (CSV) for operational handoff"
+        ],
+        "sentiment_summary": "Generally positive — the diagnosis and lean action engine are useful and would be piloted, but several UI/presentation changes (filters, tab order, compact tables, export, reduce repetition on cards) are required to make it operationally smooth.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "bda639d3da830309f19d",
+          "6ba70cf784c8bef02d32",
+          "781df7b3d94f9bdd6a93"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "KSA growth retail — ambitious scale, partner SLAs, formal negotiation",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "stock availability"
+  },
+  "ui_config_path": "brands/B22_SwiftAbaya/ui_config.json"
+}

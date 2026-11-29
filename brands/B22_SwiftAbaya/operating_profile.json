@@ -1,0 +1,62 @@
+{
+  "brand_id": "B22",
+  "brand_name": "SwiftAbaya",
+  "fictional": true,
+  "region": "Middle East",
+  "country": "Saudi Arabia",
+  "currency": "USD",
+  "industry": "Fashion",
+  "customer_maturity": "growth",
+  "arr_local": 624000.0,
+  "arr_band_label": "$0.4–2M ARR",
+  "channels": [
+    "own_site",
+    "Amazon.sa",
+    "retail_partners"
+  ],
+  "channel_fills": [
+    {
+      "channel": "own_site",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 88.0,
+      "usual_accepted_fill_pct": 88.0,
+      "usual_on_time_unit_fill_pct": 82.0,
+      "notes": "Own-site accounts for ~60% of sales; more favorable SLAs and best performance among channels. Target fill = 90%, OTIF = 85%."
+    },
+    {
+      "channel": "Amazon.sa",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 83.0,
+      "usual_accepted_fill_pct": 83.0,
+      "usual_on_time_unit_fill_pct": 78.0,
+      "notes": "Amazon.sa ~30% of sales; performance constrained by marketplace compliance. Targets same company-wide (fill 90%, OTIF 85%)."
+    },
+    {
+      "channel": "retail_partners",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 86.0,
+      "usual_accepted_fill_pct": 86.0,
+      "usual_on_time_unit_fill_pct": 75.0,
+      "notes": "Retail partners ~10% of sales; SLAs differ by partner. Channel-level OTIF is tracked separately."
+    }
+  ],
+  "sku_count": 200,
+  "warehouse_count": 2,
+  "observation_months": 6,
+  "lead_time_days": 14,
+  "replenishment_cycle_days": 7,
+  "demand_volatility": 0.44,
+  "primary_pain": "size/colour imbalances",
+  "seeded_problem_family": "stock availability",
+  "constraint": "festival-season peaks",
+  "hidden_tradeoff": "Cannot accept major disruption to current ERP/WMS integrations.",
+  "exception_types_claimed": [
+    "cancellations",
+    "stockouts/backorders",
+    "returns",
+    "carrier_delays",
+    "wrong-picks"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

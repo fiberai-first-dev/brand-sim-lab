@@ -1,0 +1,8 @@
+location_id,location_type,city,state
+MUM_WH,Brand warehouse,Mumbai,Maharashtra
+BLR_WH,Brand warehouse,Bengaluru,Karnataka
+PUN_MFG,Contract manufacturer,Pune,Maharashtra
+BLI_MUM_DC,Q-commerce receiver,Mumbai,Maharashtra
+BLI_BLR_DC,Q-commerce receiver,Bengaluru,Karnataka
+RTL_MUM_DC,Retailer receiver,Mumbai,Maharashtra
+RTL_BLR_DC,Retailer receiver,Bengaluru,Karnataka

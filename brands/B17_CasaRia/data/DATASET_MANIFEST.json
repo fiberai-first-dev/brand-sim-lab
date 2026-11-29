@@ -1,0 +1,34 @@
+{
+  "brand_id": "B17",
+  "brand_name": "CasaRia",
+  "region": "Europe",
+  "country": "Spain",
+  "industry": "Home & living",
+  "currency": "EUR",
+  "arr_local": 1009000.0,
+  "arr_band_label": "€0.4–2.5M ARR",
+  "data_tier": "B",
+  "source": "live-interview",
+  "schema_reference": "lab/data/crunchco_reference (shapes & RCA principles only)",
+  "tables": [
+    "SKU_Master.csv",
+    "Locations.csv",
+    "Monthly_Channel_KPIs.csv",
+    "RCA_Channel_Overview.csv",
+    "Trade_POs.csv",
+    "Trade_PO_Lines.csv",
+    "RCA_Trade_Causes.csv",
+    "RCA_Trade_PO_Summary.csv",
+    "RCA_Trade_Service_Exceptions.csv",
+    "Customer_Orders.csv",
+    "Customer_Lines.csv"
+  ],
+  "counts": {
+    "skus": 350,
+    "warehouses": 4,
+    "trade_pos": 18,
+    "consumer_orders": 450,
+    "cause_rows": 54
+  },
+  "note": "Synthetic Level-2-lite. Not real company data. OTIF unit fill ≠ order-level OTIF."
+}

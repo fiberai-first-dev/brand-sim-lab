@@ -1,0 +1,208 @@
+{
+  "brand_id": "B19",
+  "brand_name": "DesertBite",
+  "region": "Middle East",
+  "country": "UAE",
+  "industry": "Snacking",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "commercial_validation",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Noon",
+    "grocery"
+  ],
+  "arr_band_label": "$0.4–2M ARR",
+  "data_path": "brands/B19_DesertBite/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": false,
+    "final_score": 3,
+    "final_ui_score": 4,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "commercial_validation",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 3,
+        "what_works": [
+          "Diagnosis separates accepted fill rate from on-time unit fill (clear, actionable distinction)",
+          "Lean Action Engine design (owner mapping, playbooks, ranked recommendation cards, measurement snapshot) aligns with DesertBite operational needs",
+          "Recommendation cards surface data gaps and show conservative, evidence‑based guidance (avoids false ROI/ticketing)",
+          "Outcomes banner and owner needs_review badge surface important caveats"
+        ],
+        "gaps": [
+          "No Cause channel filter — makes it hard to focus recommendations by marketplace (Noon vs Amazon.ae)",
+          "No SKU search — slows triage of top-SKU risks called out on cards",
+          "No compact table option — key metrics and lists require too much scrolling/scan time",
+          "Recommendation cards lack priority component breakdown and expandable rationale for faster trust-building",
+          "No export (CSV) for recommendations — prevents handoff into internal review/workflows",
+          "Landing/tab order is acceptable but Recommendations tab is buried (tab order reduces discoverability)"
+        ],
+        "must_have_next": [
+          "Add Cause channel filter on Causes and Recommendations views",
+          "Add SKU search (global or per-tab) with direct jump to PO-line waterfall and card context",
+          "Enable compact/condensed table view to increase scannability for Monthly KPIs, PO lists and Causes",
+          "Add export to CSV for Recommendations (cards + data gaps + owner fields)",
+          "Surface priority component breakdown on recommendation cards and make rationale expandable (collapse/expand)",
+          "Move Recommendations tab earlier (or add a prominent Recommendations quick-link)"
+        ],
+        "sentiment_summary": "Overall positive but cautious. Brand values the conservative, evidence-first recommendations and the clear diagnosis split; they would consider piloting only after specific UI/presentation fixes that improve filtering, search, compactness and exportability.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "97fddcf9f322b0830ef4"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "commercial_validation",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": false,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 4,
+        "what_works": [
+          "Clear separation of accepted fill vs on-time unit fill (diagnosis)",
+          "Lean Action Engine read-only POC (M1–M5) with transparent evidence/confidence and data-gap highlighting",
+          "Recommendation cards show priority breakdown, expandable rationale, and impact-at-risk — improves trust",
+          "Streamlit UI added SKU search, channel filter on Causes, compact tables, and CSV export for recommendations",
+          "Outcomes tab shows non-causal banner and baseline/follow-up measurement (honest framing)"
+        ],
+        "gaps": [
+          "SKU search is not present across all relevant modules (Recommendations and Outcomes need SKU-level filter/search)",
+          "No channel filter on Recommendations (makes marketplace-scoped triage — e.g., Noon vs Amazon.ae — cumbersome)",
+          "Recommendations tab discoverability still weak — landing/tab prominence needs raising and clear entry cues",
+          "Confidence / evidence filtering is missing (can't quickly hide low-confidence cards like confidence=0.3)",
+          "Compact table density is applied but key metric visibility and inline priority indicators are still hard to scan at-a-glance",
+          "Owner assignment and lightweight next-step handoff (even read-only link-to-workflow or export with owner column) are absent — makes operational followup clunkier",
+          "Profile JSON remains expanded (collapse option missing) and some lists require too much vertical scrolling"
+        ],
+        "must_have_next": [
+          "Add SKU search/filter across Recommendations and Outcomes tabs (not just Causes/PO lines)",
+          "Add channel filter to the Recommendations tab so users can focus on a single marketplace (Noon vs Amazon.ae)",
+          "Expose a confidence/evidence filter on Recommendations to hide low-confidence suggestions by default",
+          "Promote Recommendations as the landing view (or add a prominent Recommendations card on initial landing) to improve discoverability",
+          "Provide a compact/condensed toggle plus inline priority badges in tables for faster scanning",
+          "Include owner column and exportable owner-needs_review flag in the recommendations CSV to streamline handoffs",
+          "Add collapse control for Profile JSON and reduce vertical whitespace in key lists to limit scrolling"
+        ],
+        "sentiment_summary": "Positive about progress: diagnosis clarity and the read-only Lean Action Engine are useful and transparently framed. However, remaining UI gaps (cross-module SKU search, Recommendations channel filter, confidence filtering, and discoverability) are material for operations at DesertBite; these should be resolved before piloting.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "97fddcf9f322b0830ef4"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "UAE omnichannel — Noon/Amazon.ae speed, premium service expectations",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 1,
+    "family": "master-data validation"
+  },
+  "ui_config_path": "brands/B19_DesertBite/ui_config.json"
+}

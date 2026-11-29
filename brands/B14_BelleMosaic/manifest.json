@@ -1,0 +1,211 @@
+{
+  "brand_id": "B14",
+  "brand_name": "BelleMosaic",
+  "region": "Europe",
+  "country": "France",
+  "industry": "Beauty & personal care",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "expiry_replenishment",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Sephora",
+    "retail"
+  ],
+  "arr_band_label": "€0.4–2.5M ARR",
+  "data_path": "brands/B14_BelleMosaic/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": false,
+    "final_score": 3,
+    "final_ui_score": 4,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "expiry_replenishment",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 4,
+        "ui_score": 2,
+        "what_works": [
+          "Clear separation of accepted fill rate vs on-time unit fill",
+          "Recommendation cards are succinct, prioritized and evidence-backed (confidence, evidence links)",
+          "Action playbooks and check-first lists provide practical next steps for operators",
+          "Highlights data gaps and shows non-causal outcomes banner — good transparency"
+        ],
+        "gaps": [
+          "No channel or causes filters — hard to focus recommendations by channel or cause",
+          "No confidence-level filter to triage high-confidence items quickly",
+          "Tab order is suboptimal (Recommendations buried; users expect action-first flow)",
+          "SKU search missing — difficult to jump to a specific SKU view from recommendations",
+          "No export (CSV) for recommendations or ability to bulk-save/share cards",
+          "Recommendation cards lack clearer explanation of the practical implication of each listed data gap (impact on actionability)",
+          "Compact/condensed table views and expandable rationale are missing — cards can feel verbose on the page",
+          "Priority component breakdown on cards not shown — reduces at-a-glance triage speed"
+        ],
+        "must_have_next": [
+          "Add filters on Causes/Recommendations for: channel, cause type, and confidence bands (high/med/low)",
+          "Re-order tabs so Recommendations appear immediately after Monthly KPIs (Monthly KPIs → Recommendations → Trade PO RCA → PO lines → Causes → Outcomes → Profile → Manifest)",
+          "Add SKU search box (global in header) and enable linking from a recommendation card to the SKU-specific profile/page",
+          "Enable export of currently-visible recommendations to CSV (include fields: card id, SKU, channel, cause, confidence, impact_at_risk, data_gaps, recommended_intervention)",
+          "Show brief, plain-language explanation next to each data gap on the card (why it matters and whether action is advisable without it)",
+          "Support compact table/card density toggle and expandable rationale on cards (collapsed by default, expand to see full evidence and measurement notes)",
+          "Add a visible confidence/priority badge breakdown on each card (e.g., Confidence:85%, Priority:High, Impact:78 units)"
+        ],
+        "sentiment_summary": "The reviewer finds the diagnosis and recommendations useful and clear, especially the separation of fill metrics and the evidence-backed cards. However the current Streamlit UI lacks key filters (cause/channel/confidence), SKU search, better tab ordering, export, and clearer data-gap descriptions — these UI changes are requested before piloting.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "5ff4d7a4a54bece739f6",
+          "47f0ec3539c59973ed82",
+          "5f75a85648d5938870a8"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "expiry_replenishment",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 4,
+        "what_works": [
+          "Diagnosis framework clearly separates accepted fill rate vs on-time — valuable and relevant for BelleMosaic.",
+          "Recommendation cards are evidence-backed, ranked, and include impact ranges (units_at_risk).",
+          "Streamlit UI improvements: compact tables, channel/confidence filters on Causes tab, SKU search, priority breakdown and expandable rationale on cards.",
+          "Export recommendations CSV and Outcomes non-causal banner are helpful for sharing and caveating results."
+        ],
+        "gaps": [
+          "Practical implications of listed data gaps are unclear — cards list gaps but don’t explain how each gap affects actionability or what minimal data would allow execution.",
+          "Recommendation card wording remains too verbose; needs a concise one-line action with optional expand for details to speed triage.",
+          "No confidence-level filter or quick triage on the Recommendations landing tab (filters exist on Causes only).",
+          "Recommendations are not persistently action-first across the UI (tab order improved but Recommendations can still feel buried in workflows).",
+          "Bulk-save / share / snapshot workflows for cards are limited — CSV export exists but no bulk 'save/share cards' or packaged snapshot for handoff.",
+          "Owner/assignment UX limited (needs_review badge present but no easy assignment or owner inbox) — acknowledged as out of scope for tickets/writebacks but UI should make next-step delegation clearer.",
+          "Outcome measurement outcomes are baseline-only; card-level status and clearer follow-up guidance would help interpretation."
+        ],
+        "must_have_next": [
+          "On each recommendation card, surface per-data-gap impact and a one-line statement of whether the gap blocks action (e.g., 'remaining_shelf_life missing — blocks FEFO decision') plus the minimal data needed.",
+          "Add a confidence-level filter and quick-triage controls directly on the Recommendations tab (e.g., High/Medium/Low toggle) so users can focus high-confidence items instantly.",
+          "Default to concise card view: single-line summary (actionable instruction + urgency + units_at_risk) with an expand button for full rationale and evidence.",
+          "Provide a persistent recommendations panel or pin mode so recommendations remain focal while users navigate other tabs.",
+          "Enable bulk-save/share of selected recommendation cards (packaged snapshot + CSV + optional PDF export) for easy handoff to Ops/warehouse teams."
+        ],
+        "sentiment_summary": "Brand appreciates the diagnostic rigor and the evidence-backed recommendations but is not yet comfortable to pilot. Key blockers are card clarity and practicality: explain how each data gap affects actionability, make cards concise for rapid triage, add a confidence filter on the Recommendations landing view, and provide better bulk-sharing/assignment affordances. If those UI fixes are addressed, the brand indicated they could consider piloting.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "5ff4d7a4a54bece739f6",
+          "47f0ec3539c59973ed82",
+          "5f75a85648d5938870a8"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "French beauty/retail buyer — quality, brand image, retailer SLAs",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "expiry planning"
+  },
+  "ui_config_path": "brands/B14_BelleMosaic/ui_config.json"
+}

@@ -1,0 +1,212 @@
+{
+  "brand_id": "B02",
+  "brand_name": "GlowSutra",
+  "region": "India",
+  "country": "India",
+  "industry": "Beauty & personal care",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "consumer_order_rca",
+    "variant_allocation",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Nykaa",
+    "Amazon"
+  ],
+  "arr_band_label": "₹2–10 Cr ARR",
+  "data_path": "brands/B02_GlowSutra/data",
+  "discovery_features": [
+    "Automated reorder alerts",
+    "Supplier lead-time monitoring"
+  ],
+  "satisfaction": {
+    "final_satisfied": false,
+    "final_score": 3,
+    "final_ui_score": 3,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "variant_allocation",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 2,
+        "what_works": [
+          "Core diagnosis surfaces separate accepted fill rate from on-time unit fill (clear and useful).",
+          "Lean Action Engine scope and messaging are honest about limits (no fake ROI / writebacks).",
+          "Recommendation card highlights data gaps and shows impact-at-risk — helps prioritize investigation.",
+          "Outcome measurement and non-causal banner are explicit and set correct expectations."
+        ],
+        "gaps": [
+          "Recommendations tab not prominent — users want recommendations up-front (higherprio tab).",
+          "No confidence filtering or channel filter on Causes/recommendations makes triage noisy.",
+          "Missing SKU and available_stock_units filters / SKU search prevents quick root-cause isolation.",
+          "Recommendation cards are read-only with limited rationale: need expandable rationale and priority breakdown.",
+          "No export (CSV) for recommendations/logs makes operational handoff and tracking harder.",
+          "Owner assignment is vague (person=None) and no owner inbox/queue; needs clearer next-step assignment affordance.",
+          "Tab ordering and entry point should favour action (recommendations) over Monthly KPIs for pilot users."
+        ],
+        "must_have_next": [
+          "Move Recommendations tab earlier in tab order (make default landing or first actionable tab).",
+          "Add filters: confidence level, channel, SKU search, and available_stock_units range to Causes and Recommendations screens.",
+          "Make recommendation cards expandable to show full rationale, evidence, and a priority component breakdown.",
+          "Enable export of current recommendations/log snapshot to CSV (include fields: card id, cause, impact_at_risk, data_gaps, owner, urgency, confidence).",
+          "Surface owner assignment more clearly: allow selecting person placeholder (even if no queue) and show needs_review badge + clear owner field.",
+          "Highlight and surface data gaps prominently on the card with suggested quick queries to fetch missing SKU/stock info."
+        ],
+        "sentiment_summary": "Brand sees diagnosis logic as largely valid but finds 'unknown' causes and insufficiently actionable read-only recommendations frustrating. They are willing to pilot only if a short set of UI/presentation changes (filters, tab order, expandable rationale, SKU/stock filters, CSV export, clearer owner assignment) are implemented within the pilot timeframe.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "942b8511e9f0f384ca91"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "variant_allocation",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": false,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 3,
+        "what_works": [
+          "Recommendations landing tab moved to front (landing = Recommendations)",
+          "Channel filter and confidence filter added on Causes tab",
+          "SKU search implemented on Causes / PO lines",
+          "Priority component breakdown and expandable rationale on recommendation cards",
+          "Export recommendations CSV control added",
+          "Owner needs_review badge and outcomes non-causal banner present"
+        ],
+        "gaps": [
+          "Recommendations tab still not prominent/action-first enough for ops — needs stronger visual priority and default open state",
+          "Rationale on cards is expandable but not sufficiently detailed — ops want clearer why/evidence and next concrete steps",
+          "Owner assignment is vague (person=None) — no easy claim/assign affordance or visible default owner, making follow-through unclear",
+          "Export exists but should be unlocked/immediately obvious and include key fields (sku, available_stock_units, unit_price, data_gaps, baseline/impact)",
+          "Confidence/channel filtering is present on Causes but not clearly available on Recommendations, which blurs triage",
+          "Missing quick filters for SKU and available_stock_units on Recommendations view to isolate high-risk SKUs rapidly",
+          "No clear actionable CTA on cards (e.g., 'Collect data', 'Assign owner', 'Mark as reviewed') — read-only cards limit operational handoff"
+        ],
+        "must_have_next": [
+          "Make Recommendations the unmistakable primary entry: visually highlight tab, pin as default open, and surface urgent cards at top",
+          "Expand card rationale content by default: include explicit evidence list, confidence score interpretation, and the minimal next data points required (sku, available_stock_units, unit_price, root_cause)",
+          "Provide an assignment affordance on each card: role dropdown + optional person selection + a one-click 'claim' button (no inbox needed) and show owner contact",
+          "Enable and expose Export recommendations CSV by default with required columns (include data gaps and impact estimates) and a one-click copy/share control",
+          "Add channel and confidence filters to the Recommendations tab and add SKU & available_stock_units quick filters/search there",
+          "Replace vague 'needs_review' badge with actionable CTAs (Assign / Collect Data / Dismiss) and record those actions in the append-only recommendation log"
+        ],
+        "sentiment_summary": "Positive but cautious — the brand appreciates the UI progress (filters, SKU search, priority breakdown) and would consider piloting, but requires clearer, more actionable recommendations, stronger owner-assignment affordances, and immediately usable export/filters before committing to a pilot.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "942b8511e9f0f384ca91"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Indian growth-stage D2C / FMCG operator — pragmatic, price-sensitive, WhatsApp-speed decisions",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 1,
+    "family": "allocation"
+  },
+  "ui_config_path": "brands/B02_GlowSutra/ui_config.json"
+}

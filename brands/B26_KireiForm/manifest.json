@@ -1,0 +1,215 @@
+{
+  "brand_id": "B26",
+  "brand_name": "KireiForm",
+  "region": "Asia-Pacific",
+  "country": "Japan",
+  "industry": "Beauty & personal care",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "commercial_validation",
+    "sto_transfers",
+    "expiry_replenishment"
+  ],
+  "channels": [
+    "Website",
+    "Rakuten",
+    "retail"
+  ],
+  "arr_band_label": "$0.4–2M ARR equiv.",
+  "data_path": "brands/B26_KireiForm/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts",
+    "Expiry-aware replenishment"
+  ],
+  "satisfaction": {
+    "final_satisfied": false,
+    "final_score": 3,
+    "final_ui_score": 4,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "commercial_validation",
+          "sto_transfers",
+          "expiry_replenishment"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 4,
+        "ui_score": 2,
+        "what_works": [
+          "Diagnosis separates accepted fill vs on-time unit fill clearly.",
+          "Recommendation cards are structured, explanation-rich, and include concrete checks and measurement baseline.",
+          "Ownership mapping and 'needs_review' badge surface responsible roles.",
+          "Data gaps and non-causal outcomes banner are transparent and reduce misplaced expectations."
+        ],
+        "gaps": [
+          "No SKU search or channel filter — hard to triage high-SKU complexity brands.",
+          "Tab order doesn’t prioritize urgency/critical recommendations for quick attention.",
+          "No export (CSV) for recommendations — blocks operational handoffs and record-keeping.",
+          "Tables are not compact — reduces scannability when many rows/PO-lines present.",
+          "Recommendation cards lack expanded rationale/priority breakdown and cannot be filtered or sorted; limited interactivity (read-only ok but needs better navigation)."
+        ],
+        "must_have_next": [
+          "Add SKU search and channel filter on Causes and Recommendations tabs (required to pilot).",
+          "Reorder tabs to surface Recommendations earlier or allow sorting by urgency/priority; default landing tab should be configurable to ‘Recommendations’ or ‘Monthly KPIs’ per brand preference.",
+          "Enable export of recommendations to CSV from the Recommendations tab.",
+          "Introduce compact table display option (toggle) for list-heavy views to improve scannability.",
+          "Add simple sorting/filtering on recommendation cards (by urgency, confidence, impacted units) and surface the priority component breakdown on cards."
+        ],
+        "sentiment_summary": "Brand finds the diagnosis and recommendation content useful and well-structured, but current Streamlit UI limits operational usability for a high-SKU retailer. They would consider piloting only if targeted UI fixes (filters, export, compact tables, and improved tab ordering/prioritization) are implemented.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "a01c72e8bd2491b744ff",
+          "b20a0e358957ef94e539",
+          "dbff2325f24db530e950"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "commercial_validation",
+          "sto_transfers",
+          "expiry_replenishment"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 4,
+        "what_works": [
+          "Diagnosis separates accepted fill rate from on-time unit fill and surfaces channel-specific causes.",
+          "Recommendation cards are concrete, evidence-backed, and include clear checklists and data-gap fields.",
+          "Lean Action Engine features (M1–M5) are coherent for a read-only POC: ownership mapping, playbooks, prioritized cards, feedback log, and outcome snapshots.",
+          "Streamlit UI added important controls: channel & confidence filters, SKU search, compact tables, expandable rationale, and recommendations CSV export.",
+          "Outcome non-causal banner and owner needs_review badge increase transparency about limitations and actionability."
+        ],
+        "gaps": [
+          "Landing/tab order and card surfacing do not prioritize by urgency/criticality — urgent recommendations can be buried.",
+          "No on-card sort/filter controls for recommendations (by urgency, confidence, channel, SKU) — makes triage slower.",
+          "Owner field is optional and there is no assignment queue or clear next-step workflow; 'needs_review' badge is useful but ambiguous without contact/assignment.",
+          "Export exists but needs clear scope controls (filtered export, include evidence/gaps) and an obvious export button on the Recommendations view.",
+          "Recommendation cards show priority score but lack an immediately scannable urgency ribbon or color-coding for faster attention.",
+          "Tables and PO-lines, though compact, still lack inline actions/links (jump-to-PO, jump-to-inventory) for quick investigation/navigation.",
+          "Outcome measurement is baseline-only in this POC — the UI should more clearly label follow-up timing and data freshness to avoid over-interpretation."
+        ],
+        "must_have_next": [
+          "Make Recommendations landing view explicitly sorted/filtered by urgency by default (high→low) and surface an urgency color ribbon on each card.",
+          "Add on-page recommendation filters and sort controls (urgency, confidence, channel, SKU) and preserve filter state between sessions.",
+          "Add a filtered-export option on Recommendations (export current view + include evidence, data_gaps, baseline/follow_up fields).",
+          "Make owner metadata clearer: show role + suggested contact (if available) or a one-click 'claim' affordance (even if it only creates a local app state) and ensure needs_review badge links to owner info.",
+          "Add direct navigation links from cards/tables to supporting screens (PO line, inventory_by_location, pick_records) so investigators can act quickly.",
+          "Prominently surface data freshness and the non-causal/outcome caveat on the Recommendations top bar to reduce misinterpretation."
+        ],
+        "sentiment_summary": "Brand values the diagnosis and the clarity of interventions but is not ready to pilot. They want UI changes to make urgent items immediately actionable (default urgency sort, clearer owner/claim flow, in-place filters/sort, better export and navigation) before adopting the demo.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "a01c72e8bd2491b744ff",
+          "b20a0e358957ef94e539",
+          "dbff2325f24db530e950"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Japanese retail/DTC — meticulous, consensus, quality of detail",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "master-data validation"
+  },
+  "ui_config_path": "brands/B26_KireiForm/ui_config.json"
+}

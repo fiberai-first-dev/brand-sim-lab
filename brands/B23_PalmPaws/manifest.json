@@ -1,0 +1,215 @@
+{
+  "brand_id": "B23",
+  "brand_name": "PalmPaws",
+  "region": "Middle East",
+  "country": "Qatar",
+  "industry": "Pet care",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "consumer_order_rca",
+    "variant_allocation",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "pet retail"
+  ],
+  "arr_band_label": "$0.4–2M ARR",
+  "data_path": "brands/B23_PalmPaws/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 4,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "variant_allocation",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 4,
+        "ui_score": 2,
+        "what_works": [
+          "Recommendation cards surface clear root causes and concrete interventions (M1–M5 structure).",
+          "High-confidence evidence linkage to PO/line items and quantified impact-at-risk (units).",
+          "Outcome-measurement approach is appropriately observational and transparently labeled.",
+          "Data gaps are highlighted on cards and outcomes banner clarifies non-causal status."
+        ],
+        "gaps": [
+          "UI/tab ordering does not prioritize Recommendations — important actions are buried.",
+          "No SKU search or causes-channel/confidence filters, making triage slow for specific products.",
+          "Recommendation card language uses some jargon (e.g., 'ALLOCATION_RULE_REVIEW', 'Reviewed reservation') that reduces clarity for frontline operators.",
+          "No compact/expandable card rationale or priority breakdown; hard to scan and compare the three cards.",
+          "No export (CSV) for recommendations — limits operational handoff and auditability.",
+          "Impact-at-risk lacks visualization (trend or bar/percent) to quickly convey relative urgency/benefit.",
+          "Owner assignment is not supported (person=None) and there's no easy way to queue or route actions, though that was scoped out — UI should make the human-only workflow explicit."
+        ],
+        "must_have_next": [
+          "Move Recommendations tab immediately after Monthly KPIs in tab order.",
+          "Add SKU search field (global) and Causes filters: channel and confidence tier (high/med/low).",
+          "Provide a concise, plain‑language summary on each recommendation card (1-line 'What to do' rewrite replacing technical tag names).",
+          "Add compact/expandable card view with a priority breakdown (urgency, impact, confidence) and an expandable rationale section.",
+          "Add a small visual for 'impact at risk' on the card (horizontal bar or sparkline + numeric units) and show relative ranking across visible cards.",
+          "Enable export of visible recommendations to CSV (including evidence links, checks, data gaps, baseline/follow_up).",
+          "Surface clear owner-state UI: show Needs Review badge, allow manual person assignment placeholder, and tooltip explaining that assignments are manual (no ticketing/writebacks)."
+        ],
+        "sentiment_summary": "The brand finds the diagnostic logic and recommendation structure valuable and credible but is not yet ready to pilot. They request targeted UI improvements — prioritizing Recommendations visibility, SKU search/filters, clearer card language, compact/expandable cards, impact visuals, and export — before agreeing to pilot.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "914d4be4a6dd5b9954ba",
+          "5628df37baff50b7ff9d",
+          "3e67cb4579a9353d5da3"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "consumer_order_rca",
+          "variant_allocation",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": true,
+        "action_engine_score": 4,
+        "ui_score": 4,
+        "what_works": [
+          "Channel filter and confidence filter added to Causes — improves triage by channel and signal strength",
+          "SKU search on Causes / PO lines — enables targeted troubleshooting for specific products",
+          "Recommendations landing tab + Outcomes moved forward — aligns tab order with operational priorities",
+          "Compact tables and expandable card rationale — increases information density while preserving detail",
+          "Export recommendations CSV provided — supports operational handoff and auditability"
+        ],
+        "gaps": [
+          "Recommendation language is jargon-heavy (e.g., ALLOCATION_RULE_REVIEW) — reduces clarity for frontline operators",
+          "Impact-at-risk is shown only as a numeric value; lacks quick visual cue (bar/percent/trend) to convey urgency/relative benefit at a glance",
+          "'Needs review' ownership is shown but lacks explicit owner routing/assignment hint or clear next-step workflow in the UI (person=None)",
+          "Recommendation cards are still verbose and not easily comparable side-by-side—needs a tighter, more scannable compact card layout",
+          "Outcome measurement is baseline-only and labeled non-causal (good), but the UI does not make the observational caveat sufficiently prominent on each card",
+          "Data gaps are listed but not actionable from the card (no quick link or filter to view the missing data in context)"
+        ],
+        "must_have_next": [
+          "Replace or supplement jargon on cards with plain-language action summaries (e.g., 'Check reserved vs free stock for SKU 126 on Pet Retail' alongside the internal code)",
+          "Add a visual impact/urgency indicator on each card (horizontal bar + percent of risk recovered or relative ranking) to make 192 units_at_risk immediately interpretable",
+          "Make 'needs review' ownership explicit in the UI: show suggested owner role with one-click assignment hint or a clear handoff CTA (even if actual assignment is out-of-scope)",
+          "Introduce a condensed card compact view for quick side-by-side comparison (headline, impact viz, confidence, top check, urgency) with expandable full rationale",
+          "Expose data-gap links: clicking a listed gap should open the relevant data view/filter (inventory_by_location, free_vs_reserved_stock) so operators can immediately inspect missing inputs"
+        ],
+        "sentiment_summary": "Positive but conditional. Brand sees real pilot value from the added filters, SKU search, CSV export and reorganized tabs. Key blockers are clarity and scanability of recommendation cards (jargon, verbose layout), and poor at-a-glance impact signaling and owner workflow affordances — fixes here would make the build readily pilotable.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "914d4be4a6dd5b9954ba",
+          "5628df37baff50b7ff9d",
+          "3e67cb4579a9353d5da3"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Qatar specialty retail — smaller market, high service bar",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "allocation"
+  },
+  "ui_config_path": "brands/B23_PalmPaws/ui_config.json"
+}

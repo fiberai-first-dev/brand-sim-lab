@@ -1,0 +1,17 @@
+brand_id: B03
+brand_name: LoomLane
+region: India
+country: India
+industry: "Apparel"
+tier: B
+score: 96
+arr_band_label: "₹2–10 Cr ARR"
+data_path: brands/B03_LoomLane/data
+enabled_modules:
+  - core_fillrate
+  - sto_transfers
+  - otif_service
+channels:
+  - "Shopify"
+  - "Myntra"
+  - "retail"

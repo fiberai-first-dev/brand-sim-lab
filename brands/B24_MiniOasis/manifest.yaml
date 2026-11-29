@@ -1,0 +1,16 @@
+brand_id: B24
+brand_name: MiniOasis
+region: Middle East
+country: UAE
+industry: "Baby & parenting"
+tier: C
+score: 80.5
+arr_band_label: "$0.4–2M ARR"
+data_path: brands/B24_MiniOasis/data
+enabled_modules:
+  - core_fillrate
+  - sto_transfers
+  - otif_service
+channels:
+  - "Shopify"
+  - "marketplaces"

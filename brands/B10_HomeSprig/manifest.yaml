@@ -1,0 +1,16 @@
+brand_id: B10
+brand_name: HomeSprig
+region: USA
+country: United States
+industry: "Home & living"
+tier: C
+score: 93.0
+arr_band_label: "$0.5–3M ARR"
+data_path: brands/B10_HomeSprig/data
+enabled_modules:
+  - core_fillrate
+  - sto_transfers
+  - otif_service
+channels:
+  - "Shopify"
+  - "retail"

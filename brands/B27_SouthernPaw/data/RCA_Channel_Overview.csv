@@ -1,0 +1,3 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B27,Shopify,owned_d2c,31778,92.08,92.08,73.52
+B27,retail,retail_po,31556,89.12,88.64,64.33

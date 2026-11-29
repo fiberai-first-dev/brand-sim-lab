@@ -1,0 +1,13 @@
+brand_id,channel,channel_type,month,requested_units,dispatched_units,accepted_units,on_time_accepted_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B06,Website,owned_d2c,2026-04-01,2830,2405,2122,1881,84.98,74.98,66.47
+B06,Website,owned_d2c,2026-05-01,3066,2606,2299,2038,85.0,74.98,66.47
+B06,Website,owned_d2c,2026-06-01,2797,2377,2097,1860,84.98,74.97,66.5
+B06,Website,owned_d2c,2026-07-01,2884,2157,1903,1514,74.79,65.98,52.5
+B06,Website,owned_d2c,2026-08-01,3220,2545,2245,2141,79.04,69.72,66.49
+B06,Website,owned_d2c,2026-09-01,2968,2522,2226,1973,84.97,75.0,66.48
+B06,physical stores,retail_po,2026-04-01,3113,2801,2801,2513,89.98,89.98,80.73
+B06,physical stores,retail_po,2026-05-01,3301,2970,2970,2665,89.97,89.97,80.73
+B06,physical stores,retail_po,2026-06-01,3125,2812,2812,2523,89.98,89.98,80.74
+B06,physical stores,retail_po,2026-07-01,2747,2175,2175,1751,79.18,79.18,63.74
+B06,physical stores,retail_po,2026-08-01,3278,2743,2743,2646,83.68,83.68,80.72
+B06,physical stores,retail_po,2026-09-01,2714,2442,2442,2191,89.98,89.98,80.73

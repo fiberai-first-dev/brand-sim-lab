@@ -1,0 +1,4 @@
+location_id,location_type,country,region
+B18-WH-1,warehouse,Sweden,Europe
+B18-WH-2,warehouse,Sweden,Europe
+B18-MFG-1,contract_manufacturer,Sweden,Europe

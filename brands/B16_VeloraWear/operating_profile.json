@@ -1,0 +1,50 @@
+{
+  "brand_id": "B16",
+  "brand_name": "VeloraWear",
+  "fictional": true,
+  "region": "Europe",
+  "country": "Netherlands",
+  "currency": "EUR",
+  "industry": "Apparel",
+  "customer_maturity": "growth",
+  "arr_local": 2332000.0,
+  "arr_band_label": "€0.4–2.5M ARR",
+  "channels": [
+    "Shopify",
+    "Zalando"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Shopify",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 95.0,
+      "usual_accepted_fill_pct": 85.0,
+      "usual_on_time_unit_fill_pct": 81.0,
+      "notes": "Dispatch OTIF reported as 95% (company OTIF measure). Accepted/first-try fill 85%. On-time unit fill approximated as dispatch * accepted (95% * 85% ≈ 81%)."
+    },
+    {
+      "channel": "Zalando",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 95.0,
+      "usual_accepted_fill_pct": 85.0,
+      "usual_on_time_unit_fill_pct": 81.0,
+      "notes": "Zalando has stricter SLAs (earlier cut-off; different carrier partners) but company-level dispatch/accepted figures used as no channel-specific split provided."
+    }
+  ],
+  "sku_count": 200,
+  "warehouse_count": 2,
+  "observation_months": 6,
+  "lead_time_days": 30,
+  "replenishment_cycle_days": 7,
+  "demand_volatility": 0.44,
+  "primary_pain": "style-size out-of-stock frequency",
+  "seeded_problem_family": "allocation",
+  "constraint": "multi-country returns",
+  "hidden_tradeoff": "Cannot accept major disruption to current ERP/WMS integrations.",
+  "exception_types_claimed": [
+    "allocation_gap",
+    "stock_shortfall"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

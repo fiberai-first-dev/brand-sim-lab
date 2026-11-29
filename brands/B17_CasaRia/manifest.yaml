@@ -1,0 +1,16 @@
+brand_id: B17
+brand_name: CasaRia
+region: Europe
+country: Spain
+industry: "Home & living"
+tier: B
+score: 98
+arr_band_label: "€0.4–2.5M ARR"
+data_path: brands/B17_CasaRia/data
+enabled_modules:
+  - core_fillrate
+  - sto_transfers
+  - otif_service
+channels:
+  - "Shopify"
+  - "marketplaces"

@@ -1,0 +1,54 @@
+{
+  "brand_id": "B19",
+  "brand_name": "DesertBite",
+  "fictional": true,
+  "region": "Middle East",
+  "country": "UAE",
+  "currency": "USD",
+  "industry": "Snacking",
+  "customer_maturity": "growth",
+  "arr_local": 448000.0,
+  "arr_band_label": "$0.4–2M ARR",
+  "channels": [
+    "Noon",
+    "Amazon.ae"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Noon",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 94.0,
+      "usual_accepted_fill_pct": 92.0,
+      "usual_on_time_unit_fill_pct": 88.0,
+      "notes": "Baseline dispatch/accepted/OTIF estimated from interview overall targets and channel differentiation. Peak season experiences lower OTIF due to import delays (see lead-time notes)."
+    },
+    {
+      "channel": "Amazon.ae",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 96.0,
+      "usual_accepted_fill_pct": 95.0,
+      "usual_on_time_unit_fill_pct": 92.0,
+      "notes": "Amazon.ae has tighter service expectations; rates set slightly above overall targets reported in interview. Peak season see reduced on-time performance when import lead-times increase."
+    }
+  ],
+  "sku_count": 150,
+  "warehouse_count": 2,
+  "observation_months": 12,
+  "lead_time_days": 12,
+  "replenishment_cycle_days": 14,
+  "demand_volatility": 0.23,
+  "primary_pain": "warehouse-to-marketplace PO delays",
+  "seeded_problem_family": "master-data validation",
+  "constraint": "import lead-time uncertainty; avoid major ERP/WMS disruption",
+  "hidden_tradeoff": "Cannot accept major disruption to current ERP/WMS integrations.",
+  "exception_types_claimed": [
+    "backorders",
+    "cancellations",
+    "pick/pack errors",
+    "damaged returns",
+    "commercial_block",
+    "sku_mismatch"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

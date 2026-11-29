@@ -1,0 +1,51 @@
+{
+  "brand_id": "B06",
+  "brand_name": "UrbanBasket",
+  "fictional": true,
+  "region": "India",
+  "country": "India",
+  "currency": "INR",
+  "industry": "Multi-category retail",
+  "customer_maturity": "growth",
+  "arr_local": 37600000.0,
+  "arr_band_label": "₹2–10 Cr ARR",
+  "channels": [
+    "Website",
+    "physical stores"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Website",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 85.0,
+      "usual_accepted_fill_pct": 75.0,
+      "usual_on_time_unit_fill_pct": 70.0,
+      "notes": "Metrics from interview: 'dispatch' = picked & handed to courier; 'accepted' = warehouse accepted for picking; 'on-time' = courier pickup within 24 hours / order placed before 6PM. Online ~70% volume, fulfilled from two warehouses only."
+    },
+    {
+      "channel": "physical stores",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 90.0,
+      "usual_accepted_fill_pct": 90.0,
+      "usual_on_time_unit_fill_pct": 85.0,
+      "notes": "In-store sales (~30% volume). No ship-from-store currently (pilot considered). Store-side figures are plausible growth-stage defaults; reconciliation issues are primarily between POS and online system."
+    }
+  ],
+  "sku_count": 500,
+  "warehouse_count": 2,
+  "observation_months": 6,
+  "lead_time_days": 9,
+  "replenishment_cycle_days": 14,
+  "demand_volatility": 0.16,
+  "primary_pain": "store-versus-online inventory mismatch",
+  "seeded_problem_family": "picking",
+  "constraint": "legacy POS reconciliation",
+  "hidden_tradeoff": "Cash is tight: reject solutions requiring a large inventory build.",
+  "exception_types_claimed": [
+    "inventory_mismatch",
+    "delayed_picking",
+    "courier_rejection"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

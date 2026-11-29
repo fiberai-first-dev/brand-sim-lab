@@ -1,0 +1,19 @@
+po_id,channel,requested_qty,accepted_qty,accepted_fill_pct,units_short,primary_rca,contributing_rca
+B09-PO-0001,big-box retail,809,663,81.95,146,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0002,big-box retail,809,663,81.95,146,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0003,big-box retail,809,664,82.08,145,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0004,big-box retail,782,641,81.97,141,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0005,big-box retail,783,642,81.99,141,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0006,big-box retail,783,642,81.99,141,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0007,big-box retail,803,659,82.07,144,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0008,big-box retail,804,659,81.97,145,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0009,big-box retail,804,659,81.97,145,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0010,big-box retail,754,544,72.15,210,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0011,big-box retail,754,544,72.15,210,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0012,big-box retail,754,544,72.15,210,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0013,big-box retail,797,607,76.16,190,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0014,big-box retail,797,608,76.29,189,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0015,big-box retail,797,608,76.29,189,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0016,big-box retail,750,615,82.0,135,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0017,big-box retail,750,615,82.0,135,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection
+B09-PO-0018,big-box retail,751,615,81.89,136,insufficient_warehouse_stock,insufficient_warehouse_stock|warehouse_picking_failure|receiving_damage_or_rejection

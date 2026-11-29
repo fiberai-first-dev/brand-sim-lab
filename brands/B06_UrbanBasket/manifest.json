@@ -1,0 +1,213 @@
+{
+  "brand_id": "B06",
+  "brand_name": "UrbanBasket",
+  "region": "India",
+  "country": "India",
+  "industry": "Multi-category retail",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "picking_exceptions",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Website",
+    "physical stores",
+    "marketplaces"
+  ],
+  "arr_band_label": "₹2–10 Cr ARR",
+  "data_path": "brands/B06_UrbanBasket/data",
+  "discovery_features": [
+    "Automated reorder alerts",
+    "Supplier lead-time monitoring"
+  ],
+  "satisfaction": {
+    "final_satisfied": false,
+    "final_score": 3,
+    "final_ui_score": 4,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "picking_exceptions",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 2,
+        "what_works": [
+          "Separately surfaces accepted fill rate vs on-time unit fill (important diagnostic distinction).",
+          "Recommendation cards are concrete and operational (clear interventions, who can act, checks to run).",
+          "High-priority items surfaced with impact-at-risk and highlighted data gaps (helps focus follow-up investigation).",
+          "Outcomes banner and measurement approach appropriately cautious (baseline-only, non-causal)."
+        ],
+        "gaps": [
+          "Confidence provenance and explainability on cards is insufficient — users need clearer visibility into how confidence scores are derived.",
+          "Human-only execution mode is limiting for fast-paced ops; lack of automation/alerts option reduces immediate operational usefulness.",
+          "Urgency/priority visual cues are not prominent or granular enough for quick triage.",
+          "Key UI affordances missing: SKU search, compact/denser tables for scanning, and ability to export recommendations (CSV).",
+          "Tab ordering buries Recommendations too deep in the workflow; actionable items should be surfaced earlier.",
+          "Filters and navigation: no channel filter on Causes, no confidence filter, and no SKU-scoped search makes investigation slower.",
+          "Recommendation cards lack expandable rationale and priority component breakdown for rapid trust-building."
+        ],
+        "must_have_next": [
+          "Add SKU search (global/per-tab) so users can jump directly to affected SKUs.",
+          "Provide compact table view / denser rows as an option for all list screens (PO lines, Causes, Recommendations).",
+          "Move Recommendations tab earlier in the tab order (e.g., immediately after Monthly KPIs or after Trade PO RCA).",
+          "Enable export of recommendations to CSV (include card id, sku, cause, priority score, units_at_risk, evidence refs, data_gaps).",
+          "Expose confidence provenance on recommendation cards (brief tooltip or expandable section showing evidence count, sources, and simple rule/ML signal weights).",
+          "Improve urgency/priority display on cards (color band + numeric score + rationale pills) and make priority component breakdown visible or expandable.",
+          "Add Causes channel and confidence filters to speed triage."
+        ],
+        "sentiment_summary": "Brand finds the diagnosis and recommendation logic promising and practically actionable but will not pilot this exact build until several UI/presentation fixes are made (SKU search, compact tables, earlier Recommendations tab, CSV export, clearer confidence provenance and stronger urgency visuals).",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "b95e4c65ef03409834e3",
+          "44c40a9f1f6e8865a997",
+          "56df63a9d7a77151f169"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "picking_exceptions",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 4,
+        "what_works": [
+          "Clear separation of accepted fill rate vs on-time unit fill",
+          "Recommendation cards are concise with concrete interventions and identified owners/roles",
+          "Priority scoring and impact-at-risk are present (helps triage)",
+          "UI improvements this iteration: Recommendations landing, channel & confidence filters on Causes, SKU search, compact tables, export CSV, expandable rationale"
+        ],
+        "gaps": [
+          "Confidence provenance and explainability on each recommendation card is insufficient — users can’t see the data/logic that produced the score",
+          "Urgency/priority visual prominence and granularity are weak for rapid triage (cards need stronger visual cues and finer priority buckets)",
+          "No SKU-level filter directly on the Recommendations tab — slows investigation",
+          "Data gaps are surfaced but not persistently highlighted or actionable until resolved",
+          "No lightweight automation/alert option (acknowledged out-of-scope for this build) reduces operational usefulness",
+          "Owner assignment is read-only (no assignment queue or person pre-filled), making follow-up effortful"
+        ],
+        "must_have_next": [
+          "Add an explicit ‘confidence provenance’ panel on each recommendation card showing the model inputs, weightings, and supporting evidence rows (e.g., PO lines, timestamps)",
+          "Add prominent urgency visual treatment on cards (color band + icon + finer priority bands, e.g., critical/high/medium/low) and allow sorting by urgency",
+          "Add SKU-level filter/search on the Recommendations landing tab (not just Causes/PO lines)",
+          "Persistently highlight unresolved data gaps (sticky banner or badge per card) and make each missing field link to the relevant data view or exportable checklist",
+          "Enable owner assignment affordance (simple dropdown to set person for the role) and mark needs_review clearly, so owners can be identified without backend writebacks",
+          "Ensure exported CSV includes confidence provenance fields, data gaps, impact_at_risk, and evidence references"
+        ],
+        "sentiment_summary": "Generally positive — brand sees potential and appreciates the diagnosis structure and tangible recommendations, but wants clearer explainability of confidence scores, stronger urgency visuals, SKU-scoped filtering on the Recommendations tab, and more persistent handling of data gaps before committing to pilot.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "b95e4c65ef03409834e3",
+          "44c40a9f1f6e8865a997",
+          "56df63a9d7a77151f169"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "Indian growth-stage D2C / FMCG operator — pragmatic, price-sensitive, WhatsApp-speed decisions",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "picking"
+  },
+  "ui_config_path": "brands/B06_UrbanBasket/ui_config.json"
+}

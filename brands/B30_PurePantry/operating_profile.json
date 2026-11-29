@@ -1,0 +1,63 @@
+{
+  "brand_id": "B30",
+  "brand_name": "PurePantry",
+  "fictional": true,
+  "region": "Asia-Pacific",
+  "country": "Malaysia",
+  "currency": "USD",
+  "industry": "Health foods",
+  "customer_maturity": "growth",
+  "arr_local": 560000.0,
+  "arr_band_label": "$0.4–2M ARR equiv.",
+  "channels": [
+    "Shopify",
+    "grocery",
+    "marketplaces"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Shopify",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 88.0,
+      "usual_accepted_fill_pct": 88.0,
+      "usual_on_time_unit_fill_pct": 78.0,
+      "notes": "D2C (Shopify) performs best; small share of volume (approx 5%), higher control vs marketplaces/supermarkets."
+    },
+    {
+      "channel": "grocery",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 78.0,
+      "usual_accepted_fill_pct": 77.0,
+      "usual_on_time_unit_fill_pct": 65.0,
+      "notes": "Supermarkets receive ~60% of volume. OTIF/fill chargebacks apply; ~2% of revenue exposure when targets missed."
+    },
+    {
+      "channel": "marketplaces",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 82.0,
+      "usual_accepted_fill_pct": 82.0,
+      "usual_on_time_unit_fill_pct": 72.0,
+      "notes": "Online marketplaces handle ~35% of volume. Marketplaces also impose OTIF/fill penalties (~2% revenue exposure)."
+    }
+  ],
+  "sku_count": 150,
+  "warehouse_count": 3,
+  "observation_months": 6,
+  "lead_time_days": 10,
+  "replenishment_cycle_days": 7,
+  "demand_volatility": 0.16,
+  "primary_pain": "expiry and replenishment inefficiencies",
+  "seeded_problem_family": "allocation",
+  "constraint": "small suppliers and fixed production runs (typical minimum runs ~500 units)",
+  "hidden_tradeoff": "Cash is tight: reject solutions requiring a large inventory build.",
+  "exception_types_claimed": [
+    "expiry_removal",
+    "backorder",
+    "cancellation_return",
+    "supplier_delay",
+    "allocation_gap",
+    "stock_shortfall"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

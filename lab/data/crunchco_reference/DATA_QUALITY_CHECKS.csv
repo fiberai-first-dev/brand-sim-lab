@@ -1,0 +1,24 @@
+check,result,actual,expected
+Trade PO IDs unique,PASS,327,327
+Trade PO line IDs unique,PASS,1314,1314
+Every trade line maps to PO,PASS,1314,1314
+Each PO-line RCA maps to a trade line,PASS,1314,1314
+Every RCA stage quantity reconciles,PASS,1314,1314
+All PO summaries reconcile,PASS,327,327
+RCA cause quantities equal trade PO unaccepted units,PASS,18730,18730
+Validation blocked qty matches RCA,PASS,5160,5160
+All blocked PO lines have no physical posted qty,PASS,30,30
+New blocked POs all included in main PO dataset,PASS,12,12
+No isolated/test scenario POs,PASS,0,0
+Consumer order line count preserved,PASS,25314,25314
+Consumer cause quantities reconcile,PASS,6785,6785
+Monthly trade requested units reconcile,PASS,252439,252439
+Monthly trade shipped units reconcile,PASS,234000,234000
+Monthly consumer requested units reconcile,PASS,137982,137982
+Full period channels = 5,PASS,5,5
+Every validation references a trade line,PASS,5256,5256
+Every trade GRN references a trade line,PASS,1248,1248
+Inventory ledger rows preserved,PASS,26065,26065
+Pick evidence covers physical trade and consumer lines,PASS,26598,26598
+No fill-affecting commercial payment-only warnings,PASS,0,0
+No trade missing accepted deliveries for shipped lines except GRN rejection,PASS,1314,1314

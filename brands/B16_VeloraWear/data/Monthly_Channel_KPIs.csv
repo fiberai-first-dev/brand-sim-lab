@@ -1,0 +1,13 @@
+brand_id,channel,channel_type,month,requested_units,dispatched_units,accepted_units,on_time_accepted_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B16,Shopify,owned_d2c,2026-04-01,6556,6228,5572,5044,95.0,84.99,76.94
+B16,Shopify,owned_d2c,2026-05-01,7798,7408,6628,6000,95.0,85.0,76.94
+B16,Shopify,owned_d2c,2026-06-01,6650,6317,5652,5117,94.99,84.99,76.95
+B16,Shopify,owned_d2c,2026-07-01,7196,6015,5382,4371,83.59,74.79,60.74
+B16,Shopify,owned_d2c,2026-08-01,7103,6275,5614,5465,88.34,79.04,76.94
+B16,Shopify,owned_d2c,2026-09-01,7156,6798,6082,5506,95.0,84.99,76.94
+B16,Zalando,marketplace,2026-04-01,7193,6833,6114,5535,95.0,85.0,76.95
+B16,Zalando,marketplace,2026-05-01,7182,6822,6104,5526,94.99,84.99,76.94
+B16,Zalando,marketplace,2026-06-01,6928,6581,5888,5331,94.99,84.99,76.95
+B16,Zalando,marketplace,2026-07-01,6541,5468,4892,3973,83.6,74.79,60.74
+B16,Zalando,marketplace,2026-08-01,6511,5752,5146,5010,88.34,79.04,76.95
+B16,Zalando,marketplace,2026-09-01,7653,7270,6505,5888,95.0,85.0,76.94

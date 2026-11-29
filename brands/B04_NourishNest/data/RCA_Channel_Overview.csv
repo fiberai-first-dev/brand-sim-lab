@@ -1,0 +1,5 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B04,Shopify,owned_d2c,13898,83.29,83.29,75.3
+B04,Amazon,marketplace,14216,81.32,81.32,71.39
+B04,Nykaa,marketplace,13751,80.33,80.33,70.69
+B04,Blinkit/Zepto,quick_commerce_po,14361,67.84,67.84,55.13

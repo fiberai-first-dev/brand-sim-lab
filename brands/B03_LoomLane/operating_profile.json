@@ -1,0 +1,61 @@
+{
+  "brand_id": "B03",
+  "brand_name": "LoomLane",
+  "fictional": true,
+  "region": "India",
+  "country": "India",
+  "currency": "INR",
+  "industry": "Apparel",
+  "customer_maturity": "growth",
+  "arr_local": 28800000.0,
+  "arr_band_label": "₹2–10 Cr ARR",
+  "channels": [
+    "website",
+    "Amazon",
+    "boutiques"
+  ],
+  "channel_fills": [
+    {
+      "channel": "website",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 75.0,
+      "usual_accepted_fill_pct": 65.0,
+      "usual_on_time_unit_fill_pct": 70.0,
+      "notes": "Website ~50% of orders. Definitions per ops: dispatch fill = orders accurately dispatched (75%), accepted fill ~65% due to mismatches; OTIF ~70%."
+    },
+    {
+      "channel": "Amazon",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 75.0,
+      "usual_accepted_fill_pct": 65.0,
+      "usual_on_time_unit_fill_pct": 70.0,
+      "notes": "Amazon ~40% of orders; fulfilled directly (no FBA). Performance similar across channels; Amazon is critical for cash flow."
+    },
+    {
+      "channel": "boutiques",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 75.0,
+      "usual_accepted_fill_pct": 65.0,
+      "usual_on_time_unit_fill_pct": 70.0,
+      "notes": "Boutiques ~10% of orders. High size/colour fragmentation drives lower accepted fills and stockouts."
+    }
+  ],
+  "sku_count": 300,
+  "warehouse_count": 1,
+  "observation_months": 6,
+  "lead_time_days": 4,
+  "replenishment_cycle_days": 8,
+  "demand_volatility": 0.37,
+  "primary_pain": "size-colour inventory fragmentation",
+  "seeded_problem_family": "supplier delays",
+  "constraint": "frequent season changes",
+  "hidden_tradeoff": "Cash is tight: reject solutions requiring a large inventory build.",
+  "exception_types_claimed": [
+    "size_colour_mismatch",
+    "pick_error",
+    "cancellation",
+    "supplier_delay"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

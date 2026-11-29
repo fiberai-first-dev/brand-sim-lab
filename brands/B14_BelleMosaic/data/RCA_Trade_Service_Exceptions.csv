@@ -1,0 +1,3 @@
+po_id,channel,exception_type,affects_accepted_qty,month
+B14-PO-0007,Sephora,late_vs_promise,N,2026-07-01
+B14-PO-0008,Sephora,appointment_miss,N,2026-07-01

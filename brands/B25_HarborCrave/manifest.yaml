@@ -1,0 +1,18 @@
+brand_id: B25
+brand_name: HarborCrave
+region: Asia-Pacific
+country: Singapore
+industry: "Snacking"
+tier: C
+score: 83.8
+arr_band_label: "$0.4–2M ARR equiv."
+data_path: brands/B25_HarborCrave/data
+enabled_modules:
+  - core_fillrate
+  - trade_po_rca
+  - appointments
+  - otif_service
+channels:
+  - "Shopify"
+  - "supermarkets"
+  - "marketplaces"

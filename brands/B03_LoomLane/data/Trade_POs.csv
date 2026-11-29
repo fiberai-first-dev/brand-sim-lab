@@ -1,0 +1,13 @@
+po_id,brand_id,channel,po_date,promised_date,status,warehouse_id
+B03-PO-0001,B03,boutiques,2026-04-24,2026-04-09,closed,B03-WH-1
+B03-PO-0002,B03,boutiques,2026-04-20,2026-04-24,closed,B03-WH-1
+B03-PO-0003,B03,boutiques,2026-05-22,2026-05-19,closed,B03-WH-1
+B03-PO-0004,B03,boutiques,2026-05-15,2026-05-15,closed,B03-WH-1
+B03-PO-0005,B03,boutiques,2026-06-23,2026-06-26,closed,B03-WH-1
+B03-PO-0006,B03,boutiques,2026-06-25,2026-06-19,closed,B03-WH-1
+B03-PO-0007,B03,boutiques,2026-07-11,2026-07-21,closed,B03-WH-1
+B03-PO-0008,B03,boutiques,2026-07-19,2026-07-16,closed,B03-WH-1
+B03-PO-0009,B03,boutiques,2026-08-17,2026-08-15,closed,B03-WH-1
+B03-PO-0010,B03,boutiques,2026-08-20,2026-08-08,closed,B03-WH-1
+B03-PO-0011,B03,boutiques,2026-09-11,2026-09-09,closed,B03-WH-1
+B03-PO-0012,B03,boutiques,2026-09-13,2026-09-17,closed,B03-WH-1

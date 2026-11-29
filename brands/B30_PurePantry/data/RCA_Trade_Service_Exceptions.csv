@@ -1,0 +1,13 @@
+po_id,channel,exception_type,affects_accepted_qty,month
+B30-PO-0001,grocery,late_vs_promise,N,2026-04-01
+B30-PO-0002,grocery,late_vs_promise,N,2026-04-01
+B30-PO-0003,grocery,late_vs_promise,N,2026-05-01
+B30-PO-0004,grocery,late_vs_promise,N,2026-05-01
+B30-PO-0005,grocery,late_vs_promise,N,2026-06-01
+B30-PO-0006,grocery,late_vs_promise,N,2026-06-01
+B30-PO-0007,grocery,appointment_miss,N,2026-07-01
+B30-PO-0008,grocery,appointment_miss,N,2026-07-01
+B30-PO-0009,grocery,late_vs_promise,N,2026-08-01
+B30-PO-0010,grocery,late_vs_promise,N,2026-08-01
+B30-PO-0011,grocery,late_vs_promise,N,2026-09-01
+B30-PO-0012,grocery,late_vs_promise,N,2026-09-01

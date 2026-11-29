@@ -1,0 +1,37 @@
+sellable_sku,base_sku,product_family,flavour,pack_format,units_per_sellable,unit_size_g,shelf_life_days,illustrative_price_inr,physically_stocked
+MAK-01-S1,MAK-01-S1,Roasted Makhana,Peri Peri,Single,1,28,180,180,True
+MAK-01-P4,MAK-01-S1,Roasted Makhana,Peri Peri,4-pack,4,28,180,677,False
+MAK-01-P10,MAK-01-S1,Roasted Makhana,Peri Peri,10-pack,10,28,180,1602,False
+MAK-02-S1,MAK-02-S1,Roasted Makhana,Cheese,Single,1,30,180,180,True
+MAK-02-P4,MAK-02-S1,Roasted Makhana,Cheese,4-pack,4,30,180,677,False
+MAK-02-P10,MAK-02-S1,Roasted Makhana,Cheese,10-pack,10,30,180,1602,False
+MAK-03-S1,MAK-03-S1,Roasted Makhana,Mint,Single,1,30,180,180,True
+MAK-03-P4,MAK-03-S1,Roasted Makhana,Mint,4-pack,4,30,180,677,False
+MAK-03-P10,MAK-03-S1,Roasted Makhana,Mint,10-pack,10,30,180,1602,False
+CHP-01-S1,CHP-01-S1,Baked Chips,Sea Salt,Single,1,35,120,75,True
+CHP-01-P4,CHP-01-S1,Baked Chips,Sea Salt,4-pack,4,35,120,282,False
+CHP-01-P10,CHP-01-S1,Baked Chips,Sea Salt,10-pack,10,35,120,668,False
+CHP-02-S1,CHP-02-S1,Baked Chips,BBQ,Single,1,35,120,75,True
+CHP-02-P4,CHP-02-S1,Baked Chips,BBQ,4-pack,4,35,120,282,False
+CHP-02-P10,CHP-02-S1,Baked Chips,BBQ,10-pack,10,35,120,668,False
+CHP-03-S1,CHP-03-S1,Baked Chips,Tangy Tomato,Single,1,35,120,75,True
+CHP-03-P4,CHP-03-S1,Baked Chips,Tangy Tomato,4-pack,4,35,120,282,False
+CHP-03-P10,CHP-03-S1,Baked Chips,Tangy Tomato,10-pack,10,35,120,668,False
+BAR-01-S1,BAR-01-S1,Protein Bars,Cocoa,Single,1,45,210,110,True
+BAR-01-P4,BAR-01-S1,Protein Bars,Cocoa,4-pack,4,45,210,414,False
+BAR-01-P10,BAR-01-S1,Protein Bars,Cocoa,10-pack,10,45,210,979,False
+BAR-02-S1,BAR-02-S1,Protein Bars,Peanut,Single,1,45,210,110,True
+BAR-02-P4,BAR-02-S1,Protein Bars,Peanut,4-pack,4,45,210,414,False
+BAR-02-P10,BAR-02-S1,Protein Bars,Peanut,10-pack,10,45,210,979,False
+BAR-03-S1,BAR-03-S1,Protein Bars,Berry,Single,1,45,210,110,True
+BAR-03-P4,BAR-03-S1,Protein Bars,Berry,4-pack,4,45,210,414,False
+BAR-03-P10,BAR-03-S1,Protein Bars,Berry,10-pack,10,45,210,979,False
+TRL-01-S1,TRL-01-S1,Trail Mix,Classic,Single,1,40,150,145,True
+TRL-01-P4,TRL-01-S1,Trail Mix,Classic,4-pack,4,40,150,545,False
+TRL-01-P10,TRL-01-S1,Trail Mix,Classic,10-pack,10,40,150,1290,False
+TRL-02-S1,TRL-02-S1,Trail Mix,Spicy,Single,1,40,150,145,True
+TRL-02-P4,TRL-02-S1,Trail Mix,Spicy,4-pack,4,40,150,545,False
+TRL-02-P10,TRL-02-S1,Trail Mix,Spicy,10-pack,10,40,150,1290,False
+TRL-03-S1,TRL-03-S1,Trail Mix,Cranberry,Single,1,40,150,145,True
+TRL-03-P4,TRL-03-S1,Trail Mix,Cranberry,4-pack,4,40,150,545,False
+TRL-03-P10,TRL-03-S1,Trail Mix,Cranberry,10-pack,10,40,150,1290,False

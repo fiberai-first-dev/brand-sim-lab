@@ -1,0 +1,13 @@
+po_id,brand_id,channel,po_date,promised_date,status,warehouse_id
+B22-PO-0001,B22,retail_partners,2026-04-02,2026-04-05,closed,B22-WH-1
+B22-PO-0002,B22,retail_partners,2026-04-07,2026-04-24,closed,B22-WH-2
+B22-PO-0003,B22,retail_partners,2026-05-02,2026-05-18,closed,B22-WH-2
+B22-PO-0004,B22,retail_partners,2026-05-18,2026-05-27,closed,B22-WH-1
+B22-PO-0005,B22,retail_partners,2026-06-24,2026-06-18,closed,B22-WH-1
+B22-PO-0006,B22,retail_partners,2026-06-20,2026-06-22,closed,B22-WH-1
+B22-PO-0007,B22,retail_partners,2026-07-25,2026-07-22,closed,B22-WH-1
+B22-PO-0008,B22,retail_partners,2026-07-12,2026-07-04,closed,B22-WH-1
+B22-PO-0009,B22,retail_partners,2026-08-16,2026-08-24,closed,B22-WH-1
+B22-PO-0010,B22,retail_partners,2026-08-14,2026-08-20,closed,B22-WH-2
+B22-PO-0011,B22,retail_partners,2026-09-15,2026-09-16,closed,B22-WH-2
+B22-PO-0012,B22,retail_partners,2026-09-22,2026-09-05,closed,B22-WH-2

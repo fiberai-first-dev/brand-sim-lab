@@ -1,0 +1,70 @@
+{
+  "brand_id": "B05",
+  "brand_name": "PawBowl",
+  "fictional": true,
+  "region": "India",
+  "country": "India",
+  "currency": "INR",
+  "industry": "Pet care",
+  "customer_maturity": "growth",
+  "arr_local": 88000000.0,
+  "arr_band_label": "₹2–10 Cr ARR",
+  "channels": [
+    "Website",
+    "WhatsApp",
+    "Amazon",
+    "Flipkart"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Website",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 82.0,
+      "usual_accepted_fill_pct": 75.0,
+      "usual_on_time_unit_fill_pct": 80.0,
+      "notes": "Primary DTC channel (60% order volume). Prioritised during constraints; generally better fill/OTU than marketplaces."
+    },
+    {
+      "channel": "WhatsApp",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 80.0,
+      "usual_accepted_fill_pct": 73.0,
+      "usual_on_time_unit_fill_pct": 78.0,
+      "notes": "Direct orders via WhatsApp (25% order volume). Treated like DTC and prioritised similarly."
+    },
+    {
+      "channel": "Amazon",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 70.0,
+      "usual_accepted_fill_pct": 68.0,
+      "usual_on_time_unit_fill_pct": 72.0,
+      "notes": "Marketplace (~10% volume). Pro-rated during shortages; lower fill due to allocation and occasional supplier slips."
+    },
+    {
+      "channel": "Flipkart",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 68.0,
+      "usual_accepted_fill_pct": 65.0,
+      "usual_on_time_unit_fill_pct": 70.0,
+      "notes": "Smaller marketplace (~5% volume). Similar dynamics to Amazon but lower volume."
+    }
+  ],
+  "sku_count": 50,
+  "warehouse_count": 2,
+  "observation_months": 6,
+  "lead_time_days": 10,
+  "replenishment_cycle_days": 14,
+  "demand_volatility": 0.51,
+  "primary_pain": "repeat-demand stockouts",
+  "seeded_problem_family": "master-data validation",
+  "constraint": "limited working capital",
+  "hidden_tradeoff": "Needs measurable value within 90 days, not just dashboard visuals.",
+  "exception_types_claimed": [
+    "stockouts",
+    "supplier lead-time slips",
+    "commercial_block",
+    "sku_mismatch"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

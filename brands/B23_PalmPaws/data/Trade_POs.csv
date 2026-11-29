@@ -1,0 +1,19 @@
+po_id,brand_id,channel,po_date,promised_date,status,warehouse_id
+B23-PO-0001,B23,pet retail,2026-04-04,2026-04-11,closed,B23-WH-1
+B23-PO-0002,B23,pet retail,2026-04-06,2026-04-18,closed,B23-WH-1
+B23-PO-0003,B23,pet retail,2026-04-21,2026-04-07,closed,B23-WH-1
+B23-PO-0004,B23,pet retail,2026-05-11,2026-05-20,closed,B23-WH-1
+B23-PO-0005,B23,pet retail,2026-05-14,2026-05-15,closed,B23-WH-1
+B23-PO-0006,B23,pet retail,2026-05-14,2026-05-28,closed,B23-WH-1
+B23-PO-0007,B23,pet retail,2026-06-25,2026-06-18,closed,B23-WH-1
+B23-PO-0008,B23,pet retail,2026-06-10,2026-06-26,closed,B23-WH-1
+B23-PO-0009,B23,pet retail,2026-06-09,2026-06-11,closed,B23-WH-1
+B23-PO-0010,B23,pet retail,2026-07-21,2026-07-15,closed,B23-WH-1
+B23-PO-0011,B23,pet retail,2026-07-09,2026-07-25,closed,B23-WH-1
+B23-PO-0012,B23,pet retail,2026-07-22,2026-07-13,closed,B23-WH-1
+B23-PO-0013,B23,pet retail,2026-08-09,2026-08-07,closed,B23-WH-1
+B23-PO-0014,B23,pet retail,2026-08-24,2026-08-19,closed,B23-WH-1
+B23-PO-0015,B23,pet retail,2026-08-14,2026-08-20,closed,B23-WH-1
+B23-PO-0016,B23,pet retail,2026-09-03,2026-09-15,closed,B23-WH-1
+B23-PO-0017,B23,pet retail,2026-09-25,2026-09-10,closed,B23-WH-1
+B23-PO-0018,B23,pet retail,2026-09-13,2026-09-10,closed,B23-WH-1

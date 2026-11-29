@@ -1,0 +1,59 @@
+{
+  "brand_id": "B09",
+  "brand_name": "FitRidge",
+  "fictional": true,
+  "region": "USA",
+  "country": "United States",
+  "currency": "USD",
+  "industry": "Sports & outdoors",
+  "customer_maturity": "growth",
+  "arr_local": 1325000.0,
+  "arr_band_label": "$0.5–3M ARR",
+  "channels": [
+    "Shopify",
+    "Amazon",
+    "big-box retail"
+  ],
+  "channel_fills": [
+    {
+      "channel": "Shopify",
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 86.0,
+      "usual_accepted_fill_pct": 86.0,
+      "usual_on_time_unit_fill_pct": 72.0,
+      "notes": "Transcript-level overall fill ~85%; Shopify slightly above average on-time compared with marketplace."
+    },
+    {
+      "channel": "Amazon",
+      "channel_type": "marketplace",
+      "usual_dispatch_fill_pct": 84.0,
+      "usual_accepted_fill_pct": 84.0,
+      "usual_on_time_unit_fill_pct": 68.0,
+      "notes": "Marketplace performance a bit weaker on on-time deliveries versus Shopify (transcript: on-time ≈70% overall)."
+    },
+    {
+      "channel": "big-box retail",
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 82.0,
+      "usual_accepted_fill_pct": 82.0,
+      "usual_on_time_unit_fill_pct": 60.0,
+      "notes": "Big-box/retail channel typically has lower on-time unit fill due to PO cadence and oversized freight complexity."
+    }
+  ],
+  "sku_count": 150,
+  "warehouse_count": 3,
+  "observation_months": 6,
+  "lead_time_days": 7,
+  "replenishment_cycle_days": 9,
+  "demand_volatility": 0.37,
+  "primary_pain": "seasonal demand and stock fragmentation",
+  "seeded_problem_family": "allocation",
+  "constraint": "oversized products",
+  "hidden_tradeoff": "Cash is tight: reject solutions requiring a large inventory build.",
+  "exception_types_claimed": [
+    "allocation_gap",
+    "stock_shortfall"
+  ],
+  "data_tier": "B",
+  "source": "live-interview"
+}

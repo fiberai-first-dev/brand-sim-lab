@@ -1,0 +1,13 @@
+po_id,channel,exception_type,affects_accepted_qty,month
+B22-PO-0001,retail_partners,late_vs_promise,N,2026-04-01
+B22-PO-0002,retail_partners,late_vs_promise,N,2026-04-01
+B22-PO-0003,retail_partners,late_vs_promise,N,2026-05-01
+B22-PO-0004,retail_partners,appointment_miss,N,2026-05-01
+B22-PO-0005,retail_partners,late_vs_promise,N,2026-06-01
+B22-PO-0006,retail_partners,late_vs_promise,N,2026-06-01
+B22-PO-0007,retail_partners,late_vs_promise,N,2026-07-01
+B22-PO-0008,retail_partners,late_vs_promise,N,2026-07-01
+B22-PO-0009,retail_partners,late_vs_promise,N,2026-08-01
+B22-PO-0010,retail_partners,late_vs_promise,N,2026-08-01
+B22-PO-0011,retail_partners,appointment_miss,N,2026-09-01
+B22-PO-0012,retail_partners,late_vs_promise,N,2026-09-01

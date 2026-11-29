@@ -1,0 +1,210 @@
+{
+  "brand_id": "B11",
+  "brand_name": "LittleComet",
+  "region": "USA",
+  "country": "United States",
+  "industry": "Baby & parenting",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "trade_po_rca",
+    "appointments",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "Target",
+    "Amazon"
+  ],
+  "arr_band_label": "$0.5–3M ARR",
+  "data_path": "brands/B11_LittleComet/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": true,
+    "final_score": 4,
+    "final_ui_score": 3,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "appointments",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 2,
+        "what_works": [
+          "Core diagnosis is credible — explicit separation of accepted fill rate vs on-time unit fill is valuable.",
+          "Recommendations are evidence-linked with confidence scores and specific ‘check first’ guidance.",
+          "Data gaps are surfaced and outcomes banner correctly avoids causal ROI claims."
+        ],
+        "gaps": [
+          "Recommendation cards lack a priority component breakdown (urgency vs impact vs confidence) that the brand explicitly requested.",
+          "No expandable rationale on cards — hard to see deeper evidence and reasoning without cluttering the main view.",
+          "Causes screen missing channel and confidence filters, making triage across channels harder.",
+          "No SKU search on recommendation/causes screens to quickly focus on problem SKUs.",
+          "No export (CSV) for recommendations — prevents operational handoff into brand systems.",
+          "Tab order feels suboptimal for workflows (brand wants Monthly KPIs first, but follow-up navigation to actionable RCA -> Recommendations should be tighter).",
+          "Compact/condensed table option absent for faster scanning of many rows."
+        ],
+        "must_have_next": [
+          "Add priority component breakdown to recommendation cards showing contribution of urgency, feasibility, evidence_quality and estimated impact.",
+          "Enable expandable rationale on each recommendation card (collapsible section showing full evidence list, model reasoning, and guardrails).",
+          "Add channel filter and confidence threshold filter to Causes and Recommendations screens.",
+          "Add SKU search/filter across Causes and Recommendations.",
+          "Add CSV export for recommendations (snapshot of card fields + evidence + data_gaps) on Recommendations tab.",
+          "Reorder tabs to support common workflow: Monthly KPIs → Causes/Trade PO RCA → Recommendations → Outcomes (so users can move from signal → root cause → action).",
+          "Offer a compact/condensed table toggle for lists (Causes, PO lines) to improve scan rate."
+        ],
+        "sentiment_summary": "Brand views the diagnosis as a strong starting point but wants clearer, more actionable recommendation cards and immediate UI tweaks (priority breakdown, expandable rationale, channel/confidence filters, SKU search, export, and tab reordering) before committing to pilot.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "18a50960e19ccca14712",
+          "696c80e25b2b7880d8bf",
+          "e2ed25a189db8cf4ee02"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "trade_po_rca",
+          "appointments",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 4,
+        "satisfied": false,
+        "action_engine_score": 4,
+        "ui_score": 3,
+        "what_works": [
+          "Diagnosis separates accepted fill rate from on-time unit fill (clear operating fingerprint).",
+          "Recommendation cards are evidence-rich (sources, PO links) and show impact-at-risk and data gaps—useful for triage.",
+          "Filters (channel, confidence) and SKU search improve focused investigation.",
+          "Export recommendations CSV, compact tables, owner needs_review badge, and expandable rationale provide practical handoff and context."
+        ],
+        "gaps": [
+          "Recommendation cards still lack an explicit numeric/component breakdown (separate urgency vs impact vs confidence) on the card surface as requested.",
+          "Tab order/workflow misaligned with brand ops: Monthly KPIs should be first, then RCA → Recommendations for a natural diagnostics→action flow.",
+          "Need an even more condensed/ultra-compact table density option for rapid scanning of large rows.",
+          "Clarify 'impact at risk' semantics (ordered vs recoverable) and surface key caveats inline to reduce perceived gamble.",
+          "Cause/Recommendation screens should support SKU-scoped filtering from the landing card (quick drill-through) and clearer visible indication of owner assignment status."
+        ],
+        "must_have_next": [
+          "Add explicit numeric breakdown and visual decomposition (urgency / impact / confidence) on each recommendation card (top-line numbers + small rationale tooltip).",
+          "Reorder tabs: Monthly KPIs → Trade PO RCA (or Causes) → Recommendations → Outcomes as default landing order; keep Recommendations easily reachable from KPI/RCA views.",
+          "Add an ultra-compact table density toggle for high-row-volume screens (PO lines, Causes, Trade PO RCA).",
+          "Expose SKU-scoped drill-through from recommendation cards and causes list (click-to-filter) to speed triage.",
+          "On-card short caveat text clarifying 'units_at_risk' meaning and 'measurement baseline only' to set operational expectations."
+        ],
+        "sentiment_summary": "Positive but cautious. Brand sees clear progress and operational value but wants stronger, explicit priority decomposition and a workflow/tab-order that mirrors their KPI→RCA→action process. With those UI adjustments the team indicated they may pilot the build.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "18a50960e19ccca14712",
+          "696c80e25b2b7880d8bf",
+          "e2ed25a189db8cf4ee02"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "US DTC operator — metrics-first, blunt, time-boxed pilots",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 3,
+    "family": "appointments"
+  },
+  "ui_config_path": "brands/B11_LittleComet/ui_config.json"
+}

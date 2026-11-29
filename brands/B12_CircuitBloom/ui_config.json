@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "tab_order": [
+    "Monthly KPIs",
+    "Trade PO RCA",
+    "PO lines / waterfall",
+    "Causes",
+    "Recommendations",
+    "Outcomes",
+    "Profile",
+    "Manifest"
+  ],
+  "landing_tab": "Monthly KPIs",
+  "recommendations_first": false,
+  "causes_channel_filter": true,
+  "causes_confidence_filter": true,
+  "causes_sku_search": true,
+  "compact_tables": true,
+  "show_priority_component_breakdown": true,
+  "highlight_data_gaps": true,
+  "outcomes_noncausal_banner": true,
+  "export_recommendations_csv": true,
+  "sticky_kpi_summary": true,
+  "show_owner_needs_review_badge": true,
+  "rec_card_expand_rationale": true,
+  "hide_dense_profile_by_default": false,
+  "applied_adjustments": [
+    {
+      "after_iteration": 1,
+      "changes": [
+        "Added channel filter on Causes tab",
+        "Added confidence filter on Causes tab",
+        "Added SKU search on Causes / PO lines",
+        "Switched tables to compact density",
+        "Show priority component breakdown on recommendation cards",
+        "Expandable priority rationale on each card",
+        "Added Export recommendations CSV control"
+      ]
+    },
+    {
+      "after_iteration": 2,
+      "changes": []
+    }
+  ],
+  "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+}

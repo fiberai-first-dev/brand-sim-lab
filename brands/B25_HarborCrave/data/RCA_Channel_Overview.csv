@@ -1,0 +1,4 @@
+brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pct,on_time_unit_fill_pct
+B25,Shopify,owned_d2c,17007,94.44,94.44,59.74
+B25,supermarkets,retail_po,17554,92.56,92.07,51.37
+B25,convenience_stores,retail_po,17509,90.51,90.02,46.62

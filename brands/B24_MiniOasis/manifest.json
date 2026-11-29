@@ -1,0 +1,207 @@
+{
+  "brand_id": "B24",
+  "brand_name": "MiniOasis",
+  "region": "Middle East",
+  "country": "UAE",
+  "industry": "Baby & parenting",
+  "tier": "B",
+  "enabled_modules": [
+    "core_fillrate",
+    "otif_service",
+    "lean_action_engine",
+    "sto_transfers"
+  ],
+  "channels": [
+    "Shopify",
+    "marketplaces"
+  ],
+  "arr_band_label": "$0.4–2M ARR",
+  "data_path": "brands/B24_MiniOasis/data",
+  "discovery_features": [
+    "Supplier lead-time monitoring",
+    "Automated reorder alerts"
+  ],
+  "satisfaction": {
+    "final_satisfied": false,
+    "final_score": 3,
+    "final_ui_score": 3,
+    "iterations": 2,
+    "history": [
+      {
+        "iteration": 1,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Monthly KPIs",
+            "Trade PO RCA",
+            "PO lines / waterfall",
+            "Causes",
+            "Recommendations",
+            "Outcomes",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Monthly KPIs",
+          "recommendations_first": false,
+          "causes_channel_filter": false,
+          "causes_confidence_filter": false,
+          "causes_sku_search": false,
+          "compact_tables": false,
+          "show_priority_component_breakdown": false,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": false,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": false,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 4,
+        "ui_score": 2,
+        "what_works": [
+          "Clear separation of accepted fill rate vs on-time unit fill (diagnosis)",
+          "Recommendation card structure (owner, urgency, impact_at_risk, data gaps)",
+          "Highlighting of data gaps and non-causal outcomes banner (sets correct expectations)",
+          "Owner needs_review badge and read-only playbook mapping (M1–M5)",
+          "Observed-before/after measurement approach (no causal ROI claims)"
+        ],
+        "gaps": [
+          "Tab order places Recommendations too late — actionable cards should be more prominent",
+          "No channel filter on Causes or Recommendations (hard to focus on Noon vs Amazon.ae)",
+          "No confidence filter to surface higher-confidence recommendations first",
+          "SKU search missing — hard to take action on SKU-level alerts",
+          "Recommendation cards lack expandable rationale/detail and priority component breakdown",
+          "No export (CSV) for recommendations — prevents sharing/operational handoff",
+          "UI density options (compact tables) absent for faster scanning",
+          "Profile JSON not collapsible — noisy for quick review",
+          "Impact/units_at_risk definitions and provenance could be clearer on the card"
+        ],
+        "must_have_next": [
+          "Move Recommendations tab earlier in the tab order (e.g., Landing → Recommendations → Monthly KPIs → …)",
+          "Add channel filter across Causes and Recommendations (Noon/Amazon.ae) and default to brand's top channel",
+          "Add confidence-level filter and sort for Recommendation cards",
+          "Enable SKU search on Causes/PO lines and link SKU from recommendation cards to source rows",
+          "Make card rationale expandable and include priority component breakdown (expected_benefit, severity, urgency)",
+          "Add export recommendations CSV (with key fields: card id, cause, evidence, impacted_units, owner, urgency, data_gaps)",
+          "Provide compact table mode toggle and make Profile JSON collapsible"
+        ],
+        "sentiment_summary": "Product diagnosis and recommendation logic are solid and trustworthy; main blockers for piloting are UI/presentation gaps that inhibit quick triage, filtering, and sharing. Fixing tab priority, filters, export, and card detail should enable a pilot.",
+        "ui_adjustments": [],
+        "recommendation_ids": [
+          "d00f2c72b7a549a76cba"
+        ]
+      },
+      {
+        "iteration": 2,
+        "modules": [
+          "core_fillrate",
+          "otif_service",
+          "lean_action_engine",
+          "sto_transfers"
+        ],
+        "ui_config": {
+          "version": 1,
+          "tab_order": [
+            "Recommendations",
+            "Outcomes",
+            "Causes",
+            "PO lines / waterfall",
+            "Trade PO RCA",
+            "Monthly KPIs",
+            "Profile",
+            "Manifest"
+          ],
+          "landing_tab": "Recommendations",
+          "recommendations_first": true,
+          "causes_channel_filter": true,
+          "causes_confidence_filter": true,
+          "causes_sku_search": true,
+          "compact_tables": true,
+          "show_priority_component_breakdown": true,
+          "highlight_data_gaps": true,
+          "outcomes_noncausal_banner": true,
+          "export_recommendations_csv": true,
+          "sticky_kpi_summary": true,
+          "show_owner_needs_review_badge": true,
+          "rec_card_expand_rationale": true,
+          "hide_dense_profile_by_default": false,
+          "applied_adjustments": [
+            {
+              "after_iteration": 1,
+              "changes": [
+                "Added channel filter on Causes tab",
+                "Added confidence filter on Causes tab",
+                "Added SKU search on Causes / PO lines",
+                "Switched tables to compact density",
+                "Show priority component breakdown on recommendation cards",
+                "Expandable priority rationale on each card",
+                "Added Export recommendations CSV control",
+                "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+              ]
+            }
+          ],
+          "policy": "Between Phase C iterations only UI/presentation adjustments are applied. No new features, tickets, writebacks, or capability scope expansion."
+        },
+        "satisfaction_score": 3,
+        "satisfied": false,
+        "action_engine_score": 3,
+        "ui_score": 3,
+        "what_works": [
+          "Clear separation between accepted fill rate and on-time unit fill in diagnosis screens.",
+          "Recommendations landing tab is now the default (improved discoverability).",
+          "Causes tab now has channel and confidence filters; SKU search and compact tables improve scan speed.",
+          "Recommendation cards show priority component breakdown and an expandable priority rationale.",
+          "Export recommendations CSV available and outcomes include a non-causal banner."
+        ],
+        "gaps": [
+          "Recommendations tab still does not surface highest-confidence or highest-impact cards prominently enough (no confidence/channel filter or default sort on Recommendations).",
+          "No channel filter on the Recommendations view — hard to scope Noon vs Amazon.ae recommendations quickly.",
+          "'Units_at_risk' and impact provenance are not clearly defined on cards; needs tooltip/definition and source pointer.",
+          "Expandable rationale/detail on recommendation cards is limited — reviewers asked for richer, expandable evidence (fields, data timestamps, underlying SKUs).",
+          "Profile JSON is not collapsible, cluttering quick reviews of Recommendations/Outcomes.",
+          "Owner mapping is read-only and lacks a lightweight handoff indicator (e.g., assignment queue or at least a clearer 'needs_review' actionability state).",
+          "Export CSV is present but should include key metadata (confidence, channel, impact provenance, baseline/follow-up timestamps) for operational handoff."
+        ],
+        "must_have_next": [
+          "Add channel filter and confidence filter to the Recommendations tab and make default sorting by a combined priority score (priority band then confidence then impact).",
+          "Make top 1–3 high-priority cards visually prominent on the Recommendations landing (card pinning / priority strip / larger summary row) so ops can act quickly without deep dives.",
+          "Add an expandable 'evidence' section on each recommendation with SKU, available_stock_units, unit_price, root_cause fields (or explicit missing-field markers) and timestamps; include a provenance link to the source snapshot.",
+          "Add a tooltip / inline definition for 'units_at_risk' and show source (observed vs inferred) on the card.",
+          "Make Profile JSON collapsible by default and provide a compact-summary header so it doesn't dominate the UI.",
+          "Ensure CSV export includes confidence, channel, impact provenance, baseline/follow-up timestamps and owner needs_review flag for downstream operational handoff."
+        ],
+        "sentiment_summary": "The brand appreciates the iteration (better tab order, filters, compact tables, CSV export) but will not pilot this version as-is. They request specific UI clarifications: stronger prominence and sorting of high-confidence/high-impact recommendations, channel scoping on Recommendations, clearer impact provenance, richer expandable evidence on cards, and a collapsible Profile. With these presentation fixes the brand is open to piloting.",
+        "ui_adjustments": [
+          "Added channel filter on Causes tab",
+          "Added confidence filter on Causes tab",
+          "Added SKU search on Causes / PO lines",
+          "Switched tables to compact density",
+          "Show priority component breakdown on recommendation cards",
+          "Expandable priority rationale on each card",
+          "Added Export recommendations CSV control",
+          "Moved Recommendations + Outcomes to front of tab order (landing = Recommendations)"
+        ],
+        "recommendation_ids": [
+          "d00f2c72b7a549a76cba"
+        ]
+      }
+    ]
+  },
+  "persona_vibe": "UAE omnichannel — Noon/Amazon.ae speed, premium service expectations",
+  "lean_action_engine": {
+    "enabled": true,
+    "card_count": 1,
+    "family": "supplier delays"
+  },
+  "ui_config_path": "brands/B24_MiniOasis/ui_config.json"
+}
