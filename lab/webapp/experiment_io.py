@@ -95,9 +95,61 @@ def slugify(name: str) -> str:
     return out.strip("_")[:48] or "experiment"
 
 
-def write_experiment_yaml(cfg: dict[str, Any]) -> Path:
-    """Write experiment.yaml under lab/experiments/<name>/ and return its path."""
+class ExperimentExistsError(Exception):
+    """Raised when writing would overwrite an existing experiment folder."""
+
+    def __init__(self, name: str, suggested: str):
+        self.name = name
+        self.suggested = suggested
+        super().__init__(
+            f"Experiment {name!r} already exists. Save as new version "
+            f"(suggested name: {suggested!r}) instead of overwriting."
+        )
+
+
+def experiment_exists(name: str) -> bool:
+    """True when lab/experiments/<slug>/experiment.yaml is already on disk."""
+    slug = slugify(name)
+    return (EXPERIMENTS / slug / "experiment.yaml").is_file()
+
+
+def next_fresh_experiment_name(base: str) -> str:
+    """Return ``base`` if free, else ``base_2``, ``base_3``, … until unused."""
+    base = slugify(base)
+    if not experiment_exists(base):
+        return base
+    n = 2
+    while experiment_exists(f"{base}_{n}"):
+        n += 1
+    return f"{base}_{n}"
+
+
+def prefill_wizard_cfg(source: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Copy settings from ``source`` (or last experiment) with a fresh unused name."""
+    cfg = dict(source) if source is not None else read_experiment_dict(last_experiment_yaml())
+    cfg = dict(cfg)
+    base = slugify(str(cfg.get("name") or "new_experiment"))
+    # Always bump when the base already exists (typical when copying the last run).
+    cfg["name"] = next_fresh_experiment_name(base)
+    return cfg
+
+
+def write_experiment_yaml(
+    cfg: dict[str, Any],
+    *,
+    as_new_version: bool = False,
+) -> Path:
+    """Write experiment.yaml under lab/experiments/<name>/.
+
+    Never overwrites an existing folder. If the name is taken, pass
+    ``as_new_version=True`` to allocate ``name_2`` / ``name_3`` / … instead.
+    """
     name = slugify(str(cfg.get("name") or "experiment"))
+    if experiment_exists(name):
+        if as_new_version:
+            name = next_fresh_experiment_name(name)
+        else:
+            raise ExperimentExistsError(name, next_fresh_experiment_name(name))
     cfg = dict(cfg)
     cfg["name"] = name
     folder = EXPERIMENTS / name

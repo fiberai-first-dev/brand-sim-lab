@@ -14,10 +14,13 @@ for p in (REPO, LAB, WEBAPP):
         sys.path.insert(0, str(p))
 
 from experiment_io import (  # noqa: E402
+    ExperimentExistsError,
     estimate_cost,
-    last_experiment_yaml,
+    experiment_exists,
     load_library_safe,
-    read_experiment_dict,
+    next_fresh_experiment_name,
+    prefill_wizard_cfg,
+    slugify,
     write_experiment_yaml,
 )
 from jobs import api_key_present, start_job  # noqa: E402
@@ -27,7 +30,7 @@ from ui_common import is_host, page_setup, synthetic_caveat, technical_detail  #
 st.set_page_config(page_title="New experiment · FyBud Lab", layout="wide")
 page_setup(
     "New experiment",
-    "Brands → Problem → Proposal → Run. Fields start from your last experiment.",
+    "Brands → Problem → Proposal → Run. Settings start from your last experiment; the name is always new.",
 )
 
 library = load_library_safe()
@@ -40,12 +43,12 @@ problem_ids = sorted(library.problems)
 proposal_ids = sorted(library.proposals)
 mix_ids = sorted(library.mixes) if getattr(library, "mixes", None) else []
 
-# Prefill from "Run again with changes" or last experiment
+# Prefill settings from "Run again with changes" or last experiment — fresh name.
 prefill = st.session_state.pop("wizard_prefill", None)
 if prefill and "wizard_cfg" not in st.session_state:
-    st.session_state["wizard_cfg"] = prefill
+    st.session_state["wizard_cfg"] = prefill_wizard_cfg(prefill)
 if "wizard_cfg" not in st.session_state:
-    st.session_state["wizard_cfg"] = read_experiment_dict(last_experiment_yaml())
+    st.session_state["wizard_cfg"] = prefill_wizard_cfg()
 if "wizard_step" not in st.session_state:
     st.session_state["wizard_step"] = 1
 
@@ -90,6 +93,13 @@ if step == 1:
         cfg["brands"] = {"ids": picked}
     name = st.text_input("Experiment name", value=str(cfg.get("name") or "new_experiment"))
     cfg["name"] = name
+    if experiment_exists(name):
+        suggested = next_fresh_experiment_name(slugify(name))
+        st.warning(
+            f"An experiment named **{slugify(name)}** already exists. "
+            f"On the Run step, use **Save as new version** (suggested: `{suggested}`) — "
+            "existing experiments are never overwritten."
+        )
     st.session_state["wizard_cfg"] = cfg
     if st.button("Next → Problem", type="primary", disabled=not (
         (cfg.get("brands") or {}).get("ids") or (cfg.get("brands") or {}).get("mix")
@@ -209,35 +219,73 @@ else:
         f"{mode_label(mode)}"
     )
 
+    name_taken = experiment_exists(str(cfg.get("name") or ""))
+    suggested = next_fresh_experiment_name(slugify(str(cfg.get("name") or "experiment")))
+    if name_taken:
+        st.warning(
+            f"**{slugify(str(cfg.get('name')))}** already exists. "
+            f"Choose **Save as new version** to create `{suggested}` — "
+            "we never overwrite an existing experiment folder."
+        )
+
     c1, c2, c3 = st.columns(3)
     if c1.button("← Proposal"):
         st.session_state["wizard_step"] = 3
         st.rerun()
-    if c2.button("Save experiment.yaml only"):
-        path = write_experiment_yaml(cfg)
-        st.success(f"Saved {path.name}")
-        if is_host():
-            st.caption(str(path))
-    start = c3.button(
-        "Start",
-        type="primary",
-        disabled=(mode == "live" and not api_key_present()),
-    )
-    if start:
-        path = write_experiment_yaml(cfg)
+
+    def _start_after_save(path) -> None:
         job = start_job(
             "lab_v2",
             {
                 "experiment_path": str(path),
                 "mode": mode,
                 "brands": n,
-                "friendly_summary": f"{cfg.get('name')} · {mode_label(mode)} · {n} brands",
+                "friendly_summary": f"{path.parent.name} · {mode_label(mode)} · {n} brands",
                 "notes": "Started from New experiment wizard",
             },
             requested_by="webapp",
         )
-        st.session_state["selected_run_hint"] = cfg.get("name")
-        st.success("Run started.")
+        st.session_state["wizard_cfg"]["name"] = path.parent.name
+        st.session_state["selected_run_hint"] = path.parent.name
+        st.success(f"Saved `{path.parent.name}` and started run.")
         st.page_link("pages/2_Experiments.py", label="Open Experiments →")
+
+    if name_taken:
+        if c2.button("Save as new version", type="primary"):
+            path = write_experiment_yaml(cfg, as_new_version=True)
+            st.session_state["wizard_cfg"]["name"] = path.parent.name
+            st.success(f"Saved new version as `{path.parent.name}`")
+            if is_host():
+                st.caption(str(path))
+        start = c3.button(
+            "Save as new version & Start",
+            type="primary",
+            disabled=(mode == "live" and not api_key_present()),
+        )
+        if start:
+            path = write_experiment_yaml(cfg, as_new_version=True)
+            _start_after_save(path)
+    else:
+        if c2.button("Save experiment.yaml only"):
+            try:
+                path = write_experiment_yaml(cfg)
+            except ExperimentExistsError as e:
+                st.error(str(e))
+            else:
+                st.success(f"Saved `{path.parent.name}`")
+                if is_host():
+                    st.caption(str(path))
+        start = c3.button(
+            "Start",
+            type="primary",
+            disabled=(mode == "live" and not api_key_present()),
+        )
+        if start:
+            try:
+                path = write_experiment_yaml(cfg)
+            except ExperimentExistsError as e:
+                st.error(str(e))
+            else:
+                _start_after_save(path)
 
 synthetic_caveat()

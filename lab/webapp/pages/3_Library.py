@@ -223,7 +223,7 @@ with tab_f:
                         "Re-interview starts a context-only run. Locked slots stay "
                         "locked unless you clear them in the fact sheet first (host)."
                     )
-                    exp_path = write_experiment_yaml(cfg)
+                    exp_path = write_experiment_yaml(cfg, as_new_version=True)
                     start_job(
                         "lab_v2",
                         {
