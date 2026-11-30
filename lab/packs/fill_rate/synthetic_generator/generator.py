@@ -370,6 +370,56 @@ def generate_brand_dataset(profile: OperatingProfile, out_dir: Path | None = Non
                         }
                     )
 
+    # When the brand has no trade-PO channels, still emit root-cause rows from
+    # consumer shortfalls so the Lean Action engine has evidence.
+    consumer_causes: list[dict] = []
+    has_po_channel = any(
+        ch.channel_type in ("quick_commerce_po", "retail_po") for ch in profile.channel_fills
+    )
+    if not has_po_channel and consumer_lines:
+        shorts = [
+            row
+            for row in consumer_lines
+            if int(row["requested_qty"]) > int(row["accepted_qty"])
+        ]
+        shorts.sort(
+            key=lambda row: int(row["requested_qty"]) - int(row["accepted_qty"]),
+            reverse=True,
+        )
+        for row in shorts[:20]:
+            gap = int(row["requested_qty"]) - int(row["accepted_qty"])
+            primary = "insufficient_warehouse_stock"
+            stage = "allocation"
+            if family == "picking":
+                primary = "warehouse_picking_failure"
+                stage = "picking"
+            elif family == "supplier delays":
+                primary = "supplier_or_production_delay"
+                stage = "supply"
+            elif family == "appointments":
+                primary = "appointment_or_timeliness_issue"
+                stage = "fulfilment"
+            elif family == "master-data validation":
+                primary = "commercial_validation_block"
+                stage = "commercial_validation"
+            elif family == "expiry planning":
+                primary = "receiving_damage_or_rejection"
+                stage = "receiving"
+            consumer_causes.append(
+                {
+                    "cause_id": f"{profile.brand_id}-CC-{cause_seq}",
+                    "order_id": row["order_id"],
+                    "order_line_id": row["order_line_id"],
+                    "sku_id": row["sku_id"],
+                    "channel": row["channel"],
+                    "failure_stage": stage,
+                    "root_cause": primary,
+                    "affected_units": gap,
+                    "confidence": "medium",
+                }
+            )
+            cause_seq += 1
+
     # Channel overview (full period)
     overview = []
     by_ch: dict[str, dict] = {}
@@ -405,6 +455,13 @@ def generate_brand_dataset(profile: OperatingProfile, out_dir: Path | None = Non
     _write_csv(out_dir / "RCA_Trade_Service_Exceptions.csv", service_exceptions)
     _write_csv(out_dir / "Customer_Orders.csv", consumer_orders)
     _write_csv(out_dir / "Customer_Lines.csv", consumer_lines)
+    _write_csv(out_dir / "RCA_Consumer_Causes.csv", consumer_causes)
+
+    unrecognised = [
+        ch.channel
+        for ch in profile.channel_fills
+        if ch.channel_type == "other" or (ch.notes or "").startswith("unrecognised")
+    ]
 
     # Manifest for the brand data pack
     manifest = {
@@ -431,6 +488,7 @@ def generate_brand_dataset(profile: OperatingProfile, out_dir: Path | None = Non
             "RCA_Trade_Service_Exceptions.csv",
             "Customer_Orders.csv",
             "Customer_Lines.csv",
+            "RCA_Consumer_Causes.csv",
         ],
         "counts": {
             "skus": len(skus),
@@ -438,7 +496,9 @@ def generate_brand_dataset(profile: OperatingProfile, out_dir: Path | None = Non
             "trade_pos": len(trade_pos),
             "consumer_orders": len(consumer_orders),
             "cause_rows": len(causes),
+            "consumer_cause_rows": len(consumer_causes),
         },
+        "unrecognised_channels": unrecognised,
         "note": "Synthetic Level-2-lite. Not real company data. OTIF unit fill ≠ order-level OTIF.",
     }
     (out_dir / "DATASET_MANIFEST.json").write_text(

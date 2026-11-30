@@ -21,14 +21,17 @@
     "RCA_Trade_PO_Summary.csv",
     "RCA_Trade_Service_Exceptions.csv",
     "Customer_Orders.csv",
-    "Customer_Lines.csv"
+    "Customer_Lines.csv",
+    "RCA_Consumer_Causes.csv"
   ],
   "counts": {
     "skus": 50,
-    "warehouses": 1,
+    "warehouses": 2,
     "trade_pos": 0,
     "consumer_orders": 1128,
-    "cause_rows": 0
+    "cause_rows": 0,
+    "consumer_cause_rows": 20
   },
+  "unrecognised_channels": [],
   "note": "Synthetic Level-2-lite. Not real company data. OTIF unit fill ≠ order-level OTIF."
 }

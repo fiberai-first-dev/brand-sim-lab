@@ -990,32 +990,6 @@ def _proposal_pitch_block(proposal: ProposalSpec) -> str:
     )
 
 
-def _demo_snapshot_from_library(proposal: ProposalSpec, sheet: FactSheet | None) -> str:
-    """Talk-only demo text built from the proposal file (no pack required)."""
-    surfaces = "\n".join(f"- {s}" for s in proposal.diagnosis_surfaces) or "- (none listed)"
-    caps = "\n".join(
-        f"- {c.id} {c.name}: {c.summary.strip()}" for c in proposal.capabilities
-    )
-    ui = proposal.default_ui_config or {}
-    tabs = ui.get("tab_order") or []
-    tab_line = " → ".join(str(t) for t in tabs) if tabs else "(not specified)"
-    facts = ""
-    if sheet and sheet.slots:
-        facts = "\nBrand facts used for this snapshot:\n" + yaml.safe_dump(
-            sheet.slots, sort_keys=False, allow_unicode=True
-        )
-    return (
-        f"PRODUCT DEMO SNAPSHOT — {proposal.title}\n"
-        f"{proposal.metric_clarification.strip()}\n\n"
-        f"Diagnosis surfaces:\n{surfaces}\n\n"
-        f"Capabilities in this build:\n{caps}\n\n"
-        f"UI landing: {ui.get('landing_tab', '(default)')}\n"
-        f"Tab order: {tab_line}\n"
-        f"Not included: {', '.join(proposal.not_included) or 'n/a'}\n"
-        f"{facts}"
-    )
-
-
 def _detect_drift(sheet: FactSheet, brand_text: str) -> list[str]:
     """Heuristic: flag locked list-values that the brand now contradicts."""
     notes: list[str] = []
@@ -1137,6 +1111,7 @@ class BrandSession:
         model: str = "dry-run",
         tokens: int = 0,
         cost_usd: float = 0.0,
+        snapshot_tokens: int | None = None,
     ) -> dict[str, Any]:
         turn = self._next_turn()
         event = {
@@ -1151,6 +1126,8 @@ class BrandSession:
             "tokens": tokens,
             "cost_usd": round(cost_usd, 6),
         }
+        if snapshot_tokens is not None:
+            event["snapshot_tokens"] = int(snapshot_tokens)
         self.events.emit(event)
         self.messages.append(event)
         return event
@@ -1932,24 +1909,36 @@ class BrandSession:
                 cost_usd=cost,
             )
 
+    def _app_snapshot(self) -> tuple[str, int]:
+        """Run the proposal demo app on this brand's pack data. Returns (text, tokens)."""
+        from lab.core.snapshot import capture_brand_snapshot, estimate_tokens
+
+        if self.pack is None:
+            text = "No demo app for this problem."
+            return text, estimate_tokens(text)
+        data_dir = self.data_dir or self._pack_data_dir()
+        if not Path(data_dir).is_dir():
+            text = f"Demo snapshot skipped — no brand data at {data_dir}."
+            return text, estimate_tokens(text)
+        return capture_brand_snapshot(self.pack.default_demo_app(), data_dir)
+
     def stage_demo(self) -> None:
-        snapshot = _demo_snapshot_from_library(self.proposal, self.sheet)
-        fp = self._fingerprint_block()
-        if fp:
-            snapshot = snapshot + "\n" + fp.strip()
+        snapshot, snap_tokens = self._app_snapshot()
         self._record(
             stage="demo",
             speaker="lab",
             role="system",
             text=snapshot,
             model="system",
+            snapshot_tokens=snap_tokens,
         )
         fy_text, model, tokens, cost = self._fybud_reply(
             stage="demo",
             prompt=snapshot + "\nInvite a candid reaction to this snapshot.",
             instructions=(
-                "You are FyBud demoing a text snapshot built from the proposal file. "
-                "Do not invent screens that are not described."
+                "You are FyBud demoing a text snapshot of the running demo app "
+                "for this brand. Use only the tabs, metrics, rows, and cards in "
+                "the snapshot. Do not invent screens or figures that are not listed."
             ),
         )
         self._record(

@@ -42,15 +42,15 @@
     },
     {
       "channel": "D2C subscriptions",
-      "channel_type": "other",
-      "usual_dispatch_fill_pct": 92.5,
-      "usual_accepted_fill_pct": 92.0,
-      "usual_on_time_unit_fill_pct": 70.0,
+      "channel_type": "owned_d2c",
+      "usual_dispatch_fill_pct": 95.0,
+      "usual_accepted_fill_pct": 95.0,
+      "usual_on_time_unit_fill_pct": 78.0,
       "notes": ""
     }
   ],
   "sku_count": 50,
-  "warehouse_count": 1,
+  "warehouse_count": 2,
   "observation_months": 6,
   "lead_time_days": 7,
   "replenishment_cycle_days": 10,

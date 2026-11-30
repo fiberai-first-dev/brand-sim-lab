@@ -1,6 +1,7 @@
 """Operating profile schema — filled by Phase A brand interview (or dry-run defaults)."""
 from __future__ import annotations
 
+import warnings
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -68,35 +69,50 @@ REGION_META = {
 }
 
 
-CHANNEL_TYPE_HINTS = {
-    "shopify": "owned_d2c",
-    "website": "owned_d2c",
-    "amazon": "marketplace",
-    "flipkart": "marketplace",
-    "myntra": "marketplace",
-    "nykaa": "marketplace",
-    "walmart": "marketplace",
-    "target": "marketplace",
-    "best buy": "marketplace",
-    "zalando": "marketplace",
-    "rakuten": "marketplace",
-    "coupang": "marketplace",
-    "tokopedia": "marketplace",
-    "shopee": "marketplace",
-    "noon": "marketplace",
-    "blinkit": "quick_commerce_po",
-    "zepto": "quick_commerce_po",
-    "grocery": "retail_po",
-    "retail": "retail_po",
-    "offline": "retail_po",
-    "supermarket": "retail_po",
-    "pharmacy": "retail_po",
-    "sephora": "retail_po",
-    "specialty": "retail_po",
-    "pet": "retail_po",
-    "physical": "retail_po",
-    "marketplace": "marketplace",
-}
+# Longer / more specific phrases first so "Flipkart Minutes" ≠ Flipkart marketplace.
+CHANNEL_TYPE_RULES: list[tuple[str, str]] = [
+    ("flipkart minutes", "quick_commerce_po"),
+    ("instamart", "quick_commerce_po"),
+    ("blinkit", "quick_commerce_po"),
+    ("zepto", "quick_commerce_po"),
+    ("quick commerce", "quick_commerce_po"),
+    ("quick-commerce", "quick_commerce_po"),
+    ("modern trade", "retail_po"),
+    ("general trade", "retail_po"),
+    ("distributor", "retail_po"),
+    ("supermarket", "retail_po"),
+    ("pharmacy", "retail_po"),
+    ("sephora", "retail_po"),
+    ("specialty", "retail_po"),
+    ("grocery", "retail_po"),
+    ("offline", "retail_po"),
+    ("physical", "retail_po"),
+    ("pet shop", "retail_po"),
+    ("retail", "retail_po"),
+    ("pet", "retail_po"),
+    ("subscriptions", "owned_d2c"),
+    ("subscription", "owned_d2c"),
+    ("d2c", "owned_d2c"),
+    ("shopify", "owned_d2c"),
+    ("website", "owned_d2c"),
+    ("best buy", "marketplace"),
+    ("amazon", "marketplace"),
+    ("flipkart", "marketplace"),
+    ("myntra", "marketplace"),
+    ("nykaa", "marketplace"),
+    ("walmart", "marketplace"),
+    ("target", "marketplace"),
+    ("zalando", "marketplace"),
+    ("rakuten", "marketplace"),
+    ("coupang", "marketplace"),
+    ("tokopedia", "marketplace"),
+    ("shopee", "marketplace"),
+    ("noon", "marketplace"),
+    ("marketplace", "marketplace"),
+]
+
+# Back-compat alias for older callers that imported the dict.
+CHANNEL_TYPE_HINTS = {key: ctype for key, ctype in CHANNEL_TYPE_RULES}
 
 
 FAMILY_EXCEPTIONS = {
@@ -129,10 +145,16 @@ INDUSTRY_SKU = {
 
 
 def infer_channel_type(name: str) -> str:
-    low = name.lower()
-    for key, ctype in CHANNEL_TYPE_HINTS.items():
+    """Map a channel label to a generator type. Unrecognised names → ``other`` + warn."""
+    low = (name or "").lower()
+    for key, ctype in CHANNEL_TYPE_RULES:
         if key in low:
             return ctype
+    warnings.warn(
+        f"Unrecognised channel name {name!r}; treating as 'other' "
+        "(not dropped — consumer path still runs; add a synonym in CHANNEL_TYPE_RULES)",
+        stacklevel=2,
+    )
     return "other"
 
 
@@ -159,12 +181,14 @@ def default_fill_for_channel(channel: str, family: str) -> ChannelFillClaim:
         a -= 1.0
     if family == "master-data validation":
         a -= 2.0
+    notes = "unrecognised_channel" if ctype == "other" else ""
     return ChannelFillClaim(
         channel=channel,
         channel_type=ctype,  # type: ignore[arg-type]
         usual_dispatch_fill_pct=round(max(80.0, d), 1),
         usual_accepted_fill_pct=round(max(78.0, a), 1),
         usual_on_time_unit_fill_pct=round(max(15.0, o), 1),
+        notes=notes,
     )
 
 

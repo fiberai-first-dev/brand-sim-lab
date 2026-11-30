@@ -1,0 +1,19 @@
+po_id,brand_id,channel,po_date,promised_date,status,warehouse_id
+B01-PO-0001,B01,Modern trade,2026-04-13,2026-04-09,closed,B01-WH-1
+B01-PO-0002,B01,Modern trade,2026-04-16,2026-04-13,closed,B01-WH-1
+B01-PO-0003,B01,Modern trade,2026-04-03,2026-04-04,closed,B01-WH-1
+B01-PO-0004,B01,Modern trade,2026-05-14,2026-05-05,closed,B01-WH-1
+B01-PO-0005,B01,Modern trade,2026-05-01,2026-05-20,closed,B01-WH-1
+B01-PO-0006,B01,Modern trade,2026-05-21,2026-05-08,closed,B01-WH-1
+B01-PO-0007,B01,Modern trade,2026-06-19,2026-06-14,closed,B01-WH-1
+B01-PO-0008,B01,Modern trade,2026-06-08,2026-06-19,closed,B01-WH-1
+B01-PO-0009,B01,Modern trade,2026-06-23,2026-06-13,closed,B01-WH-1
+B01-PO-0010,B01,Modern trade,2026-07-05,2026-07-13,closed,B01-WH-1
+B01-PO-0011,B01,Modern trade,2026-07-07,2026-07-15,closed,B01-WH-1
+B01-PO-0012,B01,Modern trade,2026-07-11,2026-07-25,closed,B01-WH-1
+B01-PO-0013,B01,Modern trade,2026-08-19,2026-08-15,closed,B01-WH-1
+B01-PO-0014,B01,Modern trade,2026-08-08,2026-08-14,closed,B01-WH-1
+B01-PO-0015,B01,Modern trade,2026-08-22,2026-08-06,closed,B01-WH-1
+B01-PO-0016,B01,Modern trade,2026-09-02,2026-09-08,closed,B01-WH-1
+B01-PO-0017,B01,Modern trade,2026-09-16,2026-09-29,closed,B01-WH-1
+B01-PO-0018,B01,Modern trade,2026-09-06,2026-09-15,closed,B01-WH-1

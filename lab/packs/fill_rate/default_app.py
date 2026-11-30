@@ -1,5 +1,9 @@
 """Single Streamlit hub — switch across all brand fill-rate apps via dropdown.
 
+Set ``BRAND_DIR`` to one brand data folder
+(``lab/library/brands/data/<id>/<problem>/``) to skip the dropdown and render
+only that brand. The lab snapshot runner uses this.
+
 Run from repo root or apps/:
   streamlit run apps/brand_hub.py
 
@@ -9,6 +13,7 @@ Respects per-brand `ui_config.json` written by Phase C feedback iterations
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -36,6 +41,105 @@ DEFAULT_TAB_ORDER = [
     "Manifest",
 ]
 
+_MANIFEST_KEYS = (
+    "brand_id",
+    "brand_name",
+    "region",
+    "country",
+    "industry",
+    "tier",
+    "score",
+    "arr_band_label",
+    "channels",
+    "enabled_modules",
+    "currency",
+)
+
+
+def brand_dir_from_env() -> Path | None:
+    """``BRAND_DIR`` when set — that brand's data folder, and only that brand."""
+    raw = os.environ.get("BRAND_DIR", "").strip().strip('"')
+    if not raw:
+        return None
+    return Path(raw)
+
+
+def _empty(value: object) -> bool:
+    return value is None or value == "" or value == [] or value == {}
+
+
+def _manifest_for(brand_dir: Path) -> dict:
+    """Identity for a pinned folder.
+
+    Library packs store ``DATASET_MANIFEST.json`` plus ``operating_profile.json``
+    next to the CSVs. Older ``brands/`` folders store ``manifest.json``.
+    """
+    man: dict = {}
+    for name in ("manifest.json", "DATASET_MANIFEST.json"):
+        path = brand_dir / name
+        if path.is_file() and path.stat().st_size:
+            loaded = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                man = loaded
+                break
+    profile_path = brand_dir / "operating_profile.json"
+    profile: dict = {}
+    if profile_path.is_file() and profile_path.stat().st_size:
+        loaded = json.loads(profile_path.read_text(encoding="utf-8"))
+        if isinstance(loaded, dict):
+            profile = loaded
+    for key in _MANIFEST_KEYS:
+        if _empty(man.get(key)) and not _empty(profile.get(key)):
+            man[key] = profile[key]
+    if _empty(man.get("brand_id")):
+        parent = brand_dir.parent.name
+        if parent.startswith("B") and parent[1:].isdigit():
+            man["brand_id"] = parent
+        else:
+            man["brand_id"] = brand_dir.name
+    if _empty(man.get("brand_name")):
+        man["brand_name"] = man["brand_id"]
+    return man
+
+
+def _brand_record(folder: Path, man: dict) -> dict:
+    brand_id = man.get("brand_id") or folder.name.split("_")[0]
+    brand_name = man.get("brand_name") or folder.name
+    return {
+        "folder": folder.name,
+        "brand_id": brand_id,
+        "brand_name": brand_name,
+        "region": man.get("region", ""),
+        "country": man.get("country", ""),
+        "industry": man.get("industry", ""),
+        "tier": man.get("tier", ""),
+        "score": man.get("score", 0),
+        "label": (
+            f"{brand_id} — {brand_name} "
+            f"({man.get('region', '')} · Tier {man.get('tier', '?')})"
+        ),
+        "manifest": man,
+        "path": folder,
+    }
+
+
+def _has_table(folder: Path) -> bool:
+    if not folder.is_dir():
+        return False
+    for name in ("RCA_Channel_Overview.csv", "Monthly_Channel_KPIs.csv"):
+        path = folder / name
+        if path.is_file() and path.stat().st_size > 0:
+            return True
+    return False
+
+
+def resolve_data_dir(brand_dir: Path) -> Path:
+    """CSVs live in ``brand_dir/data`` (hub folders) or in ``brand_dir`` itself (library packs)."""
+    nested = brand_dir / "data"
+    if _has_table(nested):
+        return nested
+    return brand_dir
+
 
 def list_brands() -> list[dict]:
     rows = []
@@ -44,24 +148,7 @@ def list_brands() -> list[dict]:
         if not man_path.exists():
             continue
         man = json.loads(man_path.read_text(encoding="utf-8"))
-        rows.append(
-            {
-                "folder": folder.name,
-                "brand_id": man.get("brand_id", folder.name.split("_")[0]),
-                "brand_name": man.get("brand_name", folder.name),
-                "region": man.get("region", ""),
-                "country": man.get("country", ""),
-                "industry": man.get("industry", ""),
-                "tier": man.get("tier", ""),
-                "score": man.get("score", 0),
-                "label": (
-                    f"{man.get('brand_id', '')} — {man.get('brand_name', folder.name)} "
-                    f"({man.get('region', '')} · Tier {man.get('tier', '?')})"
-                ),
-                "manifest": man,
-                "path": folder,
-            }
-        )
+        rows.append(_brand_record(folder, man))
     tier_rank = {"A": 0, "B": 1, "C": 2}
     rows.sort(key=lambda r: (tier_rank.get(r["tier"], 9), -float(r.get("score") or 0), r["brand_id"]))
     return rows
@@ -129,22 +216,33 @@ def render_brand_hub(*, configure_page: bool = True, show_title: bool = True) ->
     """Renderable from standalone `streamlit run` or the Lab webapp."""
     if configure_page:
         st.set_page_config(page_title="FyBud Brand Fill-Rate Hub", layout="wide")
+    pinned = brand_dir_from_env()
     if show_title:
         st.title("FyBud — Brand Fill-Rate Hub")
-        st.caption("One app for all brands. Switch with the dropdown. Synthetic data only.")
-
-
-    brands = list_brands()
-    if not brands:
-        st.error("No brand manifests found under brands/. Run consultant + generate_brand_apps first.")
-        st.stop()
-
-    by_label = {b["label"]: b for b in brands}
-    choice = st.sidebar.selectbox("Brand", list(by_label.keys()))
-    brand = by_label[choice]
+        if pinned is None:
+            st.caption("One app for all brands. Switch with the dropdown. Synthetic data only.")
+        else:
+            st.caption("Synthetic data for this brand only.")
+    if pinned is not None:
+        if not pinned.is_dir():
+            st.error(f"BRAND_DIR is not a folder: {pinned}")
+            st.stop()
+        brand = _brand_record(pinned, _manifest_for(pinned))
+        brands = [brand]
+    else:
+        brands = list_brands()
+        if not brands:
+            st.error(
+                "No brand manifests found under brands/. "
+                "Run consultant + generate_brand_apps first."
+            )
+            st.stop()
+        by_label = {b["label"]: b for b in brands}
+        choice = st.sidebar.selectbox("Brand", list(by_label.keys()))
+        brand = by_label[choice]
     man = brand["manifest"]
     brand_dir: Path = brand["path"]
-    data = brand_dir / "data"
+    data = resolve_data_dir(brand_dir)
     ui = load_ui_config(brand_dir)
 
     st.sidebar.markdown("---")
@@ -157,7 +255,10 @@ def render_brand_hub(*, configure_page: bool = True, show_title: bool = True) ->
     st.sidebar.markdown("---")
     st.sidebar.caption("UI config (from Phase C feedback)")
     st.sidebar.write("Landing:", ui.get("landing_tab"))
-    st.sidebar.caption(f"{len(brands)} brands loaded from `brands/`")
+    if pinned is None:
+        st.sidebar.caption(f"{len(brands)} brands loaded from `brands/`")
+    else:
+        st.sidebar.caption("Showing this brand only (BRAND_DIR).")
 
     st.header(f"{man.get('brand_name')} — Fill Rate Lab")
     st.caption(

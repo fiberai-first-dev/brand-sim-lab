@@ -2,4 +2,4 @@ brand_id,channel,channel_type,requested_units,dispatch_fill_pct,accepted_fill_pc
 B02,Website,owned_d2c,19650,91.92,91.92,71.35
 B02,Amazon,marketplace,18086,90.66,90.66,66.1
 B02,Nykaa,marketplace,19542,90.51,90.51,66.05
-B02,D2C subscriptions,other,18760,89.7,89.21,64.34
+B02,D2C subscriptions,owned_d2c,19094,92.07,92.07,71.74

@@ -42,17 +42,17 @@
     },
     {
       "channel": "Modern trade",
-      "channel_type": "other",
-      "usual_dispatch_fill_pct": 92.5,
-      "usual_accepted_fill_pct": 92.0,
-      "usual_on_time_unit_fill_pct": 70.0,
+      "channel_type": "retail_po",
+      "usual_dispatch_fill_pct": 91.5,
+      "usual_accepted_fill_pct": 91.0,
+      "usual_on_time_unit_fill_pct": 65.0,
       "notes": ""
     }
   ],
   "sku_count": 30,
   "warehouse_count": 1,
   "observation_months": 6,
-  "lead_time_days": 5,
+  "lead_time_days": 6,
   "replenishment_cycle_days": 6,
   "demand_volatility": 0.16,
   "primary_pain": "last-mile delivery logistics causing bottlenecks and delays from logistics partners",

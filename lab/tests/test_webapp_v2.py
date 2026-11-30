@@ -49,80 +49,6 @@ class TestWebappV2(unittest.TestCase):
             again = read_experiment_dict(path)
             self.assertEqual(again["name"], "wizard_unit_test")
 
-    def _minimal_cfg(self, name: str) -> dict:
-        return {
-            "name": name,
-            "brands": {"ids": ["B01"]},
-            "problem": "talk_only_discovery",
-            "proposal": "lean_action_engine_v1",
-            "conversation": {
-                "qa_turns": 1,
-                "roles": ["Operations Lead"],
-                "demo": False,
-                "change_rounds": 0,
-                "close": "commitment",
-                "stages": ["context", "pitch", "qa", "close"],
-            },
-            "run": {
-                "mode": "dry-run",
-                "budget_usd": 0.05,
-                "brand_model": "gpt-4o-mini",
-                "interviewer_model": "gpt-5-mini",
-                "seed": 1,
-                "repeats": 1,
-                "max_parallel": 1,
-            },
-        }
-
-    def _cleanup_exp(self, *names: str) -> None:
-        from lab.webapp.experiment_io import EXPERIMENTS
-
-        for name in names:
-            folder = EXPERIMENTS / name
-            yaml_path = folder / "experiment.yaml"
-            yaml_path.unlink(missing_ok=True)
-            try:
-                folder.rmdir()
-            except OSError:
-                pass
-
-    def test_write_experiment_yaml_roundtrip(self):
-        self._cleanup_exp("tmp_wizard_write")
-        path = write_experiment_yaml(self._minimal_cfg("tmp_wizard_write"))
-        self.assertTrue(path.is_file())
-        self.assertEqual(path.parent.name, "tmp_wizard_write")
-        self._cleanup_exp("tmp_wizard_write")
-
-    def test_wizard_never_overwrites_existing_experiment(self):
-        base = "tmp_no_overwrite"
-        self._cleanup_exp(base, f"{base}_2", f"{base}_3")
-        try:
-            path1 = write_experiment_yaml(self._minimal_cfg(base))
-            original = path1.read_text(encoding="utf-8")
-            self.assertTrue(experiment_exists(base))
-            self.assertEqual(next_fresh_experiment_name(base), f"{base}_2")
-
-            with self.assertRaises(ExperimentExistsError) as ctx:
-                write_experiment_yaml(self._minimal_cfg(base))
-            self.assertEqual(ctx.exception.name, base)
-            self.assertEqual(ctx.exception.suggested, f"{base}_2")
-            # Original file untouched after refused write
-            self.assertEqual(path1.read_text(encoding="utf-8"), original)
-
-            path2 = write_experiment_yaml(
-                self._minimal_cfg(base), as_new_version=True
-            )
-            self.assertEqual(path2.parent.name, f"{base}_2")
-            self.assertTrue(path1.is_file())
-            self.assertNotEqual(path1, path2)
-
-            # Prefill from an existing experiment bumps the name
-            prefilled = prefill_wizard_cfg(self._minimal_cfg(base))
-            self.assertEqual(prefilled["name"], f"{base}_3")
-            self.assertEqual(prefilled["problem"], "talk_only_discovery")
-        finally:
-            self._cleanup_exp(base, f"{base}_2", f"{base}_3")
-
     def test_zip_transcripts_empty_ok(self):
         with tempfile.TemporaryDirectory() as tmp:
             data = zip_transcripts(Path(tmp))
@@ -141,6 +67,77 @@ class TestWebappV2(unittest.TestCase):
         )
         self.assertEqual(cmd[1:3], ["-m", "lab"])
         self.assertEqual(cmd[3], "run")
+
+
+def _minimal_cfg(name: str) -> dict:
+    return {
+        "name": name,
+        "brands": {"ids": ["B01"]},
+        "problem": "talk_only_discovery",
+        "proposal": "lean_action_engine_v1",
+        "conversation": {
+            "qa_turns": 1,
+            "roles": ["Operations Lead"],
+            "demo": False,
+            "change_rounds": 0,
+            "close": "commitment",
+            "stages": ["context", "pitch", "qa", "close"],
+        },
+        "run": {
+            "mode": "dry-run",
+            "budget_usd": 0.05,
+            "brand_model": "gpt-4o-mini",
+            "interviewer_model": "gpt-5-mini",
+            "seed": 1,
+            "repeats": 1,
+            "max_parallel": 1,
+        },
+    }
+
+
+def _use_tmp_experiments(monkeypatch, tmp_path: Path) -> None:
+    import lab.webapp.experiment_io as experiment_io
+
+    monkeypatch.setattr(experiment_io, "EXPERIMENTS", tmp_path)
+
+
+def test_write_experiment_yaml_roundtrip(tmp_path, monkeypatch):
+    _use_tmp_experiments(monkeypatch, tmp_path)
+    path = write_experiment_yaml(_minimal_cfg("tmp_wizard_write"))
+    assert path.is_file()
+    assert path.parent.name == "tmp_wizard_write"
+    assert tmp_path in path.parents
+    assert LAB_ROOT / "experiments" not in path.parents
+
+
+def test_wizard_never_overwrites_existing_experiment(tmp_path, monkeypatch):
+    _use_tmp_experiments(monkeypatch, tmp_path)
+    base = "tmp_no_overwrite"
+    path1 = write_experiment_yaml(_minimal_cfg(base))
+    original = path1.read_text(encoding="utf-8")
+    assert experiment_exists(base)
+    assert next_fresh_experiment_name(base) == f"{base}_2"
+
+    try:
+        write_experiment_yaml(_minimal_cfg(base))
+        raised = False
+    except ExperimentExistsError as exc:
+        raised = True
+        assert exc.name == base
+        assert exc.suggested == f"{base}_2"
+    assert raised
+    assert path1.read_text(encoding="utf-8") == original
+
+    path2 = write_experiment_yaml(_minimal_cfg(base), as_new_version=True)
+    assert path2.parent.name == f"{base}_2"
+    assert path1.is_file()
+    assert path1 != path2
+    assert tmp_path in path2.parents
+    assert LAB_ROOT / "experiments" not in path2.parents
+
+    prefilled = prefill_wizard_cfg(_minimal_cfg(base))
+    assert prefilled["name"] == f"{base}_3"
+    assert prefilled["problem"] == "talk_only_discovery"
 
 
 if __name__ == "__main__":

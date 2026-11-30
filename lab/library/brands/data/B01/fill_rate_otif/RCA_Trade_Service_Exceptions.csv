@@ -1,0 +1,19 @@
+po_id,channel,exception_type,affects_accepted_qty,month
+B01-PO-0001,Modern trade,late_vs_promise,N,2026-04-01
+B01-PO-0002,Modern trade,late_vs_promise,N,2026-04-01
+B01-PO-0003,Modern trade,appointment_miss,N,2026-04-01
+B01-PO-0004,Modern trade,appointment_miss,N,2026-05-01
+B01-PO-0005,Modern trade,late_vs_promise,N,2026-05-01
+B01-PO-0006,Modern trade,late_vs_promise,N,2026-05-01
+B01-PO-0007,Modern trade,late_vs_promise,N,2026-06-01
+B01-PO-0008,Modern trade,late_vs_promise,N,2026-06-01
+B01-PO-0009,Modern trade,late_vs_promise,N,2026-06-01
+B01-PO-0010,Modern trade,late_vs_promise,N,2026-07-01
+B01-PO-0011,Modern trade,appointment_miss,N,2026-07-01
+B01-PO-0012,Modern trade,late_vs_promise,N,2026-07-01
+B01-PO-0013,Modern trade,late_vs_promise,N,2026-08-01
+B01-PO-0014,Modern trade,late_vs_promise,N,2026-08-01
+B01-PO-0015,Modern trade,late_vs_promise,N,2026-08-01
+B01-PO-0016,Modern trade,late_vs_promise,N,2026-09-01
+B01-PO-0017,Modern trade,late_vs_promise,N,2026-09-01
+B01-PO-0018,Modern trade,late_vs_promise,N,2026-09-01

@@ -13,7 +13,7 @@ slots:
   demand_volatility: 0.32
   primary_pain: unpredictability of demand
   lead_time_days: 7
-  warehouses: null
+  warehouses: 2
 evidence:
   channels: 'At GlowSutra, we primarily sell through our own website, key marketplaces
     like Amazon and Nykaa, and D2C subscriptions. [new: D2C subscriptions]'
@@ -31,6 +31,9 @@ evidence:
     of demand; it creates significant challenges in inventory management.
   lead_time_days: Typically, our supplier lead time is around 7 days, and we maintain
     a replenishment cycle of 10 days.
+  warehouses: We don’t utilize shared or outsourced fulfillment; our focus is on keeping
+    tight control over our inventory and ensuring a seamless order fulfillment process
+    across our D2C channels.
 locked_slots:
 - channels
 - demand_volatility
@@ -39,6 +42,7 @@ locked_slots:
 - replenishment_cycle_days
 - sku_count
 - sku_mix
+- warehouses
 source_turn_ids:
   channels:
   - 20261129_194720_live_2brands:B02:1
@@ -101,5 +105,8 @@ source_turn_ids:
   - 20261129_194920_live_2brands:B02:4
   - 20261129_194920_live_2brands:B02:6
   - 20261129_194920_live_2brands:B02:7
-filled_at: '2026-11-29T20:24:44.463814+00:00'
-locked: false
+  warehouses:
+  - 20261130_133226_live_2brands:B02:1
+  - 20261130_133226_live_2brands:B02:2
+filled_at: '2026-11-30T13:32:39.755697+00:00'
+locked: true

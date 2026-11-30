@@ -16,10 +16,30 @@ CAUSE_TO_FAMILY_HINT = {
 }
 
 
+def _missing_qty_fields() -> list[str]:
+    return [
+        f
+        for f, v in {
+            "available_stock_units": None,
+            "unit_price": None,
+            "lead_time_days": None,
+        }.items()
+        if v is None
+    ]
+
+
+def _confidence(label: object) -> float:
+    return {"high": 0.85, "medium": 0.7, "low": 0.45}.get(
+        str(label or "medium").lower(), 0.6
+    )
+
+
 def load_exceptions(data_dir: Path, brand_id: str, family: str, limit: int = 5) -> list[dict]:
     data_dir = Path(data_dir)
     causes_path = data_dir / "RCA_Trade_Causes.csv"
     lines_path = data_dir / "Trade_PO_Lines.csv"
+    consumer_causes_path = data_dir / "RCA_Consumer_Causes.csv"
+    consumer_lines_path = data_dir / "Customer_Lines.csv"
     exceptions_path = data_dir / "RCA_Trade_Service_Exceptions.csv"
     overview_path = data_dir / "RCA_Channel_Overview.csv"
 
@@ -46,9 +66,7 @@ def load_exceptions(data_dir: Path, brand_id: str, family: str, limit: int = 5) 
                     "cause_candidates": [
                         {
                             "code": cause,
-                            "confidence": {"high": 0.85, "medium": 0.7, "low": 0.45}.get(
-                                str(r.get("confidence") or "medium").lower(), 0.6
-                            ),
+                            "confidence": _confidence(r.get("confidence")),
                             "evidence_refs": [str(r.get("po_id") or "")],
                         }
                     ],
@@ -58,16 +76,56 @@ def load_exceptions(data_dir: Path, brand_id: str, family: str, limit: int = 5) 
                     "available_stock_units": None,
                     "unit_price": None,
                     "currency": None,
-                    "missing_fields": [
-                        f
-                        for f, v in {
-                            "available_stock_units": None,
-                            "unit_price": None,
-                            "lead_time_days": None,
-                        }.items()
-                        if v is None
-                    ],
+                    "missing_fields": _missing_qty_fields(),
                     "data_source": "brand_rca_trade_causes",
+                    "confidence_label": str(r.get("confidence") or "medium"),
+                }
+            )
+    elif consumer_causes_path.exists() and consumer_causes_path.stat().st_size:
+        causes = pd.read_csv(consumer_causes_path)
+        lines = (
+            pd.read_csv(consumer_lines_path)
+            if consumer_lines_path.exists() and consumer_lines_path.stat().st_size
+            else pd.DataFrame()
+        )
+        line_map = {}
+        if not lines.empty and "order_line_id" in lines.columns:
+            line_map = lines.set_index("order_line_id").to_dict(orient="index")
+        for _, r in causes.head(limit * 2).iterrows():
+            line = line_map.get(r.get("order_line_id"), {})
+            ordered = float(line.get("requested_qty") or r.get("affected_units") or 0)
+            fulfilled = float(
+                line.get("accepted_qty")
+                if line.get("accepted_qty") is not None
+                else max(0, ordered - float(r.get("affected_units") or 0))
+            )
+            cause = str(r.get("root_cause") or r.get("failure_stage") or "unknown")
+            rows.append(
+                {
+                    "brand_id": brand_id,
+                    "flag_id": str(r.get("cause_id") or f"{brand_id}-cc-flag"),
+                    "source_record_refs": [
+                        str(r.get("order_id") or ""),
+                        str(r.get("order_line_id") or ""),
+                    ],
+                    "sku": str(r.get("sku_id") or line.get("sku_id") or "unknown_sku"),
+                    "channel": str(r.get("channel") or line.get("channel") or "unknown_channel"),
+                    "issue_type": family or CAUSE_TO_FAMILY_HINT.get(cause, "stock availability"),
+                    "cause_candidates": [
+                        {
+                            "code": cause,
+                            "confidence": _confidence(r.get("confidence")),
+                            "evidence_refs": [str(r.get("order_id") or "")],
+                        }
+                    ],
+                    "ordered_qty": ordered,
+                    "fulfilled_qty": fulfilled,
+                    "lead_time_days": None,
+                    "available_stock_units": None,
+                    "unit_price": None,
+                    "currency": None,
+                    "missing_fields": _missing_qty_fields(),
+                    "data_source": "brand_rca_consumer_causes",
                     "confidence_label": str(r.get("confidence") or "medium"),
                 }
             )

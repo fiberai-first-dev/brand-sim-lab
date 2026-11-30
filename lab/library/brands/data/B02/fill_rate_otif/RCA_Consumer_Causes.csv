@@ -1,0 +1,21 @@
+cause_id,order_id,order_line_id,sku_id,channel,failure_stage,root_cause,affected_units,confidence
+B02-CC-0,B02-ORD-00972,B02-ORD-00972-L1,B02-SKU-030,D2C subscriptions,allocation,insufficient_warehouse_stock,28,medium
+B02-CC-1,B02-ORD-00482,B02-ORD-00482-L1,B02-SKU-030,Amazon,allocation,insufficient_warehouse_stock,10,medium
+B02-CC-2,B02-ORD-00243,B02-ORD-00243-L1,B02-SKU-040,Website,allocation,insufficient_warehouse_stock,9,medium
+B02-CC-3,B02-ORD-00681,B02-ORD-00681-L1,B02-SKU-025,Nykaa,allocation,insufficient_warehouse_stock,9,medium
+B02-CC-4,B02-ORD-01011,B02-ORD-01011-L1,B02-SKU-030,D2C subscriptions,allocation,insufficient_warehouse_stock,9,medium
+B02-CC-5,B02-ORD-00334,B02-ORD-00334-L1,B02-SKU-050,Amazon,allocation,insufficient_warehouse_stock,7,medium
+B02-CC-6,B02-ORD-01080,B02-ORD-01080-L1,B02-SKU-035,D2C subscriptions,allocation,insufficient_warehouse_stock,7,medium
+B02-CC-7,B02-ORD-00343,B02-ORD-00343-L1,B02-SKU-015,Amazon,allocation,insufficient_warehouse_stock,6,medium
+B02-CC-8,B02-ORD-00469,B02-ORD-00469-L1,B02-SKU-035,Amazon,allocation,insufficient_warehouse_stock,6,medium
+B02-CC-9,B02-ORD-00537,B02-ORD-00537-L1,B02-SKU-005,Amazon,allocation,insufficient_warehouse_stock,6,medium
+B02-CC-10,B02-ORD-00060,B02-ORD-00060-L1,B02-SKU-045,Website,allocation,insufficient_warehouse_stock,5,medium
+B02-CC-11,B02-ORD-00666,B02-ORD-00666-L1,B02-SKU-040,Nykaa,allocation,insufficient_warehouse_stock,5,medium
+B02-CC-12,B02-ORD-00159,B02-ORD-00159-L1,B02-SKU-025,Website,allocation,insufficient_warehouse_stock,4,medium
+B02-CC-13,B02-ORD-00021,B02-ORD-00021-L1,B02-SKU-047,Website,allocation,insufficient_warehouse_stock,3,medium
+B02-CC-14,B02-ORD-00111,B02-ORD-00111-L1,B02-SKU-010,Website,allocation,insufficient_warehouse_stock,3,medium
+B02-CC-15,B02-ORD-00782,B02-ORD-00782-L1,B02-SKU-017,Nykaa,allocation,insufficient_warehouse_stock,3,medium
+B02-CC-16,B02-ORD-00797,B02-ORD-00797-L1,B02-SKU-035,Nykaa,allocation,insufficient_warehouse_stock,3,medium
+B02-CC-17,B02-ORD-01054,B02-ORD-01054-L1,B02-SKU-022,D2C subscriptions,allocation,insufficient_warehouse_stock,3,medium
+B02-CC-18,B02-ORD-00074,B02-ORD-00074-L1,B02-SKU-017,Website,allocation,insufficient_warehouse_stock,2,medium
+B02-CC-19,B02-ORD-00122,B02-ORD-00122-L1,B02-SKU-019,Website,allocation,insufficient_warehouse_stock,2,medium
