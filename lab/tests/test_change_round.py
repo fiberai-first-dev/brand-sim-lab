@@ -87,5 +87,7 @@ def test_change_round_describes_snapshot_and_scores_separately(tmp_path):
     assert close is not None
     assert close["change_round_score"] == 4
     assert close["answers"]["pilot_score"] == 3
+    assert close["answers"]["commit_time_and_data"] == "conditional"
+    assert close["answers"]["raw_text"]
     assert close["change_round_score"] != close["answers"]["pilot_score"]
     assert "change_round_score" not in close["answers"]

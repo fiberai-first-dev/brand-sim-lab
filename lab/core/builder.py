@@ -58,34 +58,45 @@ def resolve_cursor_cli() -> str | None:
 
 
 def render_brief(items: list[dict[str, Any]], *, pack: str) -> str:
-    """One brief covering every approved item."""
+    """One brief covering every approved item — concrete asks, not category labels."""
     lines = [
         f"# Build brief — lab/packs/{pack}/",
         "",
         f"Edit only files under `lab/packs/{pack}/`.",
         "Do not change files outside that folder.",
         "These are presentation changes a host already approved.",
-        "For each item, apply the concrete description (which tab, what moves, "
-        "which of the brand's numbers it shows).",
+        "For each item, implement the concrete ask and the described change "
+        "(which tab, what moves, which of the brand's numbers it shows).",
         "",
     ]
     if not items:
         lines.append("No approved changes.")
         lines.append("")
     for item in items:
-        title = item.get("summary") or item.get("id") or "change"
+        ask = (item.get("ask") or item.get("summary") or item.get("id") or "change").strip()
         count = item.get("brand_count", 0)
-        lines.append(f"## {title} ({count} brands)")
+        title = " ".join(ask.split())
+        if len(title) > 120:
+            title = title[:119] + "…"
+        lines.append(f"## {title}")
+        lines.append("")
+        lines.append(f"Brands asking: {count} ({', '.join(item.get('brand_ids') or []) or '—'})")
         lines.append("")
         wrote = False
         for desc in item.get("descriptions") or []:
             if isinstance(desc, dict):
                 change = desc.get("change") or "change"
                 sentence = desc.get("sentence") or ""
+                ask_bit = (desc.get("ask") or "").strip()
                 if sentence:
                     who = desc.get("brand_id") or ""
                     prefix = f"{who}: " if who else ""
-                    lines.append(f"- ({change}) {prefix}{sentence}")
+                    lines.append(f"- Ask → change ({change}): {prefix}{sentence}")
+                    if ask_bit and ask_bit != sentence:
+                        flat = " ".join(ask_bit.split())
+                        if len(flat) > 300:
+                            flat = flat[:299] + "…"
+                        lines.append(f"  Brand ask: {flat}")
                     wrote = True
             elif desc:
                 lines.append(f"- {desc}")
@@ -102,20 +113,20 @@ def render_brief(items: list[dict[str, Any]], *, pack: str) -> str:
                         continue
                     change = desc.get("change") or "change"
                     brand = quote.get("brand_id") or ""
-                    lines.append(f"- ({change}) {brand}: {sentence}".rstrip())
+                    lines.append(f"- Ask → change ({change}): {brand}: {sentence}".rstrip())
                     wrote = True
                 described = (quote.get("described_change") or "").strip()
                 if described and not quote.get("descriptions"):
                     brand = quote.get("brand_id") or ""
-                    lines.append(f"- {brand}: {described}".rstrip(": "))
+                    lines.append(f"- Described change ({brand}): {described}")
                     wrote = True
-            text = (quote.get("quote") or "").strip()
+            text = (quote.get("ask") or quote.get("quote") or "").strip()
             if text:
                 brand = quote.get("brand_id") or "brand"
                 flat = " ".join(text.split())
                 if len(flat) > 400:
                     flat = flat[:399] + "…"
-                lines.append(f"> {brand}: {flat}")
+                lines.append(f"> {brand} ask: {flat}")
                 score = quote.get("change_round_score")
                 if score is not None:
                     lines.append(f"> change-round score: {score}")

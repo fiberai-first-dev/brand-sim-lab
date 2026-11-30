@@ -18,12 +18,72 @@ _STATUSES = ("open", "approve", "reject", "later")
 
 def _norm_key(text: str) -> str:
     low = re.sub(r"\s+", " ", (text or "").lower()).strip()
-    return low[:120]
+    # Drop soft punctuation so near-duplicates still match.
+    low = re.sub(r"[^\w\s]", " ", low)
+    low = re.sub(r"\s+", " ", low).strip()
+    return low[:160]
 
 
 def _stable_id(key: str) -> str:
     digest = hashlib.sha256(key.encode("utf-8")).hexdigest()[:8]
     return f"chg_{digest}"
+
+
+def _token_set(text: str) -> set[str]:
+    return {t for t in _norm_key(text).split() if len(t) > 2}
+
+
+def asks_are_near_duplicates(a: str, b: str) -> bool:
+    """True when two brand asks are the same request worded almost alike."""
+    na, nb = _norm_key(a), _norm_key(b)
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    # One is a short prefix/suffix of the other.
+    if na in nb or nb in na:
+        shorter, longer = (na, nb) if len(na) <= len(nb) else (nb, na)
+        if len(shorter) >= 40 and len(shorter) / max(len(longer), 1) >= 0.7:
+            return True
+    ta, tb = _token_set(a), _token_set(b)
+    if not ta or not tb:
+        return False
+    overlap = len(ta & tb) / max(len(ta | tb), 1)
+    return overlap >= 0.78
+
+
+def _ask_text(row: dict[str, Any]) -> str:
+    return (
+        row.get("request_text")
+        or row.get("quote")
+        or row.get("ask")
+        or ""
+    ).strip()
+
+
+def _described_text(row: dict[str, Any]) -> str:
+    described = (row.get("described_change") or "").strip()
+    if described:
+        return described
+    descriptions = row.get("descriptions") if isinstance(row.get("descriptions"), list) else []
+    sentences = [
+        str(d.get("sentence") or "").strip()
+        for d in descriptions
+        if isinstance(d, dict) and d.get("sentence")
+    ]
+    if sentences:
+        return " ".join(sentences)
+    return (row.get("described_as") or "").strip()
+
+
+def _summary_from_ask(ask: str, described: str) -> str:
+    seed = ask or described
+    flat = " ".join(seed.split())
+    if not flat:
+        return "change request"
+    if len(flat) > 100:
+        return flat[:99] + "…"
+    return flat
 
 
 def _load_queue() -> dict[str, Any]:
@@ -65,77 +125,116 @@ def collect_run_change_requests() -> list[dict[str, Any]]:
         for item in payload:
             if not isinstance(item, dict):
                 continue
+            try:
+                source = str(cr.relative_to(LAB_ROOT))
+            except ValueError:
+                source = str(cr)
             rows.append(
                 {
                     **item,
                     "experiment_id": exp_id,
                     "run_id": run_id,
-                    "source_path": str(cr.relative_to(LAB_ROOT)),
+                    "source_path": source,
                 }
             )
     return rows
 
 
+def _find_bucket_key(ask: str, buckets: dict[str, dict[str, Any]]) -> str | None:
+    for key, bucket in buckets.items():
+        if asks_are_near_duplicates(ask, bucket.get("ask") or bucket.get("summary") or ""):
+            return key
+        for quote in bucket.get("quotes") or []:
+            if asks_are_near_duplicates(ask, quote.get("quote") or ""):
+                return key
+    return None
+
+
 def merge_change_requests(*, persist: bool = True) -> dict[str, Any]:
-    """Group similar requests; preserve host decisions already on the queue."""
+    """One queue item per concrete ask; merge only near-duplicate asks across brands.
+
+    Category lists like ``card_clarity, export`` are no longer the merge key —
+    the brand's own ask (plus its described change) is.
+    """
     existing = _load_queue()
     by_id = {str(it.get("id")): it for it in existing.get("items") or [] if it.get("id")}
 
     buckets: dict[str, dict[str, Any]] = {}
     for row in collect_run_change_requests():
-        quote = (
-            row.get("request_text")
-            or row.get("quote")
-            or row.get("described_as")
-            or ""
-        )
-        accepted = row.get("accepted") or []
-        key = _norm_key(
-            "|".join(accepted) if accepted else quote
-        ) or _norm_key(str(row.get("brand_id", "")))
-        if not key:
+        ask = _ask_text(row)
+        described = _described_text(row)
+        if not ask and not described:
             continue
-        bucket = buckets.setdefault(
-            key,
-            {
+        match_key = _find_bucket_key(ask or described, buckets)
+        if match_key is None:
+            key = _norm_key(ask or described) or _norm_key(str(row.get("brand_id", "")))
+            if not key:
+                continue
+            # Prefer matching an existing host-decided item by ask text.
+            for old in by_id.values():
+                old_ask = old.get("ask") or old.get("summary") or ""
+                if asks_are_near_duplicates(ask or described, old_ask):
+                    key = _norm_key(old_ask) or key
+                    break
+            bucket = {
                 "id": _stable_id(key),
-                "summary": (
-                    ", ".join(accepted)
-                    if accepted
-                    else (quote[:80] + ("…" if len(quote) > 80 else ""))
-                ),
+                "summary": _summary_from_ask(ask, described),
+                "ask": ask or described,
                 "status": "open",
                 "brand_ids": [],
                 "quotes": [],
                 "runs": [],
-                "accepted": list(accepted) if isinstance(accepted, list) else [],
+                "accepted": [],
                 "descriptions": [],
                 "scores": [],
-            },
-        )
+            }
+            buckets[key] = bucket
+        else:
+            key = match_key
+            bucket = buckets[key]
+
         bid = row.get("brand_id")
         if bid and bid not in bucket["brand_ids"]:
             bucket["brand_ids"].append(bid)
-        described = row.get("described_change") or row.get("described_as") or ""
+
+        accepted = row.get("accepted") or []
+        if isinstance(accepted, list):
+            for item in accepted:
+                if item not in bucket["accepted"]:
+                    bucket["accepted"].append(item)
+
         descriptions = row.get("descriptions") if isinstance(row.get("descriptions"), list) else []
         score = row.get("change_round_score")
-        if quote or described or descriptions:
-            bucket["quotes"].append(
-                {
-                    "brand_id": bid,
-                    "quote": quote,
-                    "reaction": row.get("reaction") or "",
-                    "run_id": row.get("run_id"),
-                    "described_change": described,
-                    "descriptions": descriptions,
-                    "change_round_score": score,
-                }
-            )
+        bucket["quotes"].append(
+            {
+                "brand_id": bid,
+                "quote": ask,
+                "ask": ask,
+                "reaction": row.get("reaction") or "",
+                "run_id": row.get("run_id"),
+                "described_change": described,
+                "descriptions": descriptions,
+                "change_round_score": score,
+            }
+        )
         for desc in descriptions:
-            if isinstance(desc, dict) and desc not in bucket["descriptions"]:
-                bucket["descriptions"].append(desc)
+            if not isinstance(desc, dict):
+                continue
+            entry = {
+                "change": desc.get("change") or "",
+                "sentence": desc.get("sentence") or "",
+                "ask": desc.get("ask") or ask,
+                "brand_id": bid,
+            }
+            if entry["sentence"] and entry not in bucket["descriptions"]:
+                bucket["descriptions"].append(entry)
         if described and not descriptions:
-            stub = {"change": "", "sentence": described, "brand_id": bid}
+            stub = {
+                "change": "",
+                "sentence": described,
+                "ask": ask,
+                "brand_id": bid,
+            }
             if stub not in bucket["descriptions"]:
                 bucket["descriptions"].append(stub)
         if score is not None:
@@ -146,18 +245,14 @@ def merge_change_requests(*, persist: bool = True) -> dict[str, Any]:
         if run_ref not in bucket["runs"]:
             bucket["runs"].append(run_ref)
 
-    # Carry forward host status from previous merge
     items: list[dict[str, Any]] = []
     for key, bucket in buckets.items():
         prior = None
         for old in by_id.values():
-            old_accepted = old.get("accepted") or []
-            old_key = (
-                _norm_key("|".join(str(a) for a in old_accepted))
-                if isinstance(old_accepted, list) and old_accepted
-                else _norm_key(old.get("summary") or "")
-            )
-            if old.get("id") == bucket["id"] or old_key == key:
+            old_ask = old.get("ask") or old.get("summary") or ""
+            if old.get("id") == bucket["id"] or asks_are_near_duplicates(
+                bucket.get("ask") or "", old_ask
+            ):
                 prior = old
                 break
         if prior and prior.get("status") in _STATUSES:

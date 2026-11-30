@@ -146,14 +146,21 @@ with right:
                 if b.get("close")
             ]
         if closes:
-            # Soft summary without JSON for teammates
+            # Soft summary without JSON for teammates — pilot_score leads.
             for c in closes:
                 bid = c.get("brand_id") or "?"
                 answers = c.get("answers") or c.get("responses") or {}
                 if isinstance(answers, dict) and answers:
-                    st.markdown(f"**{bid}**")
+                    score = answers.get("pilot_score")
+                    score_bit = f" · pilot score {score}/5" if score is not None else ""
+                    st.markdown(f"**{bid}**{score_bit}")
                     for k, v in answers.items():
+                        if k in ("raw_text", "pilot_score") or v in (None, ""):
+                            continue
                         st.markdown(f"- {k}: {v}")
+                    cr = c.get("change_round_score")
+                    if cr is not None:
+                        st.caption(f"Change-round score (separate): {cr}")
                 elif c.get("commitment") is not None:
                     st.markdown(f"**{bid}** — commitment: {c.get('commitment')}")
                 else:

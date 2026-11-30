@@ -8,3 +8,5 @@ jobs/*.rc
 jobs/*.json
 !jobs/.gitkeep
 experiment_config.yaml
+review/change_requests.yaml
+review/build_brief.md

@@ -76,6 +76,18 @@ class ChangeRoundScore(BaseModel):
     score: int
 
 
+class CloseAnswers(BaseModel):
+    """Structured close fields. ``raw_text`` is stored separately on the payload."""
+
+    model_config = ConfigDict(extra="forbid")
+    pilot_score: int
+    commit_time_and_data: str
+    price_reaction: str
+    price_amount: str | None = None
+    data_wont_share: str
+    top_objection: str
+
+
 class SessionError(Exception):
     """Plain-English failure while running or loading an experiment."""
 
@@ -523,6 +535,73 @@ def _normalize_synonym(value: str) -> str:
     return raw
 
 
+# Phrase forms first so "a couple" / "a single" win over bare "a" / "couple".
+_NUMBER_WORD_PHRASES: tuple[tuple[str, float], ...] = (
+    ("a couple of", 2),
+    ("a couple", 2),
+    ("a single", 1),
+    ("one single", 1),
+    ("half a dozen", 6),
+)
+_NUMBER_WORDS: dict[str, float] = {
+    "zero": 0,
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+    "eleven": 11,
+    "twelve": 12,
+    "fifteen": 15,
+    "twenty": 20,
+    "thirty": 30,
+    "forty": 40,
+    "fifty": 50,
+    "hundred": 100,
+    "single": 1,
+    "couple": 2,
+    "dozen": 12,
+}
+
+
+def normalize_number_words(text: str) -> str:
+    """Replace number words with digits so evidence can match extracted numbers.
+
+    Examples: "one central warehouse" → "1 central warehouse",
+    "a couple" → "2", "six days" → "6 days".
+    """
+    if not text:
+        return text
+    out = text
+    for phrase, num in _NUMBER_WORD_PHRASES:
+        out = re.sub(
+            rf"\b{re.escape(phrase)}\b",
+            f"{num:g}",
+            out,
+            flags=re.IGNORECASE,
+        )
+    # "a/an <noun>" often means one when next to warehouse/node/day counts.
+    out = re.sub(
+        r"\b(?:a|an)\s+(?=central\b|warehouse\b|node\b|facility\b|location\b|day\b|week\b)",
+        "1 ",
+        out,
+        flags=re.IGNORECASE,
+    )
+    for word, num in _NUMBER_WORDS.items():
+        out = re.sub(
+            rf"\b{re.escape(word)}\b",
+            f"{num:g}",
+            out,
+            flags=re.IGNORECASE,
+        )
+    return out
+
+
 def _match_candidate(value: str, candidates: list[str]) -> str | None:
     raw = _normalize_synonym(value).strip()
     if not raw:
@@ -587,15 +666,28 @@ def _validate_slot_value(
         # String ranges are handled by `_validate_extraction` (follow-up / midpoint).
         if isinstance(value, str) and _parse_number_range(value) is not None:
             return None, "answered with a range", []
+        raw_num = value
+        if isinstance(value, str):
+            normalized = normalize_number_words(value).strip()
+            try:
+                raw_num = float(normalized)
+            except (TypeError, ValueError):
+                m = re.search(r"-?\d+(?:\.\d+)?", normalized)
+                if m:
+                    raw_num = float(m.group(0))
         try:
-            num = float(value)
+            num = float(raw_num)
         except (TypeError, ValueError):
             return None, f"not a number ({value!r})", []
-        if num < slot.min or num > slot.max:
-            return None, f"{num} outside allowed range {slot.min:g}-{slot.max:g}", []
+        # Reject only non-positive or absurdly above the roster max.
+        hard_max = float(slot.max) * 10.0
+        if num <= 0 or num > hard_max:
+            return None, f"{num} outside hard bounds (0, {hard_max:g}]", []
+        outside = num < float(slot.min) or num > float(slot.max)
+        note = "outside roster range" if outside else None
         if float(slot.min).is_integer() and float(slot.max).is_integer() and float(num).is_integer():
-            return int(num), None, []
-        return float(num), None, []
+            return int(num), note, []
+        return float(num), note, []
     if isinstance(slot, CandidateSlot):
         if slot.min is None and slot.max is None:
             if not isinstance(value, str):
@@ -668,11 +760,14 @@ def _parse_number_range(text: Any) -> tuple[float, float] | None:
 def _number_appears_in_text(text: str, num: float) -> bool:
     if not text:
         return False
+    # Normalise number words before looking for digits ("one warehouse" → "1 warehouse").
+    body = normalize_number_words(text)
+    compact = body.replace(",", "")
     if abs(num - round(num)) < 1e-9:
         n = int(round(num))
-        return re.search(rf"(?<![\d.]){n}(?![\d.])", text) is not None
+        return re.search(rf"(?<![\d.]){n}(?![\d.])", compact) is not None
     token = f"{num:g}"
-    return token in text.replace(",", "")
+    return token in compact
 
 
 def _strip_evidence_annotation(evidence: str) -> str:
@@ -827,11 +922,13 @@ def _validate_extraction(
         normalized: Any | None = None
         new_vals: list[str] = []
 
+        outside_roster = False
         if isinstance(slot, NumericSlot):
             range_source = _find_stated_number_range(
                 raw=raw, quote=quote, brand_replies=brand_replies
             )
             single, err, new_vals = _validate_slot_value(brand, name, raw)
+            outside_roster = err == "outside roster range"
             quote_is_range = _parse_number_range(quote) is not None or (
                 isinstance(raw, str) and _parse_number_range(raw) is not None
             )
@@ -852,8 +949,10 @@ def _validate_extraction(
                     values[name] = None
                     still.append(name)
                     continue
-            elif single is not None and err is None:
+                outside_roster = False
+            elif single is not None and (err is None or outside_roster):
                 # Clear single number (follow-up may have superseded an earlier range).
+                # Soft out-of-range answers are kept with a note on evidence.
                 normalized = single
                 range_source = None
             else:
@@ -886,9 +985,23 @@ def _validate_extraction(
         require_all = None
         if range_source is not None:
             require_all = (f"{range_source[0]:g}", f"{range_source[1]:g}")
+        # Also search number-word forms so "one warehouse" finds the sentence for 1.
+        word_needles: list[str] = []
+        if not isinstance(normalized, list):
+            try:
+                target = float(normalized)
+            except (TypeError, ValueError):
+                target = None
+            if target is not None:
+                for word, num in _NUMBER_WORDS.items():
+                    if abs(float(num) - target) < 1e-9:
+                        word_needles.append(word)
+                for phrase, num in _NUMBER_WORD_PHRASES:
+                    if abs(float(num) - target) < 1e-9:
+                        word_needles.append(phrase)
         ev = _evidence_sentence(
             brand_replies,
-            needles=tuple(needles),
+            needles=tuple([*needles, *word_needles]),
             extractor_quote=quote or None,
             new_values=new_vals or None,
             require_all=require_all,
@@ -899,6 +1012,8 @@ def _validate_extraction(
             values[name] = None
             still.append(name)
             continue
+        if outside_roster and "outside roster range" not in ev:
+            ev = f"{ev} (outside roster range)"
         values[name] = normalized
         evidence[name] = ev
     return values, evidence, still, range_pending
@@ -919,13 +1034,21 @@ def _stated_facts_block(
     run_slot_answers: dict[str, Any] | None = None,
     earlier_brand_replies: list[str] | None = None,
 ) -> str:
-    """Locked slots + this-run answers the brand must not contradict."""
+    """Locked slots + this-run answers the brand must not contradict.
+
+    Derived slots (demand_volatility, replenishment_cycle_days) stay out —
+    the brand never stated them directly.
+    """
     facts: dict[str, Any] = {}
     if sheet:
         for k, v in sheet.slots.items():
+            if k in DERIVED_SLOTS:
+                continue
             if _is_filled(v):
                 facts[k] = v
     for k, v in (run_slot_answers or {}).items():
+        if k in DERIVED_SLOTS:
+            continue
         if _is_filled(v) and k not in facts:
             facts[k] = v
     lines: list[str] = []
@@ -1175,8 +1298,15 @@ def coerce_change_descriptions(
     drafted: str,
     accepted: list[str],
     snapshot: str,
+    *,
+    brand_text: str = "",
+    allow_template_fallback: bool = False,
 ) -> list[dict[str, str]]:
-    """Keep a drafted sentence only when it names a snapshot tab and a snapshot number."""
+    """Parse drafted ``change_id: sentence`` lines from the proposer.
+
+    Live mode keeps the model sentence (grounded in the brand ask). The fixed
+    template is only used when ``allow_template_fallback`` is true (dry-run).
+    """
     by_change: dict[str, str] = {}
     allowed = set(accepted)
     for line in (drafted or "").splitlines():
@@ -1187,20 +1317,26 @@ def coerce_change_descriptions(
         sentence = rest.strip()
         if norm in allowed and sentence:
             by_change[norm] = sentence
-    tabs = [tab.lower() for tab in snapshot_tabs(snapshot)]
-    figure = snapshot_figure(snapshot)
-    digit_match = re.search(r"\d[\d.]*%?", figure)
-    digit = digit_match.group(0) if digit_match else ""
     out: list[dict[str, str]] = []
     for item in accepted:
-        sentence = by_change.get(item, "")
+        sentence = by_change.get(item, "").strip()
         low = sentence.lower()
-        tab_ok = (not tabs) or any(tab in low for tab in tabs)
-        number_ok = (not digit) or (digit in sentence)
-        bare = low.startswith("accepted")
-        if not sentence or not tab_ok or not number_ok or bare:
+        bare = (not sentence) or low.startswith("accepted") or low == item
+        if bare and allow_template_fallback:
             sentence = concrete_change_sentence(item, snapshot)
-        out.append({"change": item, "sentence": sentence})
+        elif bare:
+            # Live: still produce something grounded in the ask + snapshot.
+            ask_bit = " ".join((brand_text or "").split())
+            if len(ask_bit) > 160:
+                ask_bit = ask_bit[:159] + "…"
+            tabs = snapshot_tabs(snapshot)
+            tab = tabs[0] if tabs else "the opening screen"
+            figure = snapshot_figure(snapshot)
+            sentence = (
+                f"On the {tab} tab, applying your ask "
+                f"({ask_bit or item}) while still showing {figure}."
+            )
+        out.append({"change": item, "sentence": sentence, "ask": brand_text or ""})
     return out
 
 
@@ -1212,13 +1348,15 @@ def change_description_prompts(
     brand_text: str,
     max_per_round: int,
 ) -> tuple[str, str]:
-    """Proposer prompt that must yield one concrete sentence per accepted change."""
+    """Proposer prompt: one sentence per accepted change, from the brand's ask."""
     instructions = with_proposer_honesty(
         "You are FyBud describing changes you just accepted for this brand. "
         "For each accepted change write exactly one line in the form "
-        "`change_id: one sentence`. The sentence names which tab moves, "
-        "what moves, and which of this brand's numbers from the snapshot it shows. "
-        "Do not write a bare list such as 'Accepted: filters, tab_order'. "
+        "`change_id: one sentence`. Ground the sentence in the brand's own ask: "
+        "echo what they asked for in their words, say what changes on which tab, "
+        "and name which of this brand's real numbers from the snapshot it shows. "
+        "Do not invent a generic template. Do not write a bare list such as "
+        "'Accepted: filters, tab_order'. "
         f"Accept at most {max_per_round}, and only the ids you are given. "
         "Do not describe a declined change as done."
     )
@@ -1226,8 +1364,9 @@ def change_description_prompts(
         f"ACCEPTED (only these, max {max_per_round}): {', '.join(accepted) or '(none)'}\n"
         f"DECLINED: {', '.join(declined) or 'none'}\n"
         f"SNAPSHOT:\n{snapshot}\n"
-        f"BRAND ASK:\n{brand_text}\n"
-        "Write one concrete sentence per accepted change."
+        f"BRAND ASK (use their words):\n{brand_text}\n"
+        "Write one concrete sentence per accepted change: their ask, which tab, "
+        "what moves, and which of their snapshot numbers it shows."
     )
     return prompt, instructions
 
@@ -1246,6 +1385,128 @@ def score_change_reaction(text: str) -> int:
     if positive > negative:
         return 4
     return 3
+
+
+_COMMIT_YES = re.compile(
+    r"\b(yes|we'll do it|happy to|can commit|agreed)\b"
+    r"|\bwe will\b(?!\s+not\b)",
+    re.I,
+)
+_COMMIT_NO = re.compile(
+    r"\b(no|won't|will not|cannot|can't|refuse|not ready|we will not)\b",
+    re.I,
+)
+_COMMIT_COND = re.compile(
+    r"\b(maybe|if |conditional|depends|only if|provided|as long as)\b", re.I
+)
+_PILOT_SCORE_RE = re.compile(
+    r"(?:pilot\s*(?:score|likelihood)?|score|rate(?:d)?|likelihood)\D{0,12}"
+    r"([1-5])\s*(?:/|out of\s*)?5?"
+    r"|([1-5])\s*/\s*5"
+    r"|\b([1-5])\s*out of\s*5\b",
+    re.I,
+)
+_PRICE_AMOUNT_RE = re.compile(
+    r"(?:[$€£₹]|USD|EUR|GBP|INR|Rs\.?)\s?\d[\d,]*(?:\.\d+)?"
+    r"(?:\s*(?:lakh|lakhs|crore|cr|k))?"
+    r"(?:\s*/\s*(?:mo|month|yr|year))?"
+    r"|\b\d[\d,]*(?:\.\d+)?\s?"
+    r"(?:USD|EUR|GBP|INR|dollars|rupees|lakh|lakhs|crore)"
+    r"(?:\s*/\s*(?:mo|month))?",
+    re.I,
+)
+
+
+def _snippet_after(label: str, text: str, *, limit: int = 180) -> str:
+    low = text.lower()
+    idx = low.find(label.lower())
+    if idx < 0:
+        return ""
+    chunk = text[idx + len(label) :].lstrip(" :-–—\n")
+    for stop in ("\n", ". ", "? ", "! "):
+        cut = chunk.find(stop)
+        if 0 <= cut < limit:
+            return chunk[:cut].strip(" :-–—")
+    return chunk[:limit].strip(" :-–—")
+
+
+def parse_close_answers(raw_text: str, *, questions: list[Any] | None = None) -> dict[str, Any]:
+    """Heuristic parse of a brand's close reply into structured fields + raw_text."""
+    text = (raw_text or "").strip()
+    answers: dict[str, Any] = {"raw_text": text}
+    score = None
+    m = _PILOT_SCORE_RE.search(text)
+    if m:
+        for g in m.groups():
+            if g:
+                score = int(g)
+                break
+    if score is None:
+        bare = re.search(r"\b([1-5])\b", text)
+        if bare:
+            score = int(bare.group(1))
+    answers["pilot_score"] = score if score is not None else None
+
+    commit = None
+    commit_chunk = _snippet_after("commit", text) or _snippet_after("time and data", text) or text
+    yes_m = _COMMIT_YES.search(commit_chunk)
+    no_m = _COMMIT_NO.search(commit_chunk)
+    # "Yes … we refuse customer PII" must stay yes — prefer the earlier cue.
+    if yes_m and no_m:
+        commit = "yes" if yes_m.start() <= no_m.start() else "no"
+    elif yes_m:
+        commit = "yes"
+    elif no_m:
+        commit = "no"
+    elif _COMMIT_COND.search(commit_chunk) or _COMMIT_COND.search(text):
+        commit = "conditional"
+    answers["commit_time_and_data"] = commit
+
+    price_chunk = (
+        _snippet_after("price", text)
+        or _snippet_after("pay", text)
+        or _snippet_after("month", text)
+        or ""
+    )
+    amount_match = _PRICE_AMOUNT_RE.search(price_chunk) or _PRICE_AMOUNT_RE.search(text)
+    amount = amount_match.group(0).strip() if amount_match else None
+    price_text = price_chunk or (f"mentioned {amount}" if amount else "")
+    answers["price_reaction"] = price_text or None
+    if amount:
+        answers["price_amount"] = amount
+
+    data_chunk = (
+        _snippet_after("refuse", text)
+        or _snippet_after("won't share", text)
+        or _snippet_after("will not share", text)
+        or _snippet_after("data", text)
+    )
+    answers["data_wont_share"] = data_chunk or None
+
+    obj_chunk = (
+        _snippet_after("objection", text)
+        or _snippet_after("biggest concern", text)
+        or _snippet_after("worry", text)
+    )
+    answers["top_objection"] = obj_chunk or None
+
+    # Keep ids that the proposal listed even if empty.
+    for q in questions or []:
+        qid = getattr(q, "id", None) or (q.get("id") if isinstance(q, dict) else None)
+        if qid and qid not in answers:
+            answers[qid] = None
+    return answers
+
+
+def dry_run_close_answers(raw_text: str) -> dict[str, Any]:
+    return {
+        "raw_text": raw_text,
+        "pilot_score": 3,
+        "commit_time_and_data": "conditional",
+        "price_reaction": "low four figures local currency",
+        "data_wont_share": "customer PII",
+        "top_objection": "disruption risk and unclear owner bandwidth",
+    }
 
 
 def _proposal_pitch_block(proposal: ProposalSpec) -> str:
@@ -1697,7 +1958,7 @@ class BrandSession:
             )
         if stage == "close":
             return (
-                "Pilot score 3/5. Maybe on time-and-data if the pilot is one channel. "
+                "Pilot score 3/5. Conditional on time-and-data if the pilot is one channel. "
                 "Price: low four figures local currency. We won't share customer PII. "
                 "Top objection: disruption risk and unclear owner bandwidth."
             )
@@ -2106,30 +2367,44 @@ class BrandSession:
             FactSheet(brand_id=self.brand.id, slots=prior), self.problem.slots_needed
         )
         sheet_locked = len(still_needed) == 0
+        # Keep the previous filled_at when no slot actually changed this turn.
+        prior_filled_at = self.sheet.filled_at if self.sheet else None
+        if newly_filled:
+            filled_at = datetime.now(timezone.utc).isoformat()
+        else:
+            filled_at = prior_filled_at or datetime.now(timezone.utc).isoformat()
         sheet = FactSheet(
             brand_id=self.brand.id,
             slots=prior,
             evidence=prior_ev,
             locked_slots=sorted(set(prior_locked)),
             source_turn_ids=source_turn_ids,
-            filled_at=datetime.now(timezone.utc).isoformat(),
+            filled_at=filled_at,
             locked=sheet_locked,
         )
         self.sheet = sheet
-        path = _persist_fact_sheet(
-            mode=self.mode,
-            library=self.library,
-            run_dir=self.run_dir,
-            sheet=sheet,
-        )
-        filled_names = sorted(k for k, v in sheet.slots.items() if _is_filled(v))
-        status = "fully locked" if sheet_locked else "partial (per-slot locks applied)"
-        note = (
-            f"Fact sheet saved ({status}) at {path.name}. "
-            f"Filled/locked: {', '.join(filled_names) or 'none'}."
-        )
-        if still_needed:
-            note += f" Still null: {', '.join(still_needed)}."
+        if newly_filled:
+            path = _persist_fact_sheet(
+                mode=self.mode,
+                library=self.library,
+                run_dir=self.run_dir,
+                sheet=sheet,
+            )
+            filled_names = sorted(k for k, v in sheet.slots.items() if _is_filled(v))
+            status = "fully locked" if sheet_locked else "partial (per-slot locks applied)"
+            note = (
+                f"Fact sheet saved ({status}) at {path.name}. "
+                f"Filled/locked: {', '.join(filled_names) or 'none'}."
+            )
+            if still_needed:
+                note += f" Still null: {', '.join(still_needed)}."
+        else:
+            note = (
+                "Fact sheet unchanged — no new slots filled "
+                f"(filled_at kept at {filled_at or 'unset'})."
+            )
+            if still_needed:
+                note += f" Still null: {', '.join(still_needed)}."
         self._record(
             stage="context",
             speaker="lab",
@@ -2378,14 +2653,21 @@ class BrandSession:
             accepted = accepted[: policy.max_per_round]
             if not accepted and policy.allowed and self.mode == "dry-run":
                 accepted = list(policy.allowed[:1])
-            descriptions = [
-                {"change": item, "sentence": concrete_change_sentence(item, snapshot)}
-                for item in accepted
-            ]
+            descriptions: list[dict[str, str]] = []
             desc_model = "dry-run"
             desc_tokens = 0
             desc_cost = 0.0
-            if self.mode != "dry-run" and accepted:
+            if self.mode == "dry-run":
+                # Template only for dry-run — live always asks the proposer model.
+                descriptions = [
+                    {
+                        "change": item,
+                        "sentence": concrete_change_sentence(item, snapshot),
+                        "ask": brand_text,
+                    }
+                    for item in accepted
+                ]
+            elif accepted:
                 prompt, instructions = change_description_prompts(
                     accepted=accepted,
                     declined=declined,
@@ -2399,7 +2681,13 @@ class BrandSession:
                     instructions=instructions,
                     proposer=True,
                 )
-                descriptions = coerce_change_descriptions(drafted, accepted, snapshot)
+                descriptions = coerce_change_descriptions(
+                    drafted,
+                    accepted,
+                    snapshot,
+                    brand_text=brand_text,
+                    allow_template_fallback=False,
+                )
             sentences = [item["sentence"] for item in descriptions]
             response = " ".join(sentences).strip()
             if declined:
@@ -2504,21 +2792,69 @@ class BrandSession:
             tokens=btokens,
             cost_usd=bcost,
         )
-        answers: dict[str, Any] = {"raw_text": brand_text}
         if self.mode == "dry-run":
-            answers.update(
-                {
-                    "pilot_score": 3,
-                    "commit_time_and_data": "maybe",
-                    "price_reaction": "low four figures local currency",
-                    "data_wont_share": "customer PII",
-                    "top_objection": "disruption risk and unclear owner bandwidth",
-                }
-            )
+            answers = dry_run_close_answers(brand_text)
         else:
-            # Live mode keeps raw text; structured parse can be added later.
-            for q in questions:
-                answers[q.id] = None
+            answers = parse_close_answers(brand_text, questions=questions)
+            if self.client is not None and questions:
+                try:
+                    parsed, tin, tout, pcost = live_parse(
+                        self.client,
+                        model=self.experiment.run.interviewer_model,
+                        instructions=(
+                            "Extract the brand's answers to the commitment questions. "
+                            "pilot_score is an integer 1–5. "
+                            "commit_time_and_data is exactly yes, no, or conditional. "
+                            "price_reaction is their price wording; price_amount is a "
+                            "currency amount only if they stated one, else null. "
+                            "data_wont_share and top_objection are short phrases."
+                        ),
+                        input_text=brand_text,
+                        text_format=CloseAnswers,
+                        max_output=400,
+                        meter=self.meter,
+                        reasoning_effort="minimal",
+                    )
+                    assert isinstance(parsed, CloseAnswers)
+                    commit = (parsed.commit_time_and_data or "").strip().lower()
+                    if commit not in ("yes", "no", "conditional"):
+                        if "yes" in commit:
+                            commit = "yes"
+                        elif "no" in commit:
+                            commit = "no"
+                        else:
+                            commit = "conditional"
+                    score = min(5, max(1, int(parsed.pilot_score)))
+                    answers.update(
+                        {
+                            "pilot_score": score,
+                            "commit_time_and_data": commit,
+                            "price_reaction": (parsed.price_reaction or "").strip() or None,
+                            "data_wont_share": (parsed.data_wont_share or "").strip() or None,
+                            "top_objection": (parsed.top_objection or "").strip() or None,
+                            "raw_text": brand_text,
+                        }
+                    )
+                    amount = (parsed.price_amount or "").strip()
+                    if amount:
+                        answers["price_amount"] = amount
+                    self._record(
+                        stage="close",
+                        speaker="lab",
+                        role="system",
+                        text=f"close answers parsed (pilot_score={score})",
+                        model=self.experiment.run.interviewer_model,
+                        tokens=tin + tout,
+                        cost_usd=pcost,
+                    )
+                except Exception as e:  # noqa: BLE001 — keep heuristic parse
+                    self._record(
+                        stage="close",
+                        speaker="lab",
+                        role="system",
+                        text=f"close parse fell back to heuristics: {e}",
+                        model="system",
+                    )
         self.close_payload = {
             "brand_id": self.brand.id,
             "brand_name": self.brand.identity.name,

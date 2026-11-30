@@ -49,12 +49,17 @@ with tab_q:
     if not items:
         st.info("No change requests yet. Run an experiment with a change round.")
     for item in items:
-        title = item.get("summary") or item.get("id")
+        title = item.get("ask") or item.get("summary") or item.get("id")
+        flat_title = " ".join(str(title).split())
+        if len(flat_title) > 100:
+            flat_title = flat_title[:99] + "…"
         count = int(item.get("brand_count") or 0)
         with st.expander(
-            f"{title} · {count} brands asked · {item.get('status', 'open')}"
+            f"{flat_title} · {count} brands asked · {item.get('status', 'open')}"
         ):
             st.write(f"{count} brands asked: " + ", ".join(item.get("brand_ids") or []))
+            if item.get("ask"):
+                st.markdown(f"**Ask:** {item.get('ask')}")
             scores = item.get("scores") or []
             if not scores:
                 scores = [
@@ -97,8 +102,9 @@ with tab_q:
                     described = (q.get("described_change") or "").strip()
                     if described and not q.get("descriptions"):
                         st.markdown(f"- **{q.get('brand_id') or ''}:** {described}")
-                if q.get("quote"):
-                    st.markdown(f"> {q.get('quote')}")
+                ask_quote = q.get("ask") or q.get("quote")
+                if ask_quote:
+                    st.markdown(f"> {ask_quote}")
                 score = q.get("change_round_score")
                 score_bit = f" · change-round score {score}" if score is not None else ""
                 st.caption(

@@ -13,8 +13,8 @@ slots:
   demand_volatility: 0.16
   primary_pain: last-mile delivery logistics causing bottlenecks and delays from logistics
     partners
-  warehouses: null
   lead_time_days: 6
+  warehouses: 1
 evidence:
   channels: 'At MasalaTrail, we primarily sell through our own D2C website and key
     e-commerce marketplaces like Amazon and Nykaa. [new: Website, Modern trade]'
@@ -34,6 +34,8 @@ evidence:
     timelines
   lead_time_days: For our products, a typical replenishment lead time is around 6
     days, though it can fluctuate based on the supplier and SKU.
+  warehouses: We currently operate from one primary warehouse, which is a third-party
+    facility.
 locked_slots:
 - channels
 - demand_volatility
@@ -42,6 +44,7 @@ locked_slots:
 - replenishment_cycle_days
 - sku_count
 - sku_mix
+- warehouses
 source_turn_ids:
   channels:
   - 20261129_194720_live_2brands:B01:1
@@ -104,5 +107,10 @@ source_turn_ids:
   - 20261130_133226_live_2brands:B01:4
   - 20261130_133226_live_2brands:B01:6
   - 20261130_133226_live_2brands:B01:7
-filled_at: '2026-11-30T13:32:55.307222+00:00'
-locked: false
+  warehouses:
+  - 20261130_154849_live_2brands:B01:1
+  - 20261130_154849_live_2brands:B01:2
+  - 20261130_154849_live_2brands:B01:4
+  - 20261130_154849_live_2brands:B01:5
+filled_at: '2026-11-30T15:49:05.766221+00:00'
+locked: true

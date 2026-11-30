@@ -4,3 +4,5 @@ lab/.env
 *.pyc
 .DS_Store
 _review/
+lab/review/change_requests.yaml
+lab/review/build_brief.md
