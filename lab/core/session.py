@@ -1025,8 +1025,13 @@ _apply_extraction = _validate_extraction
 
 
 def _sheet_block(sheet: FactSheet) -> str:
+    """Private model context only — never instruct the model to read this aloud."""
     payload = yaml.safe_dump(sheet.slots, sort_keys=False, allow_unicode=True).strip()
-    return "What you've told FyBud so far (locked fact sheet):\n" + payload
+    return (
+        "PRIVATE BRAND BACKGROUND (do not read aloud, do not list field-by-field, "
+        "do not say 'fact sheet' or 'locked'):\n"
+        + payload
+    )
 
 
 def _stated_facts_block(
@@ -2066,11 +2071,13 @@ class BrandSession:
     def _canned_fybud(self, *, stage: str) -> str:
         i = self._dry_index(f"fybud:{stage}")
         if stage == "context":
-            focus = (self.problem.interview_focus or self.problem.summary or "").strip()
-            head = focus.splitlines()[0].rstrip(". ") if focus else self.problem.title
+            topic = (self.problem.one_liner or self.problem.title or "ops").strip()
+            topic = topic.splitlines()[0].rstrip(". ")
+            name = self.brand.identity.name
             return (
-                f"Thanks — focusing on: {head}. "
-                "Please confirm the open operating details in your own words."
+                f"Hi {name} — good to reconnect on {topic}. "
+                "Has anything material changed in how you operate, "
+                "or shall we pick up from last time?"
             )
         if stage == "pitch":
             ask = self.proposal.asks[i % len(self.proposal.asks)] if self.proposal.asks else "Would you pilot?"
@@ -2106,13 +2113,19 @@ class BrandSession:
             fy_text, model, tokens, cost = self._fybud_reply(
                 stage="context",
                 prompt=(
-                    f"PROBLEM: {self.problem.title}\n"
+                    f"PROBLEM TOPIC: {self.problem.title}\n"
+                    f"BRAND: {self.brand.identity.name}\n"
                     f"{_sheet_block(self.sheet)}\n"
-                    "Acknowledge the locked facts and ask only for confirmation, not reinvention."
+                    "You are starting a short call. Greet them naturally, name the ops "
+                    "topic in one plain sentence, and ask whether anything material has "
+                    "changed since you last spoke. "
+                    "Do NOT list channels, SKU counts, warehouses, lead times, or other "
+                    "background fields. Do NOT say 'fact sheet', 'locked', or 'acknowledged'."
                 ),
                 instructions=(
-                    "You already have a locked fact sheet. Ground the conversation in it. "
-                    "Do not ask the brand to reinvent filled slots."
+                    "Sound like a person starting a discovery call. "
+                    "Use private background only to stay grounded — never read it aloud "
+                    "or enumerate locked values. Do not ask the brand to reinvent known facts."
                 ),
             )
             self._record(
@@ -2518,7 +2531,8 @@ class BrandSession:
             "You are FyBud presenting a written proposal to a fictional brand. "
             "State only the written pitch. Pose the asks as questions for the brand; "
             "do not answer them. Do not promise anything listed as not included. "
-            "Keep 3–6 sentences."
+            "Keep 3–6 sentences. If private brand background is provided, ground the "
+            "pitch in it but never recite or list those fields aloud."
         )
         prompt = with_proposer_honesty(_proposal_pitch_block(self.proposal))
         if self.sheet:

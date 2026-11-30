@@ -29,9 +29,10 @@ from lab.webapp.experiment_io import (  # noqa: E402
 
 class TestWebappV2(unittest.TestCase):
     def test_stage_labels_are_teammate_friendly(self):
-        self.assertEqual(stage_label("qa"), "Q&A")
-        self.assertEqual(stage_label("change_round"), "Feedback")
-        self.assertEqual(stage_label("context"), "Context")
+        self.assertEqual(stage_label("qa"), "Questions and objections")
+        self.assertEqual(stage_label("change_round"), "Requested tweaks")
+        self.assertEqual(stage_label("context"), "Getting to know the brand")
+        self.assertEqual(stage_label("close"), "Final verdict")
 
     def test_write_and_estimate_experiment(self):
         cfg = read_experiment_dict()
