@@ -42,6 +42,7 @@ After=network-online.target
 [Service]
 User=$RUN_USER
 WorkingDirectory=$LAB_DIR
+EnvironmentFile=$LAB_DIR/.env
 ExecStart=$REPO_DIR/.venv/bin/streamlit run webapp/Home.py --server.address 127.0.0.1 --server.port $PORT --server.headless true --browser.gatherUsageStats false
 Restart=on-failure
 KillMode=process
