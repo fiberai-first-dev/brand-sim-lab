@@ -23,6 +23,7 @@ from capability_requests import (  # noqa: E402
 from labels import STATUS_LABELS  # noqa: E402
 from lab.core.builder import CursorCliBuilder  # noqa: E402
 from lab.core.changes import (  # noqa: E402
+    item_run_labels,
     list_queue,
     merge_change_requests,
     set_item_status,
@@ -54,9 +55,22 @@ with tab_q:
         if len(flat_title) > 100:
             flat_title = flat_title[:99] + "…"
         count = int(item.get("brand_count") or 0)
-        with st.expander(
-            f"{flat_title} · {count} brands asked · {item.get('status', 'open')}"
-        ):
+        run_label = " · ".join(item_run_labels(item))
+        kind = "Feature request" if item.get("type") == "feature_request" else ""
+        title_bits = [
+            flat_title,
+            f"{count} brands asked",
+            str(item.get("status") or "open"),
+        ]
+        if run_label:
+            title_bits.append(run_label)
+        if kind:
+            title_bits.append(kind)
+        with st.expander(" · ".join(title_bits)):
+            if run_label:
+                st.caption(run_label)
+            if kind:
+                st.caption("Saved as a feature request, not a presentation change.")
             st.write(f"{count} brands asked: " + ", ".join(item.get("brand_ids") or []))
             if item.get("ask"):
                 st.markdown(f"**Ask:** {item.get('ask')}")
@@ -107,8 +121,12 @@ with tab_q:
                     st.markdown(f"> {ask_quote}")
                 score = q.get("change_round_score")
                 score_bit = f" · change-round score {score}" if score is not None else ""
+                when = str(q.get("run_date") or "").strip()
+                how = str(q.get("mode") or "").strip()
+                run_bit = " · ".join(part for part in (when, how) if part)
+                run_prefix = f"{run_bit} — " if run_bit else ""
                 st.caption(
-                    f"{q.get('brand_id') or ''} — reaction: {q.get('reaction') or '—'}{score_bit}"
+                    f"{run_prefix}{q.get('brand_id') or ''} — reaction: {q.get('reaction') or '—'}{score_bit}"
                 )
             if is_host():
                 note = st.text_input("Host note", key=f"note_{item.get('id')}")
@@ -132,7 +150,11 @@ with tab_q:
     if is_host():
         st.divider()
         st.subheader("Build approved changes")
-        approved = [i for i in items if i.get("status") == "approve"]
+        approved = [
+            i
+            for i in items
+            if i.get("status") == "approve" and (i.get("type") or "change") != "feature_request"
+        ]
         st.write(f"{len(approved)} approved")
         if st.button("Build approved changes", disabled=not approved):
             with st.spinner("Building approved changes…"):

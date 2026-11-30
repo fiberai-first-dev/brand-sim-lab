@@ -16,6 +16,7 @@ from typing import Any
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from .changes import PER_REQUEST_SCHEMA
 from .library import (
     BrandEntry,
     CandidateSlot,
@@ -1260,6 +1261,114 @@ def snapshot_figure(snapshot: str) -> str:
     return "the figures on this screen"
 
 
+# A new field, metric, or workflow the proposal does not already present.
+# "ROI in rupees" / "estimated impact" is a new capability even when the brand
+# files it under card_clarity. Casual price talk ("ROI looks good") is not.
+_NEW_CAPABILITY_RE = re.compile(
+    r"(?i)("
+    r"estimated\s+impact"
+    r"|impact\s+field"
+    r"|roi\s+in\s+(?:rupees|₹|inr)"
+    r"|add(?:ing)?\s+(?:an?\s+)?(?:new\s+)?(?:[\w*]+\s+){0,6}(?:field|metric|kpi|column)\b"
+    r"|new\s+(?:field|metric|kpi|feature|capability|column)\b"
+    r"|real[- ]time\s+adjust"
+    r"|write[- ]?backs?"
+    r"|ticket\s+system"
+    r"|owner\s+inbox"
+    r"|integrat(?:e|ion)\s+with"
+    r")"
+)
+_CLAUSE_PREFIX = re.compile(r"^(?:[-*•]+|\d+[.)])\s+")
+
+
+def is_new_capability(text: str) -> bool:
+    """True when the ask adds a capability rather than restyling the screen."""
+    return bool(_NEW_CAPABILITY_RE.search(text or ""))
+
+
+def extract_clauses(text: str) -> list[str]:
+    """Bullets and numbered lines, or sentences when the ask is one paragraph."""
+    lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
+    if not lines:
+        return []
+    if not any(_CLAUSE_PREFIX.match(ln) for ln in lines):
+        parts = re.split(r"(?<=[.!?])\s+|\n+", (text or "").strip())
+        return [part.strip() for part in parts if part.strip()]
+    clauses: list[str] = []
+    for line in lines:
+        if _CLAUSE_PREFIX.match(line):
+            clause = _CLAUSE_PREFIX.sub("", line).strip()
+            if clause:
+                clauses.append(clause)
+        else:
+            parts = re.split(r"(?<=[.!?])\s+", line)
+            clauses.extend(part.strip() for part in parts if part.strip())
+    return clauses
+
+
+def partition_change_asks(text: str, allowed: list[str]) -> tuple[list[str], str]:
+    """Split a brand reply into new-capability asks and the presentation remainder.
+
+    ``allowed`` is the change_policy list. A clause that only restyles the
+    screen stays in the presentation text so ``select_changes`` can map it.
+    A new capability is removed even when the brand labelled it card_clarity.
+    """
+    del allowed  # presentation mapping stays in select_changes
+    clauses = extract_clauses(text)
+    features: list[str] = []
+    kept: list[str] = []
+    seen: set[str] = set()
+    for clause in clauses:
+        if is_new_capability(clause):
+            key = re.sub(r"\s+", " ", clause.lower()).strip()
+            if key and key not in seen:
+                seen.add(key)
+                features.append(clause.strip())
+        else:
+            kept.append(clause.strip())
+    if not features:
+        return [], text
+    return features, "\n".join(kept).strip()
+
+
+def feature_decline_sentence(ask: str) -> str:
+    """One sentence. Live mode says this and does not apply the ask."""
+    flat = re.sub(r"[*_`]", "", " ".join((ask or "").split())).strip().rstrip(".!?")
+    if len(flat) > 140:
+        flat = flat[:139].rstrip() + "…"
+    if not flat:
+        flat = "that request"
+    return (
+        f"We are declining this request ({flat}) because it is a new capability, "
+        "not a presentation change."
+    )
+
+
+def description_failed_sentence(change: str) -> str:
+    """One sentence used when a live description still fails after one retry."""
+    label = (change or "that change").replace("_", " ").strip() or "that change"
+    return (
+        f"We are not applying {label} this round because a clear description "
+        "could not be written."
+    )
+
+
+def description_sentence_usable(sentence: str, change: str, snapshot: str) -> bool:
+    """False for an empty line, the dry-run template, or the live fallback."""
+    sentence = (sentence or "").strip()
+    if not sentence:
+        return False
+    low = sentence.lower()
+    label = (change or "").replace("_", " ").lower()
+    if low.startswith("accepted") or low in {(change or "").lower(), label}:
+        return False
+    if "applying your ask" in low:
+        return False
+    if sentence == concrete_change_sentence(change, snapshot):
+        return False
+    return True
+
+
 def concrete_change_sentence(change: str, snapshot: str) -> str:
     """One sentence: which tab, what moves, which of the brand's numbers it shows."""
     tabs = snapshot_tabs(snapshot)
@@ -1304,8 +1413,10 @@ def coerce_change_descriptions(
 ) -> list[dict[str, str]]:
     """Parse drafted ``change_id: sentence`` lines from the proposer.
 
-    Live mode keeps the model sentence (grounded in the brand ask). The fixed
-    template is only used when ``allow_template_fallback`` is true (dry-run).
+    Live mode keeps a usable model sentence and never substitutes the template.
+    The fixed template is only used when ``allow_template_fallback`` is true
+    (dry-run). A missing or template sentence is omitted so the caller can
+    retry once and then decline that change.
     """
     by_change: dict[str, str] = {}
     allowed = set(accepted)
@@ -1320,22 +1431,10 @@ def coerce_change_descriptions(
     out: list[dict[str, str]] = []
     for item in accepted:
         sentence = by_change.get(item, "").strip()
-        low = sentence.lower()
-        bare = (not sentence) or low.startswith("accepted") or low == item
-        if bare and allow_template_fallback:
+        if not description_sentence_usable(sentence, item, snapshot):
+            if not allow_template_fallback:
+                continue
             sentence = concrete_change_sentence(item, snapshot)
-        elif bare:
-            # Live: still produce something grounded in the ask + snapshot.
-            ask_bit = " ".join((brand_text or "").split())
-            if len(ask_bit) > 160:
-                ask_bit = ask_bit[:159] + "…"
-            tabs = snapshot_tabs(snapshot)
-            tab = tabs[0] if tabs else "the opening screen"
-            figure = snapshot_figure(snapshot)
-            sentence = (
-                f"On the {tab} tab, applying your ask "
-                f"({ask_bit or item}) while still showing {figure}."
-            )
         out.append({"change": item, "sentence": sentence, "ask": brand_text or ""})
     return out
 
@@ -2597,6 +2696,80 @@ class BrandSession:
         except Exception:
             return score_change_reaction(reaction), "heuristic", 0, 0.0
 
+    def _draft_change_descriptions(
+        self,
+        *,
+        accepted: list[str],
+        declined: list[str],
+        snapshot: str,
+        brand_text: str,
+        max_per_round: int,
+    ) -> tuple[list[dict[str, str]], str, int, float, list[str]]:
+        """Ask the proposer for descriptions. Retry once. Return still-failed ids.
+
+        Live never fills a gap with the template.
+        """
+
+        def once() -> tuple[list[dict[str, str]], str, int, float]:
+            prompt, instructions = change_description_prompts(
+                accepted=accepted,
+                declined=declined,
+                snapshot=snapshot,
+                brand_text=brand_text,
+                max_per_round=max_per_round,
+            )
+            drafted, model, tokens, cost = self._fybud_reply(
+                stage="change_round",
+                prompt=prompt,
+                instructions=instructions,
+                proposer=True,
+            )
+            parsed = coerce_change_descriptions(
+                drafted,
+                accepted,
+                snapshot,
+                brand_text=brand_text,
+                allow_template_fallback=False,
+            )
+            return parsed, model, tokens, cost
+
+        def usable_index(parsed: list[dict[str, str]]) -> dict[str, dict[str, str]]:
+            found: dict[str, dict[str, str]] = {}
+            for desc in parsed:
+                change = str(desc.get("change") or "")
+                if change not in accepted or change in found:
+                    continue
+                if description_sentence_usable(str(desc.get("sentence") or ""), change, snapshot):
+                    found[change] = desc
+            return found
+
+        parsed, model, tokens, cost = once()
+        usable = usable_index(parsed)
+        missing = [change for change in accepted if change not in usable]
+        if missing:
+            parsed2, model2, tokens2, cost2 = once()
+            tokens += tokens2
+            cost += cost2
+            model = model2
+            for change, desc in usable_index(parsed2).items():
+                if change not in usable:
+                    usable[change] = desc
+            missing = [change for change in accepted if change not in usable]
+        descriptions = [usable[change] for change in accepted if change in usable]
+        return descriptions, model, tokens, cost, missing
+
+    def _log_description_failed(self, change: str, sentence: str) -> None:
+        self.events.emit(
+            {
+                "event": "description_failed",
+                "run_id": self.run_id,
+                "brand_id": self.brand.id,
+                "stage": "change_round",
+                "change": change,
+                "text": sentence,
+            }
+        )
+
     def stage_change_round(self) -> None:
         rounds = max(1, self.experiment.conversation.change_rounds)
         policy = self.proposal.change_policy
@@ -2647,8 +2820,14 @@ class BrandSession:
                 tokens=btokens,
                 cost_usd=bcost,
             )
+            feature_asks: list[str] = []
+            describe_text = brand_text
+            if self.mode != "dry-run":
+                feature_asks, describe_text = partition_change_asks(
+                    brand_text, list(policy.allowed)
+                )
             accepted, declined = select_changes(
-                brand_text, list(policy.allowed), policy.max_per_round
+                describe_text, list(policy.allowed), policy.max_per_round
             )
             accepted = accepted[: policy.max_per_round]
             if not accepted and policy.allowed and self.mode == "dry-run":
@@ -2657,6 +2836,7 @@ class BrandSession:
             desc_model = "dry-run"
             desc_tokens = 0
             desc_cost = 0.0
+            failed_descriptions: list[str] = []
             if self.mode == "dry-run":
                 # Template only for dry-run — live always asks the proposer model.
                 descriptions = [
@@ -2668,30 +2848,35 @@ class BrandSession:
                     for item in accepted
                 ]
             elif accepted:
-                prompt, instructions = change_description_prompts(
-                    accepted=accepted,
-                    declined=declined,
+                (
+                    descriptions,
+                    desc_model,
+                    desc_tokens,
+                    desc_cost,
+                    failed_descriptions,
+                ) = self._draft_change_descriptions(
+                    accepted=list(accepted),
+                    declined=list(declined),
                     snapshot=snapshot,
-                    brand_text=brand_text,
+                    brand_text=describe_text,
                     max_per_round=policy.max_per_round,
                 )
-                drafted, desc_model, desc_tokens, desc_cost = self._fybud_reply(
-                    stage="change_round",
-                    prompt=prompt,
-                    instructions=instructions,
-                    proposer=True,
-                )
-                descriptions = coerce_change_descriptions(
-                    drafted,
-                    accepted,
-                    snapshot,
-                    brand_text=brand_text,
-                    allow_template_fallback=False,
-                )
+                for change in failed_descriptions:
+                    if change in accepted:
+                        accepted.remove(change)
+                    if change not in declined:
+                        declined.append(change)
+                    sentence = description_failed_sentence(change)
+                    self._log_description_failed(change, sentence)
             sentences = [item["sentence"] for item in descriptions]
             response = " ".join(sentences).strip()
-            if declined:
-                extra = "Deferred this round: " + ", ".join(declined) + "."
+            for change in failed_descriptions:
+                response = f"{response} {description_failed_sentence(change)}".strip()
+            for ask in feature_asks:
+                response = f"{response} {feature_decline_sentence(ask)}".strip()
+            policy_deferred = [item for item in declined if item not in failed_descriptions]
+            if policy_deferred:
+                extra = "Deferred this round: " + ", ".join(policy_deferred) + "."
                 response = f"{response} {extra}".strip()
             elif not response:
                 response = "Nothing accepted this round."
@@ -2733,22 +2918,49 @@ class BrandSession:
                 cost_usd=score_cost,
             )
             described = " ".join(sentences).strip()
-            self.change_requests.append(
-                {
-                    "brand_id": self.brand.id,
-                    "round": r,
-                    "request_text": brand_text,
-                    "quote": brand_text,
-                    "accepted": accepted,
-                    "declined": declined,
-                    "descriptions": descriptions,
-                    "described_change": described,
-                    "described_as": response,
-                    "reaction": react,
-                    "change_round_score": score,
-                    "decision": "accepted" if accepted else "declined",
-                }
-            )
+            presentation_text = describe_text if feature_asks else brand_text
+            if accepted or descriptions or not feature_asks:
+                self.change_requests.append(
+                    {
+                        "schema": PER_REQUEST_SCHEMA,
+                        "type": "change",
+                        "brand_id": self.brand.id,
+                        "round": r,
+                        "request_text": presentation_text,
+                        "quote": presentation_text,
+                        "accepted": accepted,
+                        "declined": declined,
+                        "descriptions": descriptions,
+                        "described_change": described,
+                        "described_as": response,
+                        "reaction": react,
+                        "change_round_score": score,
+                        "decision": "accepted" if accepted else "declined",
+                        "mode": self.mode,
+                    }
+                )
+            for ask in feature_asks:
+                decline = feature_decline_sentence(ask)
+                self.change_requests.append(
+                    {
+                        "schema": PER_REQUEST_SCHEMA,
+                        "type": "feature_request",
+                        "brand_id": self.brand.id,
+                        "round": r,
+                        "request_text": ask,
+                        "quote": ask,
+                        "change": "",
+                        "accepted": [],
+                        "declined": [],
+                        "descriptions": [],
+                        "described_change": decline,
+                        "described_as": decline,
+                        "reaction": react,
+                        "change_round_score": score,
+                        "decision": "declined",
+                        "mode": self.mode,
+                    }
+                )
 
     def stage_close(self) -> None:
         questions = self.proposal.close_questions
