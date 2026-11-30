@@ -206,7 +206,7 @@ def load_lean_payload(brand_dir: Path, man: dict, data: Path):
 
 def show_dataframe(df: pd.DataFrame, ui: dict):
     # Newer Streamlit rejects height=None; omit the kwarg for default sizing.
-    kwargs = dict(use_container_width=True, hide_index=True)
+    kwargs = dict(width="stretch", hide_index=True)
     if ui.get("compact_tables"):
         kwargs["height"] = 280
     st.dataframe(df, **kwargs)

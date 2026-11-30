@@ -1,6 +1,7 @@
 """Merge brand change requests across runs into a host review queue."""
 from __future__ import annotations
 
+import hashlib
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,6 +19,11 @@ _STATUSES = ("open", "approve", "reject", "later")
 def _norm_key(text: str) -> str:
     low = re.sub(r"\s+", " ", (text or "").lower()).strip()
     return low[:120]
+
+
+def _stable_id(key: str) -> str:
+    digest = hashlib.sha256(key.encode("utf-8")).hexdigest()[:8]
+    return f"chg_{digest}"
 
 
 def _load_queue() -> dict[str, Any]:
@@ -92,7 +98,7 @@ def merge_change_requests(*, persist: bool = True) -> dict[str, Any]:
         bucket = buckets.setdefault(
             key,
             {
-                "id": f"chg_{abs(hash(key)) % 10_000_000:07d}",
+                "id": _stable_id(key),
                 "summary": (
                     ", ".join(accepted)
                     if accepted
@@ -103,19 +109,38 @@ def merge_change_requests(*, persist: bool = True) -> dict[str, Any]:
                 "quotes": [],
                 "runs": [],
                 "accepted": list(accepted) if isinstance(accepted, list) else [],
+                "descriptions": [],
+                "scores": [],
             },
         )
         bid = row.get("brand_id")
         if bid and bid not in bucket["brand_ids"]:
             bucket["brand_ids"].append(bid)
-        if quote:
+        described = row.get("described_change") or row.get("described_as") or ""
+        descriptions = row.get("descriptions") if isinstance(row.get("descriptions"), list) else []
+        score = row.get("change_round_score")
+        if quote or described or descriptions:
             bucket["quotes"].append(
                 {
                     "brand_id": bid,
                     "quote": quote,
                     "reaction": row.get("reaction") or "",
                     "run_id": row.get("run_id"),
+                    "described_change": described,
+                    "descriptions": descriptions,
+                    "change_round_score": score,
                 }
+            )
+        for desc in descriptions:
+            if isinstance(desc, dict) and desc not in bucket["descriptions"]:
+                bucket["descriptions"].append(desc)
+        if described and not descriptions:
+            stub = {"change": "", "sentence": described, "brand_id": bid}
+            if stub not in bucket["descriptions"]:
+                bucket["descriptions"].append(stub)
+        if score is not None:
+            bucket["scores"].append(
+                {"brand_id": bid, "score": score, "run_id": row.get("run_id")}
             )
         run_ref = f"{row.get('experiment_id')}/{row.get('run_id')}"
         if run_ref not in bucket["runs"]:
@@ -126,7 +151,13 @@ def merge_change_requests(*, persist: bool = True) -> dict[str, Any]:
     for key, bucket in buckets.items():
         prior = None
         for old in by_id.values():
-            if _norm_key(old.get("summary") or "") == key or old.get("id") == bucket["id"]:
+            old_accepted = old.get("accepted") or []
+            old_key = (
+                _norm_key("|".join(str(a) for a in old_accepted))
+                if isinstance(old_accepted, list) and old_accepted
+                else _norm_key(old.get("summary") or "")
+            )
+            if old.get("id") == bucket["id"] or old_key == key:
                 prior = old
                 break
         if prior and prior.get("status") in _STATUSES:

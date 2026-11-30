@@ -69,6 +69,13 @@ class SlotExtraction(BaseModel):
     items: list[SlotValue]
 
 
+class ChangeRoundScore(BaseModel):
+    """1–5 score of the brand's reaction to described changes. Not the pilot score."""
+
+    model_config = ConfigDict(extra="forbid")
+    score: int
+
+
 class SessionError(Exception):
     """Plain-English failure while running or loading an experiment."""
 
@@ -975,6 +982,272 @@ def _identity_line(brand: BrandEntry) -> str:
     )
 
 
+# Asks in the proposal are questions for the brand. The proposer must not answer
+# them, and must not invent prices, terms, or features the proposal file omits.
+PROPOSER_HONESTY_RULE = (
+    "HONESTY: The proposal asks are questions for the brand. "
+    "Never answer an ask yourself. Never state a price, a commercial term, "
+    "or a feature that is not written in the proposal file. "
+    "If the proposal lists no price, do not invent one. "
+    "Do not promise anything in not_included or outside change_policy."
+)
+
+# $3,500/month, $1,500, ₹2.5 lakhs, USD 1,500, 3,000 rupees — not bare "30 days".
+_CURRENCY_AMOUNT = re.compile(
+    r"""
+    (?:
+        [$€£]\s?\d[\d,]*(?:\.\d+)?(?:\s?[kKmM])?
+        (?:\s*/\s*(?:mo|month|yr|year|wk|week))?
+      |
+        ₹\s?\d[\d,]*(?:\.\d+)?
+        (?:\s*(?:lakh|lakhs|crore|cr|k))?
+        (?:\s*/\s*(?:mo|month|yr|year|wk|week))?
+      |
+        \b(?:USD|EUR|GBP|INR|Rs\.?)\s?\d[\d,]*(?:\.\d+)?(?:\s?[kKmM])?
+        (?:\s*/\s*(?:mo|month|yr|year))?
+      |
+        \b\d[\d,]*(?:\.\d+)?\s?
+        (?:USD|EUR|GBP|INR|dollars|rupees|lakh|lakhs|crore)
+        (?:\s*/\s*(?:mo|month|yr|year))?
+    )
+    """,
+    re.IGNORECASE | re.VERBOSE,
+)
+
+
+def with_proposer_honesty(text: str) -> str:
+    """Attach the honesty rule once to a proposer prompt or instruction."""
+    body = (text or "").rstrip()
+    if PROPOSER_HONESTY_RULE in body:
+        return body
+    if not body:
+        return PROPOSER_HONESTY_RULE
+    return body + "\n\n" + PROPOSER_HONESTY_RULE
+
+
+def _compact_amount(text: str) -> str:
+    return re.sub(r"[\s,]", "", text or "").lower()
+
+
+def invented_currency_amounts(reply: str, proposal_text: str) -> list[str]:
+    """Currency amounts in ``reply`` that do not appear in the proposal file.
+
+    A match is allowed only when the same currency-marked amount is written in
+    the proposal. Digits that show up as "30 days" do not count.
+    """
+    compact_prop = _compact_amount(proposal_text)
+    found: list[str] = []
+    seen: set[str] = set()
+    for match in _CURRENCY_AMOUNT.finditer(reply or ""):
+        raw = match.group(0).strip().rstrip(".,;")
+        key = _compact_amount(raw)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        if key in compact_prop:
+            continue
+        stripped = raw.lstrip()
+        symbol = ""
+        if stripped and stripped[0] in "$₹€£":
+            symbol = stripped[0]
+        else:
+            head = re.match(r"(usd|eur|gbp|inr|rs\.?)", stripped, re.I)
+            if head:
+                symbol = head.group(1).lower().replace(".", "")
+        digits = re.search(r"\d[\d,]*(?:\.\d+)?", raw)
+        if symbol and digits:
+            core = f"{symbol}{_compact_amount(digits.group(0))}"
+            if core.lower() in compact_prop:
+                continue
+        found.append(raw)
+    return found
+
+
+def proposal_source_text(proposal: ProposalSpec, library: Library | None = None) -> str:
+    """Raw proposal file when the library has it; otherwise the loaded fields."""
+    if library is not None:
+        path = library.root / "proposals" / f"{proposal.id}.yaml"
+        if path.is_file():
+            return path.read_text(encoding="utf-8")
+    parts = [
+        proposal.title,
+        proposal.summary,
+        proposal.pitch,
+        "\n".join(proposal.asks),
+        "\n".join(q.prompt for q in proposal.close_questions),
+        "\n".join(proposal.not_included),
+        "\n".join(f"{c.name} {c.summary}" for c in proposal.capabilities),
+        proposal.iteration_policy,
+        ", ".join(proposal.change_policy.allowed),
+    ]
+    return "\n".join(parts)
+
+
+def select_changes(
+    brand_text: str,
+    allowed: list[str],
+    max_per_round: int,
+) -> tuple[list[str], list[str]]:
+    """Accept the first mentions that fit policy, never more than max_per_round."""
+    low = (brand_text or "").lower()
+    hits: list[tuple[int, str]] = []
+    for item in allowed:
+        positions: list[int] = []
+        for token in (item.lower(), item.replace("_", " ").lower()):
+            if not token:
+                continue
+            idx = low.find(token)
+            if idx >= 0:
+                positions.append(idx)
+        if positions:
+            hits.append((min(positions), item))
+    hits.sort(key=lambda pair: (pair[0], pair[1]))
+    cap = max(0, int(max_per_round))
+    accepted = [item for _, item in hits[:cap]]
+    chosen = set(accepted)
+    declined = [item for _, item in hits if item not in chosen]
+    return accepted, declined
+
+
+def snapshot_tabs(snapshot: str) -> list[str]:
+    match = re.search(r"(?m)^tabs:\s*(.+)$", snapshot or "")
+    if not match:
+        return []
+    raw = match.group(1).strip()
+    if not raw or raw.startswith("("):
+        return []
+    return [part.strip() for part in raw.split("|") if part.strip()]
+
+
+def snapshot_figure(snapshot: str) -> str:
+    """One of this brand's numbers from a text snapshot, with its label when present."""
+    match = re.search(r"(?m)^metrics:\s*(.+)$", snapshot or "")
+    if match:
+        for part in match.group(1).split(";"):
+            part = part.strip()
+            if part and part.lower() != "none" and re.search(r"\d", part):
+                return part
+    for line in (snapshot or "").splitlines():
+        if "|" not in line or not re.search(r"\d", line):
+            continue
+        for cell in line.split("|"):
+            cell = cell.strip()
+            if re.search(r"\d", cell):
+                return cell
+    return "the figures on this screen"
+
+
+def concrete_change_sentence(change: str, snapshot: str) -> str:
+    """One sentence: which tab, what moves, which of the brand's numbers it shows."""
+    tabs = snapshot_tabs(snapshot)
+    first = tabs[0] if tabs else "opening screen"
+    second = tabs[1] if len(tabs) > 1 else first
+    figure = snapshot_figure(snapshot)
+    recommendations = next((t for t in tabs if t.lower() == "recommendations"), first)
+    if change == "tab_order":
+        return (
+            f"The {first} tab now opens first, ahead of {second}, "
+            f"and that screen shows {figure}."
+        )
+    if change == "filters":
+        return (
+            f"On the {first} tab, the channel filter moves to the top "
+            f"and the table keeps showing {figure}."
+        )
+    if change == "card_clarity":
+        return (
+            f"On the {recommendations} tab, each card states the cause next to {figure}."
+        )
+    if change == "export":
+        return (
+            f"On the {first} tab, the rows that show {figure} can be exported as CSV."
+        )
+    if change == "caveats":
+        return (
+            f"On the {first} tab, a caveat sits beside {figure} "
+            f"so the read-only limit is visible."
+        )
+    label = change.replace("_", " ")
+    return f"On the {first} tab, {label} now shows {figure}."
+
+
+def coerce_change_descriptions(
+    drafted: str,
+    accepted: list[str],
+    snapshot: str,
+) -> list[dict[str, str]]:
+    """Keep a drafted sentence only when it names a snapshot tab and a snapshot number."""
+    by_change: dict[str, str] = {}
+    allowed = set(accepted)
+    for line in (drafted or "").splitlines():
+        if ":" not in line:
+            continue
+        key, _, rest = line.partition(":")
+        norm = key.strip().lstrip("-*").strip().lower().replace(" ", "_")
+        sentence = rest.strip()
+        if norm in allowed and sentence:
+            by_change[norm] = sentence
+    tabs = [tab.lower() for tab in snapshot_tabs(snapshot)]
+    figure = snapshot_figure(snapshot)
+    digit_match = re.search(r"\d[\d.]*%?", figure)
+    digit = digit_match.group(0) if digit_match else ""
+    out: list[dict[str, str]] = []
+    for item in accepted:
+        sentence = by_change.get(item, "")
+        low = sentence.lower()
+        tab_ok = (not tabs) or any(tab in low for tab in tabs)
+        number_ok = (not digit) or (digit in sentence)
+        bare = low.startswith("accepted")
+        if not sentence or not tab_ok or not number_ok or bare:
+            sentence = concrete_change_sentence(item, snapshot)
+        out.append({"change": item, "sentence": sentence})
+    return out
+
+
+def change_description_prompts(
+    *,
+    accepted: list[str],
+    declined: list[str],
+    snapshot: str,
+    brand_text: str,
+    max_per_round: int,
+) -> tuple[str, str]:
+    """Proposer prompt that must yield one concrete sentence per accepted change."""
+    instructions = with_proposer_honesty(
+        "You are FyBud describing changes you just accepted for this brand. "
+        "For each accepted change write exactly one line in the form "
+        "`change_id: one sentence`. The sentence names which tab moves, "
+        "what moves, and which of this brand's numbers from the snapshot it shows. "
+        "Do not write a bare list such as 'Accepted: filters, tab_order'. "
+        f"Accept at most {max_per_round}, and only the ids you are given. "
+        "Do not describe a declined change as done."
+    )
+    prompt = with_proposer_honesty(
+        f"ACCEPTED (only these, max {max_per_round}): {', '.join(accepted) or '(none)'}\n"
+        f"DECLINED: {', '.join(declined) or 'none'}\n"
+        f"SNAPSHOT:\n{snapshot}\n"
+        f"BRAND ASK:\n{brand_text}\n"
+        "Write one concrete sentence per accepted change."
+    )
+    return prompt, instructions
+
+
+_REACTION_POSITIVE = ("clearer", "would help", "useful", "looks good", "this helps")
+_REACTION_NEGATIVE = ("won't", "will not", "not useful", "worse", "no thanks", "refuse")
+
+
+def score_change_reaction(text: str) -> int:
+    """1–5 from the reaction wording. Separate from the round-1 pilot score."""
+    low = (text or "").lower()
+    positive = sum(1 for word in _REACTION_POSITIVE if word in low)
+    negative = sum(1 for word in _REACTION_NEGATIVE if word in low)
+    if negative > positive:
+        return 2
+    if positive > negative:
+        return 4
+    return 3
+
+
 def _proposal_pitch_block(proposal: ProposalSpec) -> str:
     caps = ", ".join(f"{c.name}" for c in proposal.capabilities)
     not_in = ", ".join(proposal.not_included) or "(none listed)"
@@ -1096,6 +1369,7 @@ class BrandSession:
         self._context_brand_replies: list[str] = []
         self.data_dir: Path | None = None
         self.data_fingerprint: str = ""
+        self._change_round_scores: list[int] = []
 
     def _next_turn(self) -> int:
         self.turn += 1
@@ -1319,20 +1593,52 @@ class BrandSession:
                 return None, model, total_tokens, total_cost, last_err
         return None, model, total_tokens, total_cost, last_err or "extraction_failed"
 
-    def _fybud_reply(self, *, stage: str, prompt: str, instructions: str) -> tuple[str, str, int, float]:
+    def _fybud_reply(
+        self,
+        *,
+        stage: str,
+        prompt: str,
+        instructions: str,
+        proposer: bool = False,
+    ) -> tuple[str, str, int, float]:
+        if proposer:
+            prompt = with_proposer_honesty(prompt)
+            instructions = with_proposer_honesty(instructions)
         if self.mode == "dry-run":
             text = self._canned_fybud(stage=stage)
-            return text, "dry-run", 0, 0.0
-        assert self.client is not None
-        text, tin, tout, cost = live_call(
-            self.client,
-            model=self.experiment.run.interviewer_model,
-            instructions=instructions,
-            input_text=prompt,
-            max_output=700,
-            meter=self.meter,
-        )
-        return text, self.experiment.run.interviewer_model, tin + tout, cost
+            model, tokens, cost = "dry-run", 0, 0.0
+        else:
+            assert self.client is not None
+            text, tin, tout, cost = live_call(
+                self.client,
+                model=self.experiment.run.interviewer_model,
+                instructions=instructions,
+                input_text=prompt,
+                max_output=700,
+                meter=self.meter,
+            )
+            model, tokens = self.experiment.run.interviewer_model, tin + tout
+        if proposer:
+            self._flag_proposer_currency(stage, text)
+        return text, model, tokens, cost
+
+    def _proposal_file_text(self) -> str:
+        return proposal_source_text(self.proposal, self.library)
+
+    def _flag_proposer_currency(self, stage: str, text: str) -> list[str]:
+        flags = invented_currency_amounts(text, self._proposal_file_text())
+        if flags:
+            self._record(
+                stage=stage,
+                speaker="lab",
+                role="system",
+                text=(
+                    "HONESTY FLAG: proposer stated currency not in the proposal file: "
+                    + ", ".join(flags)
+                ),
+                model="system",
+            )
+        return flags
 
     def _canned_brand(self, *, stage: str, role: str) -> str:
         i = self._dry_index(f"brand:{stage}")
@@ -1377,9 +1683,18 @@ class BrandSession:
                 "filters for our main channel before piloting."
             )
         if stage == "change_round":
-            allowed = self.proposal.change_policy.allowed
-            ask = allowed[i % len(allowed)] if allowed else "layout"
-            return f"Please adjust {ask} so the first screen shows our highest-priority items."
+            # Even calls are the ask (every allowed change, so the cap is visible).
+            # Odd calls are the reaction to the described change.
+            if i % 2 == 0:
+                names = ", ".join(self.proposal.change_policy.allowed) or "the layout"
+                return (
+                    f"Please change all of these: {names}. "
+                    "Put our highest-priority items on the first screen."
+                )
+            return (
+                "The first screen is clearer and this would help. "
+                "I still want one channel's numbers before a pilot."
+            )
         if stage == "close":
             return (
                 "Pilot score 3/5. Maybe on time-and-data if the pilot is one channel. "
@@ -1825,16 +2140,17 @@ class BrandSession:
 
     def stage_pitch(self) -> None:
         role = _role_for_turn(self.experiment.conversation.roles, 1)
-        instructions = (
+        instructions = with_proposer_honesty(
             "You are FyBud presenting a written proposal to a fictional brand. "
-            "Use only the proposal pitch and asks. Do not promise anything listed "
-            "as not included. Keep 3–6 sentences."
+            "State only the written pitch. Pose the asks as questions for the brand; "
+            "do not answer them. Do not promise anything listed as not included. "
+            "Keep 3–6 sentences."
         )
-        prompt = _proposal_pitch_block(self.proposal)
+        prompt = with_proposer_honesty(_proposal_pitch_block(self.proposal))
         if self.sheet:
             prompt += "\n\n" + _sheet_block(self.sheet)
         fy_text, model, tokens, cost = self._fybud_reply(
-            stage="pitch", prompt=prompt, instructions=instructions
+            stage="pitch", prompt=prompt, instructions=instructions, proposer=True
         )
         self._record(
             stage="pitch",
@@ -1888,16 +2204,19 @@ class BrandSession:
             )
             fy_text, model, tokens, cost = self._fybud_reply(
                 stage="qa",
-                prompt=(
+                prompt=with_proposer_honesty(
                     f"{_proposal_pitch_block(self.proposal)}\n"
                     f"{fp}"
                     f"Transcript:\n{self._history()}\n"
-                    "Reply to the latest brand question. Stay inside the proposal."
+                    "Reply to the latest brand question. Stay inside the proposal. "
+                    "The asks are questions for the brand — do not answer them."
                 ),
-                instructions=(
+                instructions=with_proposer_honesty(
                     "You are FyBud in discovery Q&A. Answer from the proposal file only. "
+                    "The asks are questions for the brand — do not answer them yourself. "
                     "Do not promise items in not_included. 2–5 sentences."
                 ),
+                proposer=True,
             )
             self._record(
                 stage="qa",
@@ -1934,12 +2253,15 @@ class BrandSession:
         )
         fy_text, model, tokens, cost = self._fybud_reply(
             stage="demo",
-            prompt=snapshot + "\nInvite a candid reaction to this snapshot.",
-            instructions=(
+            prompt=with_proposer_honesty(
+                snapshot + "\nInvite a candid reaction to this snapshot."
+            ),
+            instructions=with_proposer_honesty(
                 "You are FyBud demoing a text snapshot of the running demo app "
                 "for this brand. Use only the tabs, metrics, rows, and cards in "
                 "the snapshot. Do not invent screens or figures that are not listed."
             ),
+            proposer=True,
         )
         self._record(
             stage="demo",
@@ -1966,23 +2288,63 @@ class BrandSession:
             cost_usd=bcost,
         )
 
+    def _latest_snapshot_text(self) -> str:
+        for message in reversed(self.messages):
+            if message.get("stage") != "demo" or message.get("role") != "system":
+                continue
+            text = message.get("text") or ""
+            if text.startswith("LAYOUT") or "tabs:" in text:
+                return text
+        text, _tokens = self._app_snapshot()
+        return text
+
+    def _score_change_round(self, reaction: str) -> tuple[int, str, int, float]:
+        """Score the change-round reaction on its own. Never reuse the pilot score."""
+        if self.mode == "dry-run" or self.client is None:
+            return score_change_reaction(reaction), "dry-run", 0, 0.0
+        try:
+            parsed, tin, tout, cost = live_parse(
+                self.client,
+                model=self.experiment.run.interviewer_model,
+                instructions=with_proposer_honesty(
+                    "Score only the brand's reaction to the described changes, "
+                    "as an integer from 1 to 5. This is not the round-1 pilot score. "
+                    "1 means they reject the change, 5 means they would pilot it."
+                ),
+                input_text=reaction,
+                text_format=ChangeRoundScore,
+                max_output=200,
+                meter=self.meter,
+                reasoning_effort="minimal",
+            )
+            score = min(5, max(1, int(parsed.score)))
+            return score, self.experiment.run.interviewer_model, tin + tout, cost
+        except Exception:
+            return score_change_reaction(reaction), "heuristic", 0, 0.0
+
     def stage_change_round(self) -> None:
         rounds = max(1, self.experiment.conversation.change_rounds)
         policy = self.proposal.change_policy
         fp = self._fingerprint_block()
+        snapshot = self._latest_snapshot_text()
         for r in range(1, rounds + 1):
             role = _role_for_turn(self.experiment.conversation.roles, r)
             fy_text, model, tokens, cost = self._fybud_reply(
                 stage="change_round",
-                prompt=(
+                prompt=with_proposer_honesty(
                     f"{_proposal_pitch_block(self.proposal)}\n"
                     f"{fp}"
-                    f"Change round {r}/{rounds}. Invite requests within policy."
+                    f"Change round {r}/{rounds}. Invite requests within policy. "
+                    f"You may accept at most {policy.max_per_round} of: "
+                    f"{', '.join(policy.allowed)}."
                 ),
-                instructions=(
-                    "You are FyBud running a change round. Only accept changes in "
-                    "change_policy.allowed, and at most max_per_round."
+                instructions=with_proposer_honesty(
+                    "You are FyBud opening a change round. Invite the brand to request "
+                    "changes. You may accept only change_policy.allowed, and at most "
+                    f"{policy.max_per_round} this round. Do not describe changes as "
+                    "already done in this opening turn."
                 ),
+                proposer=True,
             )
             self._record(
                 stage="change_round",
@@ -1997,7 +2359,7 @@ class BrandSession:
                 stage="change_round",
                 role=role,
                 prompt=(
-                    f"FyBud:\n{fy_text}\n{fp}"
+                    f"SNAPSHOT:\n{snapshot}\nFyBud:\n{fy_text}\n{fp}"
                     f"Request concrete changes as {role}."
                 ),
             )
@@ -2010,40 +2372,57 @@ class BrandSession:
                 tokens=btokens,
                 cost_usd=bcost,
             )
-            # Accept first matching allowed token found in the brand ask.
-            accepted: list[str] = []
-            declined: list[str] = []
-            low = brand_text.lower()
-            for item in policy.allowed:
-                token = item.replace("_", " ").lower()
-                if token in low or item.lower() in low:
-                    if len(accepted) < policy.max_per_round:
-                        accepted.append(item)
-                    else:
-                        declined.append(item)
-            if not accepted and policy.allowed:
-                # Dry-run always accepts one concrete description so artifacts aren't empty.
-                accepted = [policy.allowed[0]]
-            response = (
-                "Accepted (described as live for this reaction): "
-                + ", ".join(accepted)
-                + ". "
+            accepted, declined = select_changes(
+                brand_text, list(policy.allowed), policy.max_per_round
             )
+            accepted = accepted[: policy.max_per_round]
+            if not accepted and policy.allowed and self.mode == "dry-run":
+                accepted = list(policy.allowed[:1])
+            descriptions = [
+                {"change": item, "sentence": concrete_change_sentence(item, snapshot)}
+                for item in accepted
+            ]
+            desc_model = "dry-run"
+            desc_tokens = 0
+            desc_cost = 0.0
+            if self.mode != "dry-run" and accepted:
+                prompt, instructions = change_description_prompts(
+                    accepted=accepted,
+                    declined=declined,
+                    snapshot=snapshot,
+                    brand_text=brand_text,
+                    max_per_round=policy.max_per_round,
+                )
+                drafted, desc_model, desc_tokens, desc_cost = self._fybud_reply(
+                    stage="change_round",
+                    prompt=prompt,
+                    instructions=instructions,
+                    proposer=True,
+                )
+                descriptions = coerce_change_descriptions(drafted, accepted, snapshot)
+            sentences = [item["sentence"] for item in descriptions]
+            response = " ".join(sentences).strip()
             if declined:
-                response += "Declined / deferred: " + ", ".join(declined) + "."
-            else:
-                response += "Nothing else accepted this round."
+                extra = "Deferred this round: " + ", ".join(declined) + "."
+                response = f"{response} {extra}".strip()
+            elif not response:
+                response = "Nothing accepted this round."
             self._record(
                 stage="change_round",
                 speaker="FyBud",
                 role="proposer",
                 text=response,
-                model="dry-run" if self.mode == "dry-run" else model,
+                model=desc_model,
+                tokens=desc_tokens,
+                cost_usd=desc_cost,
             )
             react, rmodel, rtokens, rcost = self._brand_reply(
                 stage="change_round",
                 role=role,
-                prompt=f"FyBud applied/described: {response}\nReact as if these changes are live.",
+                prompt=(
+                    f"FyBud described these changes as live:\n{response}\n"
+                    f"React as {role} as if they are live on your snapshot."
+                ),
             )
             self._record(
                 stage="change_round",
@@ -2054,15 +2433,32 @@ class BrandSession:
                 tokens=rtokens,
                 cost_usd=rcost,
             )
+            score, score_model, score_tokens, score_cost = self._score_change_round(react)
+            self._change_round_scores.append(score)
+            self._record(
+                stage="change_round",
+                speaker="lab",
+                role="system",
+                text=f"change_round_score: {score}",
+                model=score_model,
+                tokens=score_tokens,
+                cost_usd=score_cost,
+            )
+            described = " ".join(sentences).strip()
             self.change_requests.append(
                 {
                     "brand_id": self.brand.id,
                     "round": r,
                     "request_text": brand_text,
+                    "quote": brand_text,
                     "accepted": accepted,
                     "declined": declined,
+                    "descriptions": descriptions,
+                    "described_change": described,
                     "described_as": response,
                     "reaction": react,
+                    "change_round_score": score,
+                    "decision": "accepted" if accepted else "declined",
                 }
             )
 
@@ -2074,14 +2470,15 @@ class BrandSession:
             q_block = "\n".join(f"- {a}" for a in self.proposal.asks) or "- Would you pilot?"
         fy_text, model, tokens, cost = self._fybud_reply(
             stage="close",
-            prompt=(
+            prompt=with_proposer_honesty(
                 f"{_proposal_pitch_block(self.proposal)}\n"
                 f"Ask these commitment questions:\n{q_block}"
             ),
-            instructions=(
+            instructions=with_proposer_honesty(
                 "You are FyBud closing the conversation. Ask the commitment questions "
-                "exactly; do not soft-pedal a 'no'."
+                "exactly; do not answer them and do not soft-pedal a 'no'."
             ),
+            proposer=True,
         )
         self._record(
             stage="close",
@@ -2126,6 +2523,9 @@ class BrandSession:
             "brand_id": self.brand.id,
             "brand_name": self.brand.identity.name,
             "answers": answers,
+            "change_round_score": (
+                self._change_round_scores[-1] if self._change_round_scores else None
+            ),
             "questions": [
                 {"id": q.id, "prompt": q.prompt} for q in questions
             ]

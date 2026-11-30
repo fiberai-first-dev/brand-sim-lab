@@ -85,10 +85,16 @@ def test_demo_stage_prompt_includes_snapshot(tmp_path, monkeypatch):
     prompts: list[str] = []
     real = BrandSession._fybud_reply
 
-    def spy(self, *, stage, prompt, instructions):
+    def spy(self, *, stage, prompt, instructions, proposer=False):
         if stage == "demo":
             prompts.append(prompt)
-        return real(self, stage=stage, prompt=prompt, instructions=instructions)
+        return real(
+            self,
+            stage=stage,
+            prompt=prompt,
+            instructions=instructions,
+            proposer=proposer,
+        )
 
     monkeypatch.setattr(BrandSession, "_fybud_reply", spy)
     sheets_before = (library.root / "brands" / "fact_sheets" / "B01.yaml").read_bytes()

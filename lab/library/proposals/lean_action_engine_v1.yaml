@@ -75,7 +75,7 @@ change_policy:
     - card_clarity
     - export
     - caveats
-  max_per_round: 3
+  max_per_round: 2
 default_ui_config:
   version: 1
   landing_tab: Monthly KPIs

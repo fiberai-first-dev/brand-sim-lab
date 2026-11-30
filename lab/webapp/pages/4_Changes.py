@@ -21,6 +21,7 @@ from capability_requests import (  # noqa: E402
     update_status,
 )
 from labels import STATUS_LABELS  # noqa: E402
+from lab.core.builder import CursorCliBuilder  # noqa: E402
 from lab.core.changes import (  # noqa: E402
     list_queue,
     merge_change_requests,
@@ -49,27 +50,74 @@ with tab_q:
         st.info("No change requests yet. Run an experiment with a change round.")
     for item in items:
         title = item.get("summary") or item.get("id")
+        count = int(item.get("brand_count") or 0)
         with st.expander(
-            f"{title} · {item.get('brand_count', 0)} brands · {item.get('status', 'open')}"
+            f"{title} · {count} brands asked · {item.get('status', 'open')}"
         ):
-            st.write("Brands: " + ", ".join(item.get("brand_ids") or []))
+            st.write(f"{count} brands asked: " + ", ".join(item.get("brand_ids") or []))
+            scores = item.get("scores") or []
+            if not scores:
+                scores = [
+                    {
+                        "brand_id": q.get("brand_id"),
+                        "score": q.get("change_round_score"),
+                    }
+                    for q in item.get("quotes") or []
+                    if q.get("change_round_score") is not None
+                ]
+            if scores:
+                st.write(
+                    "Change-round scores: "
+                    + ", ".join(
+                        f"{s.get('brand_id') or 'brand'} {s.get('score')}" for s in scores
+                    )
+                )
+            shown_desc = False
+            for desc in item.get("descriptions") or []:
+                if not isinstance(desc, dict):
+                    continue
+                sentence = desc.get("sentence") or ""
+                if not sentence:
+                    continue
+                who = desc.get("brand_id") or ""
+                label = desc.get("change") or "change"
+                prefix = f"{who} — " if who else ""
+                st.markdown(f"- **{prefix}{label}:** {sentence}")
+                shown_desc = True
             for q in item.get("quotes") or []:
-                st.markdown(f"> {q.get('quote') or ''}")
+                if not shown_desc:
+                    for desc in q.get("descriptions") or []:
+                        if not isinstance(desc, dict):
+                            continue
+                        sentence = desc.get("sentence") or ""
+                        if sentence:
+                            st.markdown(
+                                f"- **{q.get('brand_id') or ''} — {desc.get('change') or 'change'}:** {sentence}"
+                            )
+                    described = (q.get("described_change") or "").strip()
+                    if described and not q.get("descriptions"):
+                        st.markdown(f"- **{q.get('brand_id') or ''}:** {described}")
+                if q.get("quote"):
+                    st.markdown(f"> {q.get('quote')}")
+                score = q.get("change_round_score")
+                score_bit = f" · change-round score {score}" if score is not None else ""
                 st.caption(
-                    f"{q.get('brand_id') or ''} — reaction: {q.get('reaction') or '—'}"
+                    f"{q.get('brand_id') or ''} — reaction: {q.get('reaction') or '—'}{score_bit}"
                 )
             if is_host():
-                status = st.selectbox(
-                    "Decision",
-                    ["open", "approve", "reject", "later"],
-                    index=["open", "approve", "reject", "later"].index(
-                        item.get("status") or "open"
-                    ),
-                    key=f"st_{item.get('id')}",
-                )
                 note = st.text_input("Host note", key=f"note_{item.get('id')}")
-                if st.button("Save decision", key=f"save_{item.get('id')}"):
-                    set_item_status(str(item.get("id")), status, host_note=note)
+                approve, reject, later = st.columns(3)
+                item_id = str(item.get("id"))
+                if approve.button("Approve", key=f"approve_{item_id}"):
+                    set_item_status(item_id, "approve", host_note=note)
+                    st.success("Saved")
+                    st.rerun()
+                if reject.button("Reject", key=f"reject_{item_id}"):
+                    set_item_status(item_id, "reject", host_note=note)
+                    st.success("Saved")
+                    st.rerun()
+                if later.button("Later", key=f"later_{item_id}"):
+                    set_item_status(item_id, "later", host_note=note)
                     st.success("Saved")
                     st.rerun()
             else:
@@ -81,14 +129,18 @@ with tab_q:
         approved = [i for i in items if i.get("status") == "approve"]
         st.write(f"{len(approved)} approved")
         if st.button("Build approved changes", disabled=not approved):
-            # Stub until prompt 6 builder lands
-            st.warning(
-                "Builder stub: Cursor CLI / Cloud Agents build lands in a later prompt. "
-                "Approved items are saved on the review queue."
-            )
-            with technical_detail("Approved brief"):
-                for a in approved:
-                    st.markdown(f"- **{a.get('summary')}** ({a.get('brand_count')} brands)")
+            with st.spinner("Building approved changes…"):
+                result = CursorCliBuilder(pack="fill_rate").build(approved)
+            if result.ok:
+                st.success(result.message)
+            elif result.rejected_paths or result.reverted:
+                st.error(result.message)
+            else:
+                st.warning(result.message)
+            if result.brief_path and result.brief_path.is_file():
+                st.caption(str(result.brief_path))
+                with technical_detail("Build brief"):
+                    st.markdown(result.brief_path.read_text(encoding="utf-8"))
 
 with tab_f:
     st.subheader("Ask for a feature")
