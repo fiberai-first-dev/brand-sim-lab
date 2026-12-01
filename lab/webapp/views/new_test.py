@@ -1,6 +1,7 @@
 """New test — one page, idea first (docs/LAB_UX_REDESIGN.md)."""
 from __future__ import annotations
 
+import hashlib
 import sys
 from pathlib import Path
 
@@ -34,22 +35,23 @@ DEFAULT_ASKS = (
 )
 
 WIDGET_DEFAULTS = {
-    "nt_problem_template": "",
-    "nt_problem_title": "",
-    "nt_who": "",
-    "nt_how_shows": "",
-    "nt_how_measured": "",
-    "nt_idea_template": "",
-    "nt_idea_title": "",
-    "nt_pitch": "",
-    "nt_does": "",
-    "nt_not": "",
-    "nt_asks": DEFAULT_ASKS,
     "nt_demo": "Fill-rate dashboard",
     "nt_mode": "dry-run",
     "nt_budget": 0.5,
     "nt_test_name": "",
 }
+
+PROBLEM_PROMPT_HINT = (
+    "Write a short ops problem brief in ChatGPT or Claude, then download/save as "
+    "`.md`. Cover: the pain in one line, who feels it, how it shows up day to day, "
+    "and how they'd measure improvement."
+)
+
+IDEA_PROMPT_HINT = (
+    "Draft your idea brief in ChatGPT or Claude, save as `.md`, and upload it here. "
+    "Include: idea name, the pitch brands should hear, what it does / does not do, "
+    "and the questions you want answered (pilot, price, data)."
+)
 
 
 def _ensure_widget_defaults() -> None:
@@ -58,26 +60,112 @@ def _ensure_widget_defaults() -> None:
 
 
 def _set_widgets(mapping: dict[str, object]) -> None:
+    """Assign widget keys. Call only before those widgets are instantiated."""
     for key, val in mapping.items():
         st.session_state[key] = val
 
 
+def _queue_widgets(mapping: dict[str, object]) -> None:
+    """Queue widget updates for the next run (safe after widgets exist)."""
+    pending = dict(st.session_state.get("_nt_pending_widgets") or {})
+    pending.update(mapping)
+    st.session_state["_nt_pending_widgets"] = pending
+
+
+def _decode_upload(uploaded) -> str:
+    raw = uploaded.getvalue()
+    for enc in ("utf-8", "utf-8-sig", "cp1252"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _file_sig(uploaded) -> str:
+    data = uploaded.getvalue()
+    digest = hashlib.sha1(data).hexdigest()[:16]
+    return f"{uploaded.name}:{len(data)}:{digest}"
+
+
+def _ingest_markdown(
+    *,
+    uploaded,
+    sig_key: str,
+    md_key: str,
+    name_key: str,
+    summary_key: str,
+    tidy_fn,
+) -> None:
+    if uploaded is None:
+        return
+    sig = _file_sig(uploaded)
+    if st.session_state.get(sig_key) == sig and st.session_state.get(summary_key):
+        return
+    text = _decode_upload(uploaded).strip()
+    st.session_state[sig_key] = sig
+    st.session_state[md_key] = text
+    st.session_state[name_key] = uploaded.name
+    if not text:
+        st.session_state[summary_key] = {}
+        return
+    with st.spinner("Summarising brief…"):
+        st.session_state[summary_key] = tidy_fn(text) or {}
+
+
+def _problem_summary_panel(summary: dict[str, str], filename: str | None) -> None:
+    if not summary:
+        st.caption("Upload a markdown brief to see a short summary here.")
+        return
+    if filename:
+        st.caption(f"From `{filename}`")
+    title = (summary.get("title") or summary.get("one_liner") or "Problem").strip()
+    st.markdown(f"**{title}**")
+    if summary.get("who_feels_it"):
+        st.markdown(f"*Who:* {summary['who_feels_it']}")
+    if summary.get("how_it_shows"):
+        st.write(summary["how_it_shows"])
+    if summary.get("how_measured"):
+        st.caption(f"Measured by: {summary['how_measured']}")
+
+
+def _idea_summary_panel(summary: dict[str, str], filename: str | None) -> None:
+    if not summary:
+        st.caption("Upload a markdown brief to see a short summary here.")
+        return
+    if filename:
+        st.caption(f"From `{filename}`")
+    title = (summary.get("title") or "Idea").strip()
+    st.markdown(f"**{title}**")
+    pitch = (summary.get("pitch") or "").strip()
+    if pitch:
+        preview = pitch if len(pitch) <= 320 else pitch[:317].rstrip() + "…"
+        st.write(preview)
+    if summary.get("what_it_does"):
+        st.caption(f"Does: {summary['what_it_does']}")
+    if summary.get("not_included"):
+        st.caption(f"Not: {summary['not_included']}")
+
+
 page_header(
     "New test",
-    "Describe the problem and your idea, pick brands, then start.",
+    "Upload a problem brief and an idea brief, pick brands, then start.",
 )
 
 library = cached_library()
 brands = list(library.roster.brands)
-problem_ids = [p for p in sorted(library.problems) if p != "talk_only_discovery"]
-proposal_ids = sorted(library.proposals)
 all_brand_ids = [b.id for b in brands]
 
 _ensure_widget_defaults()
 if "nt_brand_ids" not in st.session_state:
     st.session_state["nt_brand_ids"] = list(all_brand_ids)
 
-# Prefill from "Run again"
+# Apply queued updates before any keyed widgets are created this run.
+pending = st.session_state.pop("_nt_pending_widgets", None)
+if pending:
+    _set_widgets(pending)
+
+# Prefill from "Run again" — keep brands / mode / budget; briefs stay uploaded.
 prefill = st.session_state.pop("wizard_prefill", None)
 if prefill:
     ids = (prefill.get("brands") or {}).get("ids") or []
@@ -87,169 +175,108 @@ if prefill:
             "nt_test_name": next_fresh_experiment_name(str(prefill.get("name") or "new_test")),
             "nt_mode": (prefill.get("run") or {}).get("mode") or "dry-run",
             "nt_budget": float((prefill.get("run") or {}).get("budget_usd") or 0.5),
-            "nt_problem_template": prefill.get("problem")
-            if prefill.get("problem") in problem_ids
-            else "",
-            "nt_idea_template": prefill.get("proposal")
-            if prefill.get("proposal") in proposal_ids
-            else "",
         }
     )
     st.session_state["nt_brand_ids"] = ids
-    # Expand templates into fields
-    if st.session_state["nt_problem_template"] in library.problems:
-        spec = library.problems[st.session_state["nt_problem_template"]]
-        _set_widgets(
-            {
-                "nt_problem_title": spec.title,
-                "nt_how_shows": spec.summary or "",
-                "nt_how_measured": (spec.interview_focus or "").strip(),
-                "nt_who": "",
-                "nt_demo": "Fill-rate dashboard" if spec.pack else "No demo",
-            }
-        )
-    if st.session_state["nt_idea_template"] in library.proposals:
-        prop = library.proposals[st.session_state["nt_idea_template"]]
-        _set_widgets(
-            {
-                "nt_idea_title": prop.title,
-                "nt_pitch": prop.pitch or prop.summary or "",
-                "nt_does": prop.summary or "",
-                "nt_not": "\n".join(prop.explicitly_not_built or prop.not_included or []),
-                "nt_asks": "\n".join(prop.asks or []) or DEFAULT_ASKS,
-            }
-        )
+    st.session_state["_nt_name_seeded"] = True
 
 # ---------------------------------------------------------------------------
-# Block 1 — Problem
+# Block 1 — Problem (markdown upload)
 # ---------------------------------------------------------------------------
 st.markdown("### What problem are you testing?")
-st.caption("Describe the ops pain the way a brand would feel it.")
+st.caption("Upload a markdown brief of the ops pain — don't fill a form.")
 
-prob_opts = [""] + problem_ids
-picked_prob = st.selectbox(
-    "Start from a saved problem (optional)",
-    options=prob_opts,
-    format_func=lambda i: (library.problems[i].title if i else "— Start blank —"),
-    key="nt_problem_template",
-)
-if picked_prob != st.session_state.get("_applied_problem_template"):
-    st.session_state["_applied_problem_template"] = picked_prob
-    if picked_prob and picked_prob in library.problems:
-        spec = library.problems[picked_prob]
-        _set_widgets(
-            {
-                "nt_problem_title": spec.title,
-                "nt_who": "",
-                "nt_how_shows": spec.summary or "",
-                "nt_how_measured": (spec.interview_focus or "").strip(),
-                "nt_demo": "Fill-rate dashboard" if spec.pack else "No demo",
-            }
-        )
-        st.rerun()
-
-c1, c2 = st.columns(2)
-c1.text_input("Problem in one line", key="nt_problem_title")
-c2.text_input("Who feels it", key="nt_who", placeholder="Ops lead, warehouse manager…")
-st.text_area("How it shows up", key="nt_how_shows", height=90)
-st.text_area("How they'd measure it", key="nt_how_measured", height=70)
-
-if st.button("Tidy this up", key="tidy_problem"):
-    notes = "\n".join(
-        x
-        for x in (
-            st.session_state.get("nt_problem_title"),
-            st.session_state.get("nt_who"),
-            st.session_state.get("nt_how_shows"),
-            st.session_state.get("nt_how_measured"),
-        )
-        if x
+prob_left, prob_right = st.columns([1.15, 1], gap="large")
+with prob_left:
+    st.info(PROBLEM_PROMPT_HINT)
+    problem_upload_key = f"nt_problem_upload_{st.session_state.get('_nt_problem_upload_v', 0)}"
+    problem_file = st.file_uploader(
+        "Problem markdown",
+        type=["md", "markdown", "txt"],
+        key=problem_upload_key,
+        help="`.md` or `.txt` from ChatGPT / Claude / your notes.",
+        label_visibility="collapsed",
     )
-    tidied = tidy_problem(notes)
-    if tidied:
-        _set_widgets(
-            {
-                k: v
-                for k, v in {
-                    "nt_problem_title": tidied.get("title"),
-                    "nt_who": tidied.get("who_feels_it"),
-                    "nt_how_shows": tidied.get("how_it_shows"),
-                    "nt_how_measured": tidied.get("how_measured"),
-                }.items()
-                if v
-            }
+    _ingest_markdown(
+        uploaded=problem_file,
+        sig_key="_nt_problem_sig",
+        md_key="nt_problem_md",
+        name_key="nt_problem_filename",
+        summary_key="nt_problem_summary",
+        tidy_fn=tidy_problem,
+    )
+    if st.session_state.get("nt_problem_md") and st.button(
+        "Clear problem", key="nt_clear_problem"
+    ):
+        for k in (
+            "_nt_problem_sig",
+            "nt_problem_md",
+            "nt_problem_filename",
+            "nt_problem_summary",
+        ):
+            st.session_state.pop(k, None)
+        st.session_state["_nt_problem_upload_v"] = (
+            int(st.session_state.get("_nt_problem_upload_v") or 0) + 1
         )
         st.rerun()
-    else:
-        st.warning("Nothing to tidy yet — add a few notes first.")
+with prob_right:
+    st.markdown("#### Summary")
+    _problem_summary_panel(
+        st.session_state.get("nt_problem_summary") or {},
+        st.session_state.get("nt_problem_filename"),
+    )
 
 st.divider()
 
 # ---------------------------------------------------------------------------
-# Block 2 — Idea
+# Block 2 — Idea (markdown upload)
 # ---------------------------------------------------------------------------
 st.markdown("### What's your idea?")
-st.caption("What you'd offer them. Brands only hear what you write here.")
-
-idea_opts = [""] + proposal_ids
-picked_idea = st.selectbox(
-    "Start from a saved idea (optional)",
-    options=idea_opts,
-    format_func=lambda i: (library.proposals[i].title if i else "— Start blank —"),
-    key="nt_idea_template",
+st.caption(
+    "Generate the brief in ChatGPT or Claude, save as markdown, then upload. "
+    "Brands only hear what's in that brief."
 )
-if picked_idea != st.session_state.get("_applied_idea_template"):
-    st.session_state["_applied_idea_template"] = picked_idea
-    if picked_idea and picked_idea in library.proposals:
-        prop = library.proposals[picked_idea]
-        _set_widgets(
-            {
-                "nt_idea_title": prop.title,
-                "nt_pitch": prop.pitch or prop.summary or "",
-                "nt_does": prop.summary or "",
-                "nt_not": "\n".join(prop.explicitly_not_built or prop.not_included or []),
-                "nt_asks": "\n".join(prop.asks or []) or DEFAULT_ASKS,
-            }
-        )
-        st.rerun()
 
-st.text_input("Idea name", key="nt_idea_title")
-st.text_area("Your pitch", key="nt_pitch", height=110, help="Brands hear this.")
-c3, c4 = st.columns(2)
-c3.text_area("What it does", key="nt_does", height=90)
-c4.text_area("What it does not do", key="nt_not", height=90)
-st.text_area("Questions you want answered", key="nt_asks", height=90)
-
-if st.button("Tidy this up", key="tidy_idea"):
-    notes = "\n".join(
-        x
-        for x in (
-            st.session_state.get("nt_idea_title"),
-            st.session_state.get("nt_pitch"),
-            st.session_state.get("nt_does"),
-            st.session_state.get("nt_not"),
-            st.session_state.get("nt_asks"),
-        )
-        if x
+idea_left, idea_right = st.columns([1.15, 1], gap="large")
+with idea_left:
+    st.info(IDEA_PROMPT_HINT)
+    idea_upload_key = f"nt_idea_upload_{st.session_state.get('_nt_idea_upload_v', 0)}"
+    idea_file = st.file_uploader(
+        "Idea markdown",
+        type=["md", "markdown", "txt"],
+        key=idea_upload_key,
+        help="`.md` or `.txt` drafted in ChatGPT / Claude.",
+        label_visibility="collapsed",
     )
-    tidied = tidy_idea(notes)
-    if tidied:
-        _set_widgets(
-            {
-                k: v
-                for k, v in {
-                    "nt_idea_title": tidied.get("title"),
-                    "nt_pitch": tidied.get("pitch"),
-                    "nt_does": tidied.get("what_it_does"),
-                    "nt_not": tidied.get("not_included"),
-                    "nt_asks": tidied.get("asks"),
-                }.items()
-                if v
-            }
+    _ingest_markdown(
+        uploaded=idea_file,
+        sig_key="_nt_idea_sig",
+        md_key="nt_idea_md",
+        name_key="nt_idea_filename",
+        summary_key="nt_idea_summary",
+        tidy_fn=tidy_idea,
+    )
+    if st.session_state.get("nt_idea_md") and st.button(
+        "Clear idea", key="nt_clear_idea"
+    ):
+        for k in (
+            "_nt_idea_sig",
+            "nt_idea_md",
+            "nt_idea_filename",
+            "nt_idea_summary",
+            "_nt_name_seeded",
+        ):
+            st.session_state.pop(k, None)
+        st.session_state["_nt_idea_upload_v"] = (
+            int(st.session_state.get("_nt_idea_upload_v") or 0) + 1
         )
         st.rerun()
-    else:
-        st.warning("Nothing to tidy yet — add a few notes first.")
+with idea_right:
+    st.markdown("#### Summary")
+    _idea_summary_panel(
+        st.session_state.get("nt_idea_summary") or {},
+        st.session_state.get("nt_idea_filename"),
+    )
 
 st.divider()
 
@@ -322,10 +349,10 @@ with st.expander(
     )
     b1, b2 = st.columns(2)
     if b1.button("Select all shown", key="nt_select_all"):
-        st.session_state["nt_brand_ids"] = [b.id for b in filtered]
+        _queue_widgets({"nt_brand_ids": [b.id for b in filtered]})
         st.rerun()
     if b2.button("Clear selection", key="nt_clear_brands"):
-        st.session_state["nt_brand_ids"] = []
+        _queue_widgets({"nt_brand_ids": []})
         st.rerun()
 
 draft_brands = [
@@ -377,14 +404,19 @@ st.caption(estimate_cost(draft_cfg))
 if mode == "live" and not api_key_present():
     st.error("Real mode needs a valid OPENAI_API_KEY in lab/.env.")
 
+problem_summary = st.session_state.get("nt_problem_summary") or {}
+idea_summary = st.session_state.get("nt_idea_summary") or {}
+problem_md = (st.session_state.get("nt_problem_md") or "").strip()
+idea_md = (st.session_state.get("nt_idea_md") or "").strip()
+
 idea_title = (
-    (st.session_state.get("nt_idea_title") or st.session_state.get("nt_pitch") or "Untitled idea")
-    .strip()
-    .splitlines()[0]
-)
+    idea_summary.get("title")
+    or idea_summary.get("pitch")
+    or (idea_md.splitlines()[0] if idea_md else "Untitled idea")
+).strip().splitlines()[0]
 suggested = auto_test_name(idea_title, len(draft_brands))
 # Seed once — rewriting the widget key every run freezes Streamlit.
-if not st.session_state.get("_nt_name_seeded"):
+if idea_md and not st.session_state.get("_nt_name_seeded"):
     st.session_state["nt_test_name"] = suggested
     st.session_state["_nt_name_seeded"] = True
 st.text_input(
@@ -393,17 +425,11 @@ st.text_input(
     help="Generated from your idea and date — edit freely.",
 )
 if st.button("Reset name from idea", key="nt_reset_name"):
-    st.session_state["nt_test_name"] = suggested
+    _queue_widgets({"nt_test_name": suggested})
     st.rerun()
 
-problem_ok = bool(
-    (st.session_state.get("nt_problem_title") or "").strip()
-    or (st.session_state.get("nt_how_shows") or "").strip()
-)
-idea_ok = bool(
-    (st.session_state.get("nt_pitch") or "").strip()
-    or (st.session_state.get("nt_idea_title") or "").strip()
-)
+problem_ok = bool(problem_md and problem_summary)
+idea_ok = bool(idea_md and idea_summary)
 ready = problem_ok and idea_ok and bool(draft_brands)
 
 if st.button(
@@ -412,30 +438,37 @@ if st.button(
     disabled=not ready or (mode == "live" and not api_key_present()),
 ):
     talk_only = not include_demo
+    problem_title = (
+        problem_summary.get("title")
+        or problem_summary.get("one_liner")
+        or "Problem"
+    ).strip()
     problem_id = write_problem_yaml(
         {
-            "title": st.session_state.get("nt_problem_title") or "Problem",
-            "one_liner": st.session_state.get("nt_problem_title"),
-            "who_feels_it": st.session_state.get("nt_who"),
-            "how_it_shows": st.session_state.get("nt_how_shows"),
-            "how_measured": st.session_state.get("nt_how_measured"),
+            "title": problem_title,
+            "one_liner": problem_summary.get("one_liner") or problem_title,
+            "who_feels_it": problem_summary.get("who_feels_it"),
+            # Full uploaded brief becomes the durable problem description.
+            "how_it_shows": problem_md,
+            "how_measured": problem_summary.get("how_measured"),
             "talk_only": talk_only,
             "pack": None if talk_only else "fill_rate",
         },
-        base_id=st.session_state.get("nt_problem_template")
-        or ("talk_only_discovery" if talk_only else "fill_rate_otif"),
+        base_id="talk_only_discovery" if talk_only else "fill_rate_otif",
     )
+
+    # Brands hear the uploaded idea brief; tidy fields fill library metadata.
     proposal_id = write_proposal_yaml(
         {
-            "title": st.session_state.get("nt_idea_title") or idea_title,
-            "pitch": st.session_state.get("nt_pitch") or idea_title,
-            "what_it_does": st.session_state.get("nt_does"),
-            "summary": st.session_state.get("nt_does") or st.session_state.get("nt_pitch"),
-            "not_included": st.session_state.get("nt_not"),
-            "asks": st.session_state.get("nt_asks"),
+            "title": idea_title,
+            "pitch": idea_md,
+            "what_it_does": idea_summary.get("what_it_does") or idea_summary.get("pitch") or idea_md,
+            "summary": idea_summary.get("what_it_does") or idea_summary.get("pitch") or idea_md,
+            "not_included": idea_summary.get("not_included") or "",
+            "asks": idea_summary.get("asks") or DEFAULT_ASKS,
         },
         problem_id=problem_id,
-        base_id=st.session_state.get("nt_idea_template") or "lean_action_engine_v1",
+        base_id="lean_action_engine_v1",
     )
     display_name = (st.session_state.get("nt_test_name") or suggested).strip() or suggested
     slug = next_fresh_experiment_name(slugify(display_name))
@@ -480,4 +513,4 @@ if st.button(
     st.success(f"Started **{display_name}**.")
     st.switch_page("views/tests.py")
 elif not ready:
-    st.caption("Add a problem, an idea, and at least one brand to start.")
+    st.caption("Upload a problem `.md`, an idea `.md`, and pick at least one brand to start.")
